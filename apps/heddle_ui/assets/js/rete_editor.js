@@ -218,7 +218,10 @@ export async function createEditor(container, { readOnly = false } = {}) {
                                                 label: control.label || key,
                                                 type: control.type || 'text',
                                                 options: control.options || [],
-                                                credential_kind: control.credentialKind
+                                                credential_kind: control.credentialKind,
+                                                options_from: control.optionsFrom || false,
+                                                language: control.language,
+                                                required: control.required || false
                                             };
                                         });
                                     }
@@ -566,29 +569,6 @@ export async function createEditor(container, { readOnly = false } = {}) {
     });
 
     pushUndo();
-
-    container.addEventListener("dragover", (e) => {
-        e.preventDefault();
-        e.dataTransfer.dropEffect = "copy";
-    });
-
-    container.addEventListener("drop", async (e) => {
-        e.preventDefault();
-        if (readOnly) return;
-        const nodeName = e.dataTransfer.getData("application/vnd.heddle.node");
-        
-        if (!nodeName) return;
-
-        if (editor.handleDrop) {
-            const rect = container.getBoundingClientRect();
-            
-            const { k, x: tx, y: ty } = area.area.transform;
-            const x = (e.clientX - rect.left - tx - 40 * k) / k;
-            const y = (e.clientY - rect.top - ty - 40 * k) / k;
-            
-            editor.handleDrop(nodeName, { x, y });
-        }
-    });
 
     let isSelecting = false;
     let selectionStartX = 0;
@@ -1243,10 +1223,15 @@ export async function createEditor(container, { readOnly = false } = {}) {
                     }
                 };
             } else {
-                control.type = ['select', 'credential', 'model', 'textarea', 'form_fields', 'flow', 'schema'].includes(field.type) ? field.type : 'text';
+                control.type = ['select', 'credential', 'model', 'textarea', 'form_fields', 'flow', 'schema', 'boolean', 'json', 'multiselect', 'datetime'].includes(field.type) ? field.type : 'text';
                 control.label = field.label;
                 control.credentialKind = field.kind;
                 if (field.options) control.options = field.options;
+                // The drawer lists these from the service, see HeddleUI.FlowLive.IntegrationManager.
+                if (field.options_from) control.optionsFrom = true;
+                if (field.required) control.required = true;
+                // A field of code, like a JSON body or a query, edited with its colors.
+                if (field.language) control.language = field.language;
             }
 
             node.addControl(field.name, control);
@@ -1547,6 +1532,17 @@ export async function createEditor(container, { readOnly = false } = {}) {
         onDrop: (cb) => {
             editor.handleDrop = cb;
         },
+        // Adds the node named, dropped at a point of the window: its corner goes 40 units up
+        // and left of the point, so the pointer holds it near its middle.
+        dropNode: (name, clientX, clientY) => {
+            if (readOnly || !editor.handleDrop) return;
+            const rect = container.getBoundingClientRect();
+            const { k, x: tx, y: ty } = area.area.transform;
+            const x = (clientX - rect.left - tx - 40 * k) / k;
+            const y = (clientY - rect.top - ty - 40 * k) / k;
+            return editor.handleDrop(name, { x, y });
+        },
+        zoom: () => area.area.transform.k,
         // Called with the id of a section whose play button was pressed.
         onRunSection: (cb) => {
             editor.triggerRunSection = cb;
