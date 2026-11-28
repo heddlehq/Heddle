@@ -425,6 +425,7 @@ defmodule HeddleUI.IntegrationLive.Index do
   defp category_label("data"), do: gettext("Data")
   defp category_label("database"), do: gettext("Databases")
   defp category_label("dev"), do: gettext("Development")
+  defp category_label("devops"), do: gettext("DevOps")
   defp category_label("ecommerce"), do: gettext("E-commerce")
   defp category_label("email"), do: gettext("Email")
   defp category_label("erp"), do: gettext("ERP")
@@ -437,6 +438,7 @@ defmodule HeddleUI.IntegrationLive.Index do
   defp category_label("logistics"), do: gettext("Logistics")
   defp category_label("marketing"), do: gettext("Marketing")
   defp category_label("messaging"), do: gettext("Messaging")
+  defp category_label("monitoring"), do: gettext("Monitoring")
   defp category_label("payments"), do: gettext("Payments")
   defp category_label("productivity"), do: gettext("Productivity")
   defp category_label("project"), do: gettext("Projects")
@@ -459,6 +461,7 @@ defmodule HeddleUI.IntegrationLive.Index do
         "data" => "hero-table-cells",
         "database" => "hero-circle-stack",
         "dev" => "hero-code-bracket",
+        "devops" => "hero-server-stack",
         "ecommerce" => "hero-shopping-cart",
         "email" => "hero-envelope",
         "erp" => "hero-building-office-2",
@@ -471,6 +474,7 @@ defmodule HeddleUI.IntegrationLive.Index do
         "logistics" => "hero-truck",
         "marketing" => "hero-megaphone",
         "messaging" => "hero-chat-bubble-left-right",
+        "monitoring" => "hero-signal",
         "payments" => "hero-credit-card",
         "productivity" => "hero-briefcase",
         "project" => "hero-view-columns",
@@ -555,6 +559,15 @@ defmodule HeddleUI.IntegrationLive.Index do
                 "Services the flows of this workspace can reach. The editor's node sidebar shows only the installed ones."
               )}
             </p>
+            <.button
+              :if={@can_manage}
+              id="create-integration"
+              variant="primary"
+              phx-click="open_create"
+              class="mt-4"
+            >
+              <.icon name="hero-plus" class="size-4" /> {gettext("Create integration")}
+            </.button>
           </div>
           <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
             <dl class="grid grid-cols-3 gap-3 text-center sm:flex sm:gap-3">
@@ -562,15 +575,6 @@ defmodule HeddleUI.IntegrationLive.Index do
               <.stat value={@official_count} label={gettext("official")} icon="hero-check-badge" />
               <.stat value={@installed_count} label={gettext("installed")} icon="hero-bolt" />
             </dl>
-            <.button
-              :if={@can_manage}
-              id="create-integration"
-              variant="primary"
-              phx-click="open_create"
-              class="shrink-0 self-stretch sm:self-auto"
-            >
-              <.icon name="hero-plus" class="size-4" /> {gettext("Create integration")}
-            </.button>
           </div>
         </div>
       </header>
