@@ -13,6 +13,8 @@ msgstr ""
 
 #: lib/heddle_ui/components/core_components.ex:435
 #: lib/heddle_ui/live/api_key_live/index.ex:224
+#: lib/heddle_ui/live/integration_live/index.ex:1110
+#: lib/heddle_ui/live/integration_live/index.ex:1149
 #, elixir-autogen, elixir-format
 msgid "Actions"
 msgstr "Ações"
@@ -38,7 +40,7 @@ msgstr "Configurar Nó"
 msgid "Create Flow"
 msgstr "Criar Fluxo"
 
-#: lib/heddle_ui/live/flow_live/index.ex:203
+#: lib/heddle_ui/live/flow_live/index.ex:266
 #, elixir-autogen, elixir-format
 msgid "Create your first flow"
 msgstr "Crie seu primeiro fluxo"
@@ -56,18 +58,19 @@ msgid "Drag to canvas"
 msgstr "Arraste para a tela"
 
 #: lib/heddle_ui/components/modals/code_editor_modal.ex:22
-#: lib/heddle_ui/components/modals/node_config_modal.ex:911
+#: lib/heddle_ui/components/modals/node_config_modal.ex:1121
 #: lib/heddle_ui/live/flow_live/editor.html.heex:33
 #, elixir-autogen, elixir-format
 msgid "Edit Code"
 msgstr "Editar Código"
 
-#: lib/heddle_ui/live/flow_live/index.ex:46
+#: lib/heddle_ui/live/flow_live/index.ex:55
+#: lib/heddle_ui/live/flow_live/index.ex:79
 #, elixir-autogen, elixir-format
 msgid "Failed to create flow."
 msgstr "Falha ao criar o fluxo."
 
-#: lib/heddle_ui/live/flow_live/index.ex:132
+#: lib/heddle_ui/live/flow_live/index.ex:165
 #, elixir-autogen, elixir-format
 msgid "Flows available"
 msgstr "Fluxos disponíveis"
@@ -77,7 +80,7 @@ msgstr "Fluxos disponíveis"
 msgid "Get started by creating a new workflow automation."
 msgstr "Comece criando uma nova automação de processo."
 
-#: lib/heddle_ui/live/flow_live/index.ex:194
+#: lib/heddle_ui/live/flow_live/index.ex:257
 #, elixir-autogen, elixir-format
 msgid "Get started by creating your first workflow automation. It's easy!"
 msgstr "Comece criando sua primeira automação. É fácil!"
@@ -87,7 +90,7 @@ msgstr "Comece criando sua primeira automação. É fácil!"
 msgid "Manage Flows"
 msgstr "Gerenciar Fluxos"
 
-#: lib/heddle_ui/live/flow_live/index.ex:152
+#: lib/heddle_ui/live/flow_live/index.ex:193
 #, elixir-autogen, elixir-format
 msgid "New Flow"
 msgstr "Novo Fluxo"
@@ -97,7 +100,7 @@ msgstr "Novo Fluxo"
 msgid "No flows"
 msgstr "Nenhum fluxo"
 
-#: lib/heddle_ui/live/flow_live/index.ex:190
+#: lib/heddle_ui/live/flow_live/index.ex:253
 #, elixir-autogen, elixir-format
 msgid "No flows created yet"
 msgstr "Nenhum fluxo criado ainda"
@@ -180,7 +183,7 @@ msgstr "Construindo o fluxo e renderizando o gráfico..."
 msgid "Create Flow with AI"
 msgstr "Criar Fluxo com IA"
 
-#: lib/heddle_ui/live/flow_live/index.ex:146
+#: lib/heddle_ui/live/flow_live/index.ex:179
 #, elixir-autogen, elixir-format
 msgid "Create with AI"
 msgstr "Criar com IA"
@@ -191,6 +194,7 @@ msgid "Or reply below with adjustments"
 msgstr "Ou responda abaixo com ajustes"
 
 #: lib/heddle_ui/controllers/form_html.ex:79
+#: lib/heddle_ui/live/chat_live/show.ex:286
 #: lib/heddle_ui/live/components/chat_component.ex:202
 #: lib/heddle_ui/live/flow_live/ai_creator.ex:284
 #, elixir-autogen, elixir-format
@@ -215,7 +219,7 @@ msgstr "Configurações de Conta"
 #: lib/heddle_ui/controllers/oauth_html.ex:67
 #: lib/heddle_ui/live/credential_live/index.ex:324
 #: lib/heddle_ui/live/flow_live/ai_creator.ex:142
-#: lib/heddle_ui/live/flow_live/index.ex:178
+#: lib/heddle_ui/live/flow_live/index.ex:241
 #: lib/heddle_ui/live/spool_live/components.ex:283
 #: lib/heddle_ui/live/workspace_live/show.ex:394
 #, elixir-autogen, elixir-format
@@ -389,8 +393,9 @@ msgstr "Voltar para o login"
 msgid "Confirm password"
 msgstr "Confirmar senha"
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:447
-#: lib/heddle_ui/components/modals/node_config_modal.ex:522
+#: lib/heddle_ui/components/modals/node_config_modal.ex:468
+#: lib/heddle_ui/components/modals/node_config_modal.ex:543
+#: lib/heddle_ui/components/modals/node_config_modal.ex:641
 #: lib/heddle_ui/live/flow_live/editor.html.heex:38
 #, elixir-autogen, elixir-format
 msgid "Copy"
@@ -432,6 +437,7 @@ msgstr "Excluir conexão"
 
 #: lib/heddle_ui/components/flow/form_fields_editor.ex:189
 #: lib/heddle_ui/components/flow/validation_rules_editor.ex:297
+#: lib/heddle_ui/live/integration_live/index.ex:381
 #: lib/heddle_ui/live/user_live/index.ex:136
 #: lib/heddle_ui/live/user_live/register.ex:83
 #: lib/heddle_ui/live/user_live/setup.ex:71
@@ -543,7 +549,7 @@ msgstr "Desfazer"
 msgid "Users"
 msgstr "Usuários"
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:379
+#: lib/heddle_ui/components/modals/node_config_modal.ex:400
 #: lib/heddle_ui/live/spool_live/components.ex:308
 #: lib/heddle_ui/live/user_live/index.ex:163
 #, elixir-autogen, elixir-format
@@ -667,7 +673,7 @@ msgstr "Descreva mudanças ou explique o que o fluxo deve fazer..."
 msgid "Describe the workflow you want, and let AI build the nodes and connections."
 msgstr "Descreva o fluxo que você quer e deixe a IA montar os nós e as conexões."
 
-#: lib/heddle_ui/components/flow/node_sidebar.ex:164
+#: lib/heddle_ui/components/flow/node_sidebar.ex:167
 #, elixir-autogen, elixir-format
 msgid "Drag and drop onto the canvas to add"
 msgstr "Arraste para o canvas para adicionar"
@@ -733,7 +739,7 @@ msgstr "Fluxo criado com sucesso!"
 #: lib/heddle_ui/components/layouts.ex:80
 #: lib/heddle_ui/live/execution_live/index.ex:62
 #: lib/heddle_ui/live/flow_live/index.ex:17
-#: lib/heddle_ui/live/flow_live/index.ex:129
+#: lib/heddle_ui/live/flow_live/index.ex:162
 #: lib/heddle_ui/live/workspace_live/index.ex:105
 #, elixir-autogen, elixir-format
 msgid "Flows"
@@ -1132,7 +1138,7 @@ msgstr "O agente quer rodar este flow, o que pode ter efeitos reais."
 msgid "Use in the editor chat"
 msgstr "Usar no chat do editor"
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:902
+#: lib/heddle_ui/components/modals/node_config_modal.ex:1112
 #, elixir-autogen, elixir-format
 msgid "No code yet"
 msgstr "Sem código ainda"
@@ -1183,7 +1189,7 @@ msgstr "Os fluxos que usam esta credencial vão parar de funcionar. Excluir?"
 msgid "Leave blank to keep the current value"
 msgstr "Deixe em branco para manter o valor atual"
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:844
+#: lib/heddle_ui/components/modals/node_config_modal.ex:1022
 #: lib/heddle_ui/live/ai_live/defaults.ex:67
 #, elixir-autogen, elixir-format
 msgid "Manage credentials"
@@ -1194,7 +1200,7 @@ msgstr "Gerenciar credenciais"
 msgid "No credentials yet."
 msgstr "Nenhuma credencial ainda."
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:930
+#: lib/heddle_ui/components/modals/node_config_modal.ex:1140
 #, elixir-autogen, elixir-format
 msgid "Pick a credential"
 msgstr "Escolha uma credencial"
@@ -1249,6 +1255,7 @@ msgstr "%{provider} não faz isso aqui. Use uma credencial de outro provedor."
 #: lib/heddle_ui/live/ai_live/index.ex:17
 #: lib/heddle_ui/live/ai_live/index.ex:117
 #: lib/heddle_ui/live/execution_live/index.ex:179
+#: lib/heddle_ui/live/integration_live/index.ex:371
 #, elixir-autogen, elixir-format
 msgid "AI"
 msgstr "IA"
@@ -1258,7 +1265,7 @@ msgstr "IA"
 msgid "AI Agent, Summarize, Translate, Classify, Extract Data and the flow chats"
 msgstr "AI Agent, Summarize, Translate, Classify, Extract Data e os chats dos flows"
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:805
+#: lib/heddle_ui/components/modals/node_config_modal.ex:983
 #, elixir-autogen, elixir-format
 msgid "AI settings"
 msgstr "Configurações de IA"
@@ -1279,7 +1286,7 @@ msgstr "Criação de imagens"
 msgid "Credential"
 msgstr "Credencial"
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:785
+#: lib/heddle_ui/components/modals/node_config_modal.ex:963
 #: lib/heddle_ui/live/ai_live/defaults.ex:143
 #, elixir-autogen, elixir-format
 msgid "Default: %{model}"
@@ -1330,7 +1337,7 @@ msgstr "Modelos"
 msgid "No AI provider is set up yet."
 msgstr "Nenhum provedor de IA foi configurado ainda."
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:786
+#: lib/heddle_ui/components/modals/node_config_modal.ex:964
 #: lib/heddle_ui/live/ai_live/defaults.ex:142
 #, elixir-autogen, elixir-format
 msgid "Nothing available"
@@ -1547,7 +1554,7 @@ msgid "Testing the flow"
 msgstr "Testando o fluxo"
 
 #: lib/heddle_ui/components/modals/webhook_test_modal.ex:94
-#: lib/heddle_ui/live/flow_live/editor.ex:652
+#: lib/heddle_ui/live/flow_live/editor.ex:666
 #, elixir-autogen, elixir-format
 msgid "The body isn't valid JSON."
 msgstr "O corpo não é um JSON válido."
@@ -1606,8 +1613,8 @@ msgid "Previous chats"
 msgstr "Conversas anteriores"
 
 #: lib/heddle_ui/components/modals/webhook_test_modal.ex:93
-#: lib/heddle_ui/live/integration_live/index.ex:383
-#: lib/heddle_ui/live/integration_live/index.ex:392
+#: lib/heddle_ui/live/integration_live/index.ex:1024
+#: lib/heddle_ui/live/integration_live/index.ex:1033
 #: lib/heddle_ui/live/workspace_live/show.ex:292
 #, elixir-autogen, elixir-format
 msgid "Remove"
@@ -1731,7 +1738,7 @@ msgstr "Sem nome"
 msgid "When off, it runs only from the play button."
 msgstr "Desligado, ela só roda pelo botão de play."
 
-#: lib/heddle_ui/live/flow_live/editor.ex:1095
+#: lib/heddle_ui/live/flow_live/editor.ex:1109
 #, elixir-autogen, elixir-format
 msgid "Execution waiting"
 msgstr "Execução aguardando"
@@ -1751,7 +1758,7 @@ msgstr "Ela continua quando o endereço for chamado, ou pela saída timeout em %
 msgid "It goes on when its address is called."
 msgstr "Ela continua quando o endereço for chamado."
 
-#: lib/heddle_ui/live/flow_live/editor.ex:1096
+#: lib/heddle_ui/live/flow_live/editor.ex:1110
 #, elixir-autogen, elixir-format
 msgid "The flow is paused at a Wait, and goes on by itself when the wait ends."
 msgstr "O fluxo está pausado num Wait e continua sozinho quando a espera terminar."
@@ -1767,22 +1774,22 @@ msgstr "Aguardando em %{node}"
 msgid "a Wait"
 msgstr "um Wait"
 
-#: lib/heddle_ui/live/flow_live/editor.ex:924
+#: lib/heddle_ui/live/flow_live/editor.ex:938
 #, elixir-autogen, elixir-format
 msgid "That file is too big to be a flow."
 msgstr "Esse arquivo é grande demais para ser um fluxo."
 
-#: lib/heddle_ui/live/flow_live/editor.ex:922
+#: lib/heddle_ui/live/flow_live/editor.ex:936
 #, elixir-autogen, elixir-format
 msgid "That file isn't JSON."
 msgstr "Esse arquivo não é JSON."
 
-#: lib/heddle_ui/live/flow_live/editor.ex:923
+#: lib/heddle_ui/live/flow_live/editor.ex:937
 #, elixir-autogen, elixir-format
 msgid "That file isn't a Heddle flow."
 msgstr "Esse arquivo não é um fluxo do Heddle."
 
-#: lib/heddle_ui/live/flow_live/editor.ex:927
+#: lib/heddle_ui/live/flow_live/editor.ex:941
 #, elixir-autogen, elixir-format
 msgid "That flow can't be imported: %{reason}."
 msgstr "Não dá para importar esse fluxo: %{reason}."
@@ -1821,14 +1828,15 @@ msgstr "Fechar o inspetor"
 msgid "Collapse all"
 msgstr "Recolher tudo"
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:670
+#: lib/heddle_ui/components/modals/node_config_modal.ex:848
 #, elixir-autogen, elixir-format
 msgid "Continue"
 msgstr "Continuar"
 
 #: lib/heddle_ui/components/flow/run_inspector.ex:565
-#: lib/heddle_ui/components/modals/node_config_modal.ex:448
-#: lib/heddle_ui/components/modals/node_config_modal.ex:523
+#: lib/heddle_ui/components/modals/node_config_modal.ex:469
+#: lib/heddle_ui/components/modals/node_config_modal.ex:544
+#: lib/heddle_ui/components/modals/node_config_modal.ex:642
 #, elixir-autogen, elixir-format
 msgid "Copied"
 msgstr "Copiado"
@@ -1888,7 +1896,7 @@ msgstr "Filtrar chaves e valores"
 msgid "Flow settings"
 msgstr "Configurações do fluxo"
 
-#: lib/heddle_ui/live/flow_live/editor.ex:375
+#: lib/heddle_ui/live/flow_live/editor.ex:389
 #, elixir-autogen, elixir-format
 msgid "Flow settings saved."
 msgstr "Configurações do fluxo salvas."
@@ -1943,7 +1951,7 @@ msgstr "Só parte desta saída foi guardada, então ela não pode ser fixada"
 msgid "Only part of what this step got was kept, so it can't run again from here"
 msgstr "Só parte do que este passo recebeu foi guardada, então não dá para rodar de novo daqui"
 
-#: lib/heddle_ui/live/flow_live/editor.ex:450
+#: lib/heddle_ui/live/flow_live/editor.ex:464
 #, elixir-autogen, elixir-format
 msgid "Only part of what this step got was kept, so it can't run again from here."
 msgstr "Só parte do que este passo recebeu foi guardada, então não dá para rodar de novo daqui."
@@ -1953,7 +1961,7 @@ msgstr "Só parte do que este passo recebeu foi guardada, então não dá para r
 msgid "Output"
 msgstr "Saída"
 
-#: lib/heddle_ui/live/flow_live/editor.ex:476
+#: lib/heddle_ui/live/flow_live/editor.ex:490
 #, elixir-autogen, elixir-format
 msgid "Output pinned. Runs from the editor take it instead of running the node."
 msgstr "Saída fixada. As execuções do editor usam ela em vez de rodar o node."
@@ -1969,7 +1977,7 @@ msgid "Pin output"
 msgstr "Fixar saída"
 
 #: lib/heddle_ui/components/flow/run_inspector.ex:365
-#: lib/heddle_ui/components/modals/node_config_modal.ex:689
+#: lib/heddle_ui/components/modals/node_config_modal.ex:867
 #: lib/heddle_ui/live/flow_live/editor.html.heex:64
 #, elixir-autogen, elixir-format
 msgid "Pinned data"
@@ -2012,7 +2020,7 @@ msgstr "Inspetor de execução"
 msgid "Running"
 msgstr "Rodando"
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:702
+#: lib/heddle_ui/components/modals/node_config_modal.ex:880
 #, elixir-autogen, elixir-format
 msgid "Runs from the editor take this instead of running the node, and leave through %{output}. Other runs ignore it."
 msgstr "As execuções do editor usam isto em vez de rodar o node, e saem por %{output}. As outras execuções ignoram."
@@ -2032,7 +2040,7 @@ msgstr "Salvar o fluxo e rodar de novo com a mesma entrada"
 msgid "Save the flow and run it from this step, with the context it got"
 msgstr "Salvar o fluxo e rodar a partir deste passo, com o contexto que ele recebeu"
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:621
+#: lib/heddle_ui/components/modals/node_config_modal.ex:799
 #, elixir-autogen, elixir-format
 msgid "Seconds between tries"
 msgstr "Segundos entre tentativas"
@@ -2052,7 +2060,7 @@ msgstr "Mostrar ou esconder o inspetor"
 msgid "Steps of the run"
 msgstr "Passos da execução"
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:659
+#: lib/heddle_ui/components/modals/node_config_modal.ex:837
 #, elixir-autogen, elixir-format
 msgid "Stop the run"
 msgstr "Parar a execução"
@@ -2066,12 +2074,12 @@ msgstr "Parar a execução"
 msgid "Succeeded"
 msgstr "Concluída"
 
-#: lib/heddle_ui/live/flow_live/editor.ex:908
+#: lib/heddle_ui/live/flow_live/editor.ex:922
 #, elixir-autogen, elixir-format
 msgid "That run was not found in this flow."
 msgstr "Essa execução não foi encontrada neste fluxo."
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:678
+#: lib/heddle_ui/components/modals/node_config_modal.ex:856
 #, elixir-autogen, elixir-format
 msgid "The node gets an error output, to handle the failure there."
 msgstr "O node ganha uma saída de erro, para tratar a falha ali."
@@ -2081,17 +2089,17 @@ msgstr "O node ganha uma saída de erro, para tratar a falha ali."
 msgid "The run ended without a context."
 msgstr "A execução terminou sem contexto."
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:663
+#: lib/heddle_ui/components/modals/node_config_modal.ex:841
 #, elixir-autogen, elixir-format
 msgid "The run fails at this step."
 msgstr "A execução falha neste passo."
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:671
+#: lib/heddle_ui/components/modals/node_config_modal.ex:849
 #, elixir-autogen, elixir-format
 msgid "The run goes on, with the error as the result."
 msgstr "A execução segue, com o erro como resultado."
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:654
+#: lib/heddle_ui/components/modals/node_config_modal.ex:832
 #, elixir-autogen, elixir-format
 msgid "Then"
 msgstr "Depois"
@@ -2121,7 +2129,7 @@ msgstr "Este passo não mudou nada no contexto."
 msgid "This step got an empty context."
 msgstr "Este passo recebeu um contexto vazio."
 
-#: lib/heddle_ui/live/flow_live/editor.ex:378
+#: lib/heddle_ui/live/flow_live/editor.ex:392
 #, elixir-autogen, elixir-format
 msgid "Those settings couldn't be saved."
 msgstr "Não foi possível salvar essas configurações."
@@ -2131,7 +2139,7 @@ msgstr "Não foi possível salvar essas configurações."
 msgid "Tries"
 msgstr "Tentativas"
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:607
+#: lib/heddle_ui/components/modals/node_config_modal.ex:785
 #, elixir-autogen, elixir-format
 msgid "Tries again"
 msgstr "Tentar de novo"
@@ -2141,28 +2149,28 @@ msgstr "Tentar de novo"
 msgid "Try %{number}"
 msgstr "Tentativa %{number}"
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:600
+#: lib/heddle_ui/components/modals/node_config_modal.ex:778
 #, elixir-autogen, elixir-format
 msgid "Try again, and what the run does once no try is left."
 msgstr "Tentar de novo, e o que a execução faz quando acabam as tentativas."
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:662
+#: lib/heddle_ui/components/modals/node_config_modal.ex:840
 #, elixir-autogen, elixir-format
 msgid "Unless something is connected to its error output."
 msgstr "A não ser que algo esteja ligado à saída de erro."
 
 #: lib/heddle_ui/components/flow/run_inspector.ex:400
-#: lib/heddle_ui/components/modals/node_config_modal.ex:698
+#: lib/heddle_ui/components/modals/node_config_modal.ex:876
 #, elixir-autogen, elixir-format
 msgid "Unpin"
 msgstr "Desafixar"
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:677
+#: lib/heddle_ui/components/modals/node_config_modal.ex:855
 #, elixir-autogen, elixir-format
 msgid "Use an error output"
 msgstr "Usar uma saída de erro"
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:648
+#: lib/heddle_ui/components/modals/node_config_modal.ex:826
 #, elixir-autogen, elixir-format
 msgid "Wait twice as long after each try"
 msgstr "Esperar o dobro depois de cada tentativa"
@@ -2183,7 +2191,7 @@ msgstr "Esperando o primeiro passo..."
 msgid "When a run of this flow fails, the flow picked here runs, from its Error Trigger node, with the error and a link to the run."
 msgstr "Quando uma execução deste fluxo falha, o fluxo escolhido aqui roda, a partir do node Error Trigger, com o erro e um link para a execução."
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:597
+#: lib/heddle_ui/components/modals/node_config_modal.ex:775
 #, elixir-autogen, elixir-format
 msgid "When it fails"
 msgstr "Quando falhar"
@@ -2414,7 +2422,8 @@ msgstr "Só administradores do sistema criam workspaces."
 msgid "Only the admins of this workspace can do that."
 msgstr "Só os admins deste workspace podem fazer isso."
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:538
+#: lib/heddle_ui/components/modals/node_config_modal.ex:559
+#: lib/heddle_ui/components/modals/node_config_modal.ex:669
 #: lib/heddle_ui/live/workspace_live/index.ex:137
 #, elixir-autogen, elixir-format
 msgid "Open"
@@ -2509,7 +2518,7 @@ msgid "Switch workspace"
 msgstr "Trocar de workspace"
 
 #: lib/heddle_ui/controllers/form_controller.ex:133
-#: lib/heddle_ui/live/flow_live/editor.ex:1026
+#: lib/heddle_ui/live/flow_live/editor.ex:1040
 #, elixir-autogen, elixir-format
 msgid "The flow could not be started."
 msgstr "Não foi possível iniciar o fluxo."
@@ -2595,7 +2604,8 @@ msgstr "Você foi convidado para entrar em %{workspace} no Heddle como %{role}."
 msgid "Your role in this workspace can't change this credential."
 msgstr "Seu papel neste workspace não permite alterar esta credencial."
 
-#: lib/heddle_ui/live/flow_live/index.ex:43
+#: lib/heddle_ui/live/flow_live/index.ex:52
+#: lib/heddle_ui/live/flow_live/index.ex:76
 #, elixir-autogen, elixir-format
 msgid "Your role in this workspace can't create flows."
 msgstr "Seu papel neste workspace não permite criar fluxos."
@@ -2606,12 +2616,12 @@ msgid "Your role in this workspace can't open that page."
 msgstr "Seu papel neste workspace não permite abrir essa página."
 
 #: lib/heddle_ui/controllers/form_html.ex:290
-#: lib/heddle_ui/live/flow_live/editor.ex:1009
+#: lib/heddle_ui/live/flow_live/editor.ex:1023
 #, elixir-autogen, elixir-format
 msgid "Your role in this workspace can't run flows."
 msgstr "Seu papel neste workspace não permite rodar fluxos."
 
-#: lib/heddle_ui/live/flow_live/editor.ex:1004
+#: lib/heddle_ui/live/flow_live/editor.ex:1018
 #, elixir-autogen, elixir-format
 msgid "Your role in this workspace lets you see this flow, not change it."
 msgstr "Seu papel neste workspace permite ver este fluxo, não alterá-lo."
@@ -2669,6 +2679,7 @@ msgid "Back to the draft"
 msgstr "Voltar ao rascunho"
 
 #: lib/heddle_ui/components/flow/version_history.ex:32
+#: lib/heddle_ui/live/integration_live/index.ex:1080
 #, elixir-autogen, elixir-format
 msgid "Close"
 msgstr "Fechar"
@@ -2700,8 +2711,9 @@ msgstr "Editado por %{people}"
 
 #: lib/heddle_ui/components/flow/version_history.ex:74
 #: lib/heddle_ui/components/flow/version_preview.ex:36
-#: lib/heddle_ui/components/modals/node_config_modal.ex:425
-#: lib/heddle_ui/components/modals/node_config_modal.ex:500
+#: lib/heddle_ui/components/modals/node_config_modal.ex:446
+#: lib/heddle_ui/components/modals/node_config_modal.ex:521
+#: lib/heddle_ui/components/modals/node_config_modal.ex:619
 #, elixir-autogen, elixir-format
 msgid "Live"
 msgstr "No ar"
@@ -2951,7 +2963,7 @@ msgstr "só moveu coisas de lugar"
 msgid "removed"
 msgstr "removido"
 
-#: lib/heddle_ui/live/flow_live/editor.ex:596
+#: lib/heddle_ui/live/flow_live/editor.ex:610
 #, elixir-autogen, elixir-format
 msgid "Flow imported."
 msgstr "Fluxo importado."
@@ -2981,17 +2993,17 @@ msgstr "Salvo"
 msgid "Someone else changed this code since you opened it."
 msgstr "Outra pessoa mudou este código depois que você o abriu."
 
-#: lib/heddle_ui/live/flow_live/editor.ex:858
+#: lib/heddle_ui/live/flow_live/editor.ex:872
 #, elixir-autogen, elixir-format
 msgid "Someone else removed the node you had open."
 msgstr "Outra pessoa removeu o nó que você estava editando."
 
-#: lib/heddle_ui/live/flow_live/editor.ex:602
+#: lib/heddle_ui/live/flow_live/editor.ex:616
 #, elixir-autogen, elixir-format
 msgid "That flow can't be imported here."
 msgstr "Não dá para importar esse fluxo aqui."
 
-#: lib/heddle_ui/live/flow_live/editor.ex:112
+#: lib/heddle_ui/live/flow_live/editor.ex:114
 #, elixir-autogen, elixir-format
 msgid "The canvas couldn't connect to this flow."
 msgstr "O canvas não conseguiu se conectar a este fluxo."
@@ -3021,7 +3033,7 @@ msgstr "Importar de um arquivo"
 msgid "More"
 msgstr "Mais"
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:720
+#: lib/heddle_ui/components/modals/node_config_modal.ex:898
 #, elixir-autogen, elixir-format
 msgid "Not a JSON object yet: the node keeps the last data that was."
 msgstr "Ainda não é um objeto JSON: o nó mantém os últimos dados válidos."
@@ -3073,7 +3085,7 @@ msgstr "Adicionar coluna"
 msgid "Add row"
 msgstr "Adicionar linha"
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:575
+#: lib/heddle_ui/components/modals/node_config_modal.ex:753
 #, elixir-autogen, elixir-format
 msgid "Anyone with the link can send the form, which runs what is published. What was sent is in %{placeholder}."
 msgstr "Qualquer pessoa com o link pode enviar o formulário, que roda o que está publicado. O que foi enviado fica em %{placeholder}."
@@ -3118,7 +3130,7 @@ msgstr "Colunas"
 msgid "Columns you removed take their values with them. Save?"
 msgstr "As colunas que você removeu levam os valores junto. Salvar?"
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:557
+#: lib/heddle_ui/components/modals/node_config_modal.ex:578
 #, elixir-autogen, elixir-format
 msgid "Create Spool table"
 msgstr "Criar tabela no Spool"
@@ -3197,7 +3209,7 @@ msgstr "Preencha este campo."
 msgid "Form"
 msgstr "Formulário"
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:488
+#: lib/heddle_ui/components/modals/node_config_modal.ex:509
 #, elixir-autogen, elixir-format
 msgid "Form link"
 msgstr "Link do formulário"
@@ -3249,6 +3261,7 @@ msgid "Long text"
 msgstr "Texto longo"
 
 #: lib/heddle_ui/controllers/form_html.ex:320
+#: lib/heddle_ui/live/chat_live/show.ex:291
 #, elixir-autogen, elixir-format
 msgid "Made with Heddle"
 msgstr "Feito com Heddle"
@@ -3263,7 +3276,8 @@ msgstr "Mover para baixo"
 msgid "Move up"
 msgstr "Mover para cima"
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:567
+#: lib/heddle_ui/components/modals/node_config_modal.ex:588
+#: lib/heddle_ui/components/modals/node_config_modal.ex:679
 #, elixir-autogen, elixir-format
 msgid "New link"
 msgstr "Novo link"
@@ -3348,7 +3362,8 @@ msgstr "Preferências"
 msgid "Previous"
 msgstr "Anterior"
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:494
+#: lib/heddle_ui/components/modals/node_config_modal.ex:515
+#: lib/heddle_ui/components/modals/node_config_modal.ex:613
 #, elixir-autogen, elixir-format
 msgid "Publish to open it"
 msgstr "Publique para abrir"
@@ -3455,7 +3470,7 @@ msgstr "Tabela salva."
 msgid "Tables this workspace keeps inside Heddle, with nothing to set up. Flows read and write them with the Spool nodes, and a form can save its answers in one."
 msgstr "Tabelas que este workspace guarda dentro do Heddle, sem nada para configurar. Os fluxos leem e escrevem nelas com os nós do Spool, e um formulário pode guardar as respostas numa delas."
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:548
+#: lib/heddle_ui/components/modals/node_config_modal.ex:569
 #, elixir-autogen, elixir-format
 msgid "Test the draft"
 msgstr "Testar o rascunho"
@@ -3470,7 +3485,8 @@ msgstr "Testando o rascunho de %{flow}. Enviar roda o rascunho, não o que está
 msgid "Thank you! We got your answers."
 msgstr "Obrigado! Recebemos suas respostas."
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:564
+#: lib/heddle_ui/components/modals/node_config_modal.ex:585
+#: lib/heddle_ui/components/modals/node_config_modal.ex:676
 #, elixir-autogen, elixir-format
 msgid "The current link will stop working. Make a new one?"
 msgstr "O link atual vai parar de funcionar. Criar um novo?"
@@ -3596,7 +3612,7 @@ msgstr "converte"
 msgid "new"
 msgstr "nova"
 
-#: lib/heddle_ui/live/flow_live/index.ex:176
+#: lib/heddle_ui/live/flow_live/index.ex:239
 #, elixir-autogen, elixir-format
 msgid "Create group"
 msgstr "Criar grupo"
@@ -3616,12 +3632,12 @@ msgstr "Excluir o grupo %{name}? Os fluxos dele ficam, sem grupo."
 msgid "Every flow is in a group."
 msgstr "Todo fluxo está em um grupo."
 
-#: lib/heddle_ui/live/flow_live/index.ex:168
+#: lib/heddle_ui/live/flow_live/index.ex:231
 #, elixir-autogen, elixir-format
 msgid "Group name, like Sales or Billing"
 msgstr "Nome do grupo, como Vendas ou Cobrança"
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:878
+#: lib/heddle_ui/components/modals/node_config_modal.ex:1056
 #, elixir-autogen, elixir-format
 msgid "Make another flow first, starting with a Subflow Trigger."
 msgstr "Crie outro fluxo antes, começando com um Subflow Trigger."
@@ -3632,7 +3648,7 @@ msgstr "Crie outro fluxo antes, começando com um Subflow Trigger."
 msgid "Move to group"
 msgstr "Mover para o grupo"
 
-#: lib/heddle_ui/live/flow_live/index.ex:138
+#: lib/heddle_ui/live/flow_live/index.ex:171
 #, elixir-autogen, elixir-format
 msgid "New group"
 msgstr "Novo grupo"
@@ -3653,12 +3669,12 @@ msgstr "Nenhum fluxo neste grupo."
 msgid "No group"
 msgstr "Sem grupo"
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:886
+#: lib/heddle_ui/components/modals/node_config_modal.ex:1064
 #, elixir-autogen, elixir-format
 msgid "Open this flow"
 msgstr "Abrir este fluxo"
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:864
+#: lib/heddle_ui/components/modals/node_config_modal.ex:1042
 #, elixir-autogen, elixir-format
 msgid "Pick a flow"
 msgstr "Escolha um fluxo"
@@ -3668,7 +3684,7 @@ msgstr "Escolha um fluxo"
 msgid "Rename group"
 msgstr "Renomear grupo"
 
-#: lib/heddle_ui/live/flow_live/index.ex:120
+#: lib/heddle_ui/live/flow_live/index.ex:153
 #, elixir-autogen, elixir-format
 msgid "Your role in this workspace can't change groups."
 msgstr "Seu papel neste workspace não permite alterar grupos."
@@ -4233,24 +4249,24 @@ msgstr "Pedir ao chat de IA para trocar este agente pelos passos que ele seguiu,
 msgid "Turn into steps"
 msgstr "Transformar em passos"
 
-#: lib/heddle_ui/live/integration_live/index.ex:47
-#: lib/heddle_ui/live/integration_live/index.ex:58
+#: lib/heddle_ui/live/integration_live/index.ex:105
+#: lib/heddle_ui/live/integration_live/index.ex:116
 #, elixir-autogen, elixir-format
 msgid "%{name} installed."
 msgstr "%{name} instalada."
 
-#: lib/heddle_ui/live/integration_live/index.ex:92
+#: lib/heddle_ui/live/integration_live/index.ex:150
 #, elixir-autogen, elixir-format
 msgid "%{name} removed."
 msgstr "%{name} removida."
 
-#: lib/heddle_ui/live/integration_live/index.ex:320
+#: lib/heddle_ui/live/integration_live/index.ex:879
 #, elixir-autogen, elixir-format
 msgid "+%{count} more"
 msgstr "+%{count}"
 
 #: lib/heddle_ui/components/flow/node_sidebar.ex:115
-#: lib/heddle_ui/live/integration_live/index.ex:331
+#: lib/heddle_ui/live/integration_live/index.ex:905
 #, elixir-autogen, elixir-format
 msgid "1 action"
 msgid_plural "%{count} actions"
@@ -4262,41 +4278,43 @@ msgstr[1] "%{count} ações"
 msgid "Browse integrations"
 msgstr "Ver integrações"
 
-#: lib/heddle_ui/live/integration_live/index.ex:98
+#: lib/heddle_ui/live/integration_live/index.ex:156
 #, elixir-autogen, elixir-format
 msgid "Flows still use %{name}."
 msgstr "Ainda há fluxos usando %{name}."
 
 #: lib/heddle_ui/components/flow/node_sidebar.ex:125
-#: lib/heddle_ui/live/integration_live/index.ex:362
-#: lib/heddle_ui/live/integration_live/index.ex:371
+#: lib/heddle_ui/live/integration_live/index.ex:1003
+#: lib/heddle_ui/live/integration_live/index.ex:1012
 #, elixir-autogen, elixir-format
 msgid "Install"
 msgstr "Instalar"
 
-#: lib/heddle_ui/live/integration_live/index.ex:286
+#: lib/heddle_ui/live/integration_live/index.ex:886
+#: lib/heddle_ui/live/integration_live/index.ex:892
+#: lib/heddle_ui/live/integration_live/index.ex:1072
 #, elixir-autogen, elixir-format
 msgid "Installed"
 msgstr "Instalada"
 
 #: lib/heddle_ui/components/layouts.ex:116
-#: lib/heddle_ui/live/integration_live/index.ex:22
-#: lib/heddle_ui/live/integration_live/index.ex:186
+#: lib/heddle_ui/live/integration_live/index.ex:39
+#: lib/heddle_ui/live/integration_live/index.ex:503
 #, elixir-autogen, elixir-format
 msgid "Integrations"
 msgstr "Integrações"
 
-#: lib/heddle_ui/live/integration_live/index.ex:388
+#: lib/heddle_ui/live/integration_live/index.ex:1029
 #, elixir-autogen, elixir-format
 msgid "Its nodes will leave the sidebar. Remove it?"
 msgstr "Os nós dela vão sair da barra lateral. Remover?"
 
-#: lib/heddle_ui/live/integration_live/index.ex:253
+#: lib/heddle_ui/live/integration_live/index.ex:694
 #, elixir-autogen, elixir-format
 msgid "No integrations found."
 msgstr "Nenhuma integração encontrada."
 
-#: lib/heddle_ui/live/integration_live/index.ex:252
+#: lib/heddle_ui/live/integration_live/index.ex:693
 #, elixir-autogen, elixir-format
 msgid "No integrations installed yet."
 msgstr "Nenhuma integração instalada ainda."
@@ -4306,101 +4324,100 @@ msgstr "Nenhuma integração instalada ainda."
 msgid "Not installed"
 msgstr "Não instaladas"
 
-#: lib/heddle_ui/live/integration_live/index.ex:290
+#: lib/heddle_ui/live/integration_live/index.ex:947
 #, elixir-autogen, elixir-format
 msgid "Official"
 msgstr "Oficial"
 
-#: lib/heddle_ui/live/integration_live/index.ex:382
+#: lib/heddle_ui/live/integration_live/index.ex:1023
 #, elixir-autogen, elixir-format
 msgid "Remove it from the flows that use it first."
 msgstr "Tire-a dos fluxos que a usam primeiro."
 
-#: lib/heddle_ui/live/integration_live/index.ex:236
-#, elixir-autogen, elixir-format
-msgid "Search integrations"
-msgstr "Buscar integrações"
-
-#: lib/heddle_ui/live/integration_live/index.ex:188
+#: lib/heddle_ui/live/integration_live/index.ex:506
 #, elixir-autogen, elixir-format
 msgid "Services the flows of this workspace can reach. The editor's node sidebar shows only the installed ones."
 msgstr "Serviços que os fluxos deste workspace podem acessar. A barra de nós do editor mostra só as instaladas."
 
-#: lib/heddle_ui/live/integration_live/index.ex:328
+#: lib/heddle_ui/live/integration_live/index.ex:900
 #, elixir-autogen, elixir-format
 msgid "Used by 1 flow"
 msgid_plural "Used by %{count} flows"
 msgstr[0] "Usada por 1 fluxo"
 msgstr[1] "Usada por %{count} fluxos"
 
-#: lib/heddle_ui/live/integration_live/index.ex:105
+#: lib/heddle_ui/live/integration_live/index.ex:163
 #, elixir-autogen, elixir-format
 msgid "Your role in this workspace can't change integrations."
 msgstr "Seu papel neste workspace não permite alterar integrações."
 
-#: lib/heddle_ui/live/flow_live/editor.ex:173
+#: lib/heddle_ui/live/flow_live/editor.ex:175
 #, elixir-autogen, elixir-format
 msgid "Your role in this workspace can't install integrations."
 msgstr "Seu papel neste workspace não permite instalar integrações."
 
-#: lib/heddle_ui/live/integration_live/index.ex:202
+#: lib/heddle_ui/live/integration_live/index.ex:530
+#: lib/heddle_ui/live/integration_live/index.ex:579
 #, elixir-autogen, elixir-format
 msgctxt "integrations filter"
 msgid "All"
 msgstr "Todas"
 
-#: lib/heddle_ui/live/integration_live/index.ex:203
+#: lib/heddle_ui/live/integration_live/index.ex:580
 #, elixir-autogen, elixir-format
 msgctxt "integrations filter"
 msgid "Installed"
 msgstr "Instaladas"
 
-#: lib/heddle_ui/live/integration_live/index.ex:79
+#: lib/heddle_ui/live/integration_live/index.ex:137
 #, elixir-autogen, elixir-format
 msgid "%{name} updated."
 msgstr "%{name} atualizada."
 
-#: lib/heddle_ui/live/integration_live/index.ex:297
+#: lib/heddle_ui/live/integration_live/index.ex:938
 #, elixir-autogen, elixir-format
 msgid "Community"
 msgstr "Comunidade"
 
-#: lib/heddle_ui/live/integration_live/index.ex:357
+#: lib/heddle_ui/live/integration_live/index.ex:998
 #, elixir-autogen, elixir-format
 msgid "Community integrations aren't reviewed by Heddle, and their nodes send what they get to their service. Install it?"
 msgstr "Integrações da comunidade não são revisadas pelo Heddle, e os nós delas enviam o que recebem ao serviço delas. Instalar?"
 
-#: lib/heddle_ui/live/integration_live/index.ex:343
+#: lib/heddle_ui/live/integration_live/index.ex:984
 #, elixir-autogen, elixir-format
 msgid "Every workspace that has it will run version %{version}. Update?"
 msgstr "Todo workspace que a usa vai rodar a versão %{version}. Atualizar?"
 
-#: lib/heddle_ui/live/integration_live/index.ex:301
+#: lib/heddle_ui/live/integration_live/index.ex:845
+#: lib/heddle_ui/live/integration_live/index.ex:942
+#: lib/heddle_ui/live/integration_live/index.ex:1099
 #, elixir-autogen, elixir-format
 msgid "Not reviewed by Heddle. It sends what its nodes get to its service."
 msgstr "Não revisada pelo Heddle. Ela envia ao serviço dela o que os nós recebem."
 
-#: lib/heddle_ui/live/integration_live/index.ex:303
+#: lib/heddle_ui/live/integration_live/index.ex:848
+#: lib/heddle_ui/live/integration_live/index.ex:944
 #, elixir-autogen, elixir-format
 msgid "Not verified"
 msgstr "Não verificada"
 
-#: lib/heddle_ui/live/integration_live/index.ex:68
+#: lib/heddle_ui/live/integration_live/index.ex:126
 #, elixir-autogen, elixir-format
 msgid "This integration couldn't be installed. Its manifest is invalid or takes the name of an official one."
 msgstr "Não foi possível instalar esta integração. O manifesto é inválido ou usa o nome de uma oficial."
 
-#: lib/heddle_ui/live/integration_live/index.ex:82
+#: lib/heddle_ui/live/integration_live/index.ex:140
 #, elixir-autogen, elixir-format
 msgid "This integration couldn't be updated."
 msgstr "Não foi possível atualizar esta integração."
 
-#: lib/heddle_ui/live/integration_live/index.ex:348
+#: lib/heddle_ui/live/integration_live/index.ex:989
 #, elixir-autogen, elixir-format
 msgid "Update to v%{version}"
 msgstr "Atualizar para v%{version}"
 
-#: lib/heddle_ui/live/integration_live/index.ex:204
+#: lib/heddle_ui/live/integration_live/index.ex:583
 #, elixir-autogen, elixir-format
 msgctxt "integrations filter"
 msgid "Community"
@@ -4497,42 +4514,42 @@ msgstr "Esta conexão expirou. Tente de novo."
 msgid "Your role in this workspace can't add credentials."
 msgstr "Seu papel neste workspace não permite adicionar credenciais."
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:452
+#: lib/heddle_ui/components/modals/node_config_modal.ex:473
 #, elixir-autogen, elixir-format
 msgid "%{service} refused the address: %{error}"
 msgstr "%{service} recusou o endereço: %{error}"
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:465
+#: lib/heddle_ui/components/modals/node_config_modal.ex:486
 #, elixir-autogen, elixir-format
 msgid "Heddle gives this address to %{service} when the flow is published. What arrives is in %{placeholder}."
 msgstr "O Heddle passa este endereço ao %{service} quando o fluxo é publicado. O que chega fica em %{placeholder}."
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:325
+#: lib/heddle_ui/components/modals/node_config_modal.ex:346
 #, elixir-autogen, elixir-format
 msgid "Load again"
 msgstr "Carregar de novo"
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:325
+#: lib/heddle_ui/components/modals/node_config_modal.ex:346
 #, elixir-autogen, elixir-format
 msgid "Load from the service"
 msgstr "Carregar do serviço"
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:358
+#: lib/heddle_ui/components/modals/node_config_modal.ex:379
 #, elixir-autogen, elixir-format
 msgid "No options yet."
 msgstr "Nenhuma opção ainda."
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:459
+#: lib/heddle_ui/components/modals/node_config_modal.ex:480
 #, elixir-autogen, elixir-format
 msgid "Paste this address in %{service}, where it sends its events. What arrives is in %{placeholder}."
 msgstr "Cole este endereço no %{service}, onde ele envia os eventos. O que chega fica em %{placeholder}."
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:281
+#: lib/heddle_ui/components/modals/node_config_modal.ex:302
 #, elixir-autogen, elixir-format
 msgid "Pick one"
 msgstr "Escolha um"
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:419
+#: lib/heddle_ui/components/modals/node_config_modal.ex:440
 #, elixir-autogen, elixir-format
 msgid "Publish to get it"
 msgstr "Publique para obter"
@@ -4542,7 +4559,422 @@ msgstr "Publique para obter"
 msgid "This node no longer has an integration."
 msgstr "Este nó não tem mais uma integração."
 
-#: lib/heddle_ui/components/modals/node_config_modal.ex:413
+#: lib/heddle_ui/components/modals/node_config_modal.ex:434
 #, elixir-autogen, elixir-format
 msgid "Webhook address"
 msgstr "Endereço do webhook"
+
+#: lib/heddle_ui/components/modals/node_config_modal.ex:646
+#, elixir-autogen, elixir-format
+msgid "Anyone with the link can talk to it, each in a conversation of their own. It talks with what is published."
+msgstr "Qualquer pessoa com o link pode conversar, cada uma numa conversa só dela. Conversa com o que está publicado."
+
+#: lib/heddle_ui/components/modals/node_config_modal.ex:659
+#: lib/heddle_ui/live/chat_live/show.ex:77
+#: lib/heddle_ui/live/chat_live/show.ex:90
+#, elixir-autogen, elixir-format
+msgid "Chat"
+msgstr "Conversar"
+
+#: lib/heddle_ui/components/modals/node_config_modal.ex:607
+#, elixir-autogen, elixir-format
+msgid "Chat link"
+msgstr "Link do chat"
+
+#: lib/heddle_ui/live/flow_live/index.ex:187
+#, elixir-autogen, elixir-format
+msgid "From a template"
+msgstr "A partir de um modelo"
+
+#: lib/heddle_ui/components/modals/node_config_modal.ex:739
+#, elixir-autogen, elixir-format
+msgid "Nothing yet."
+msgstr "Nada ainda."
+
+#: lib/heddle_ui/live/flow_live/package_manager.ex:56
+#, elixir-autogen, elixir-format
+msgid "Panel"
+msgstr "Painel"
+
+#: lib/heddle_ui/live/chat_live/show.ex:184
+#, elixir-autogen, elixir-format
+msgid "Publish the flow to talk to it"
+msgstr "Publique o fluxo para conversar"
+
+#: lib/heddle_ui/components/modals/node_config_modal.ex:700
+#, elixir-autogen, elixir-format
+msgid "Refresh"
+msgstr "Atualizar"
+
+#: lib/heddle_ui/live/chat_live/show.ex:228
+#, elixir-autogen, elixir-format
+msgid "Send a message to start."
+msgstr "Mande uma mensagem para começar."
+
+#: lib/heddle_ui/live/flow_live/package_manager.ex:108
+#, elixir-autogen, elixir-format
+msgid "The chat has a new link. The old one no longer works."
+msgstr "O chat tem um novo link. O antigo não funciona mais."
+
+#: lib/heddle_ui/live/chat_live/show.ex:189
+#, elixir-autogen, elixir-format
+msgid "The chat talks to what is published. Publish the flow, then try again."
+msgstr "O chat conversa com o que está publicado. Publique o fluxo e tente de novo."
+
+#: lib/heddle_ui/live/chat_live/show.ex:190
+#, elixir-autogen, elixir-format
+msgid "The link may have changed, or the flow is no longer published."
+msgstr "O link pode ter mudado, ou o fluxo não está mais publicado."
+
+#: lib/heddle_ui/live/chat_live/show.ex:185
+#, elixir-autogen, elixir-format
+msgid "This chat isn't here"
+msgstr "Este chat não está aqui"
+
+#: lib/heddle_ui/live/flow_live/package_manager.ex:56
+#, elixir-autogen, elixir-format
+msgid "This panel couldn't be read now."
+msgstr "Não deu para ler este painel agora."
+
+#: lib/heddle_ui/live/chat_live/show.ex:206
+#, elixir-autogen, elixir-format
+msgid "Trying %{name}. This conversation is yours alone, and runs what is published."
+msgstr "Testando %{name}. Esta conversa é só sua e roda o que está publicado."
+
+#: lib/heddle_ui/components/modals/node_config_modal.ex:693
+#, elixir-autogen, elixir-format
+msgid "While it runs"
+msgstr "Enquanto roda"
+
+#: lib/heddle_ui/live/chat_live/show.ex:277
+#, elixir-autogen, elixir-format
+msgid "Write a message"
+msgstr "Escreva uma mensagem"
+
+#: lib/heddle_ui/live/chat_live/show.ex:108
+#, elixir-autogen, elixir-format
+msgid "You sent many messages in a row. Wait a minute and try again."
+msgstr "Você mandou muitas mensagens seguidas. Espere um minuto e tente de novo."
+
+#: lib/heddle_ui/live/flow_live/package_manager.ex:111
+#, elixir-autogen, elixir-format
+msgid "Your role in this workspace can't change this chat."
+msgstr "Seu papel neste workspace não permite alterar este chat."
+
+#: lib/heddle_ui/live/integration_live/index.ex:663
+#, elixir-autogen, elixir-format
+msgid "1 integration"
+msgid_plural "%{count} integrations"
+msgstr[0] "1 integração"
+msgstr[1] "%{count} integrações"
+
+#: lib/heddle_ui/live/integration_live/index.ex:912
+#, elixir-autogen, elixir-format
+msgid "1 trigger"
+msgid_plural "%{count} triggers"
+msgstr[0] "1 gatilho"
+msgstr[1] "%{count} gatilhos"
+
+#: lib/heddle_ui/live/integration_live/index.ex:1122
+#, elixir-autogen, elixir-format
+msgid "API documentation"
+msgstr "Documentação da API"
+
+#: lib/heddle_ui/live/integration_live/index.ex:370
+#, elixir-autogen, elixir-format
+msgid "Accounting"
+msgstr "Contabilidade"
+
+#: lib/heddle_ui/live/integration_live/index.ex:642
+#, elixir-autogen, elixir-format
+msgid "All categories"
+msgstr "Todas as categorias"
+
+#: lib/heddle_ui/live/integration_live/index.ex:372
+#, elixir-autogen, elixir-format
+msgid "Analytics"
+msgstr "Análise de dados"
+
+#: lib/heddle_ui/live/integration_live/index.ex:1109
+#, elixir-autogen, elixir-format
+msgid "Author"
+msgstr "Autor"
+
+#: lib/heddle_ui/live/integration_live/index.ex:373
+#, elixir-autogen, elixir-format
+msgid "Banking"
+msgstr "Bancos"
+
+#: lib/heddle_ui/live/integration_live/index.ex:374
+#, elixir-autogen, elixir-format
+msgid "CMS"
+msgstr "CMS"
+
+#: lib/heddle_ui/live/integration_live/index.ex:376
+#, elixir-autogen, elixir-format
+msgid "CRM"
+msgstr "CRM"
+
+#: lib/heddle_ui/live/integration_live/index.ex:526
+#, elixir-autogen, elixir-format
+msgid "Categories"
+msgstr "Categorias"
+
+#: lib/heddle_ui/live/integration_live/index.ex:1103
+#, elixir-autogen, elixir-format
+msgid "Category"
+msgstr "Categoria"
+
+#: lib/heddle_ui/live/integration_live/index.ex:678
+#: lib/heddle_ui/live/integration_live/index.ex:703
+#, elixir-autogen, elixir-format
+msgid "Clear filters"
+msgstr "Limpar filtros"
+
+#: lib/heddle_ui/live/integration_live/index.ex:375
+#, elixir-autogen, elixir-format
+msgid "Communication"
+msgstr "Comunicação"
+
+#: lib/heddle_ui/live/integration_live/index.ex:397
+#, elixir-autogen, elixir-format
+msgid "Customer support"
+msgstr "Atendimento"
+
+#: lib/heddle_ui/live/integration_live/index.ex:458
+#, elixir-autogen, elixir-format
+msgid "Cypher queries on a Neo4j graph."
+msgstr "Consultas Cypher em um grafo Neo4j."
+
+#: lib/heddle_ui/live/integration_live/index.ex:377
+#, elixir-autogen, elixir-format
+msgid "Data"
+msgstr "Dados"
+
+#: lib/heddle_ui/live/integration_live/index.ex:378
+#, elixir-autogen, elixir-format
+msgid "Databases"
+msgstr "Bancos de dados"
+
+#: lib/heddle_ui/live/integration_live/index.ex:379
+#, elixir-autogen, elixir-format
+msgid "Development"
+msgstr "Desenvolvimento"
+
+#: lib/heddle_ui/live/integration_live/index.ex:444
+#, elixir-autogen, elixir-format
+msgid "Documents and searches in Elasticsearch indices."
+msgstr "Documentos e buscas em índices do Elasticsearch."
+
+#: lib/heddle_ui/live/integration_live/index.ex:456
+#, elixir-autogen, elixir-format
+msgid "Documents of MongoDB collections: find, insert, update, delete and aggregate."
+msgstr "Documentos de coleções do MongoDB: buscar, inserir, atualizar, apagar e agregar."
+
+#: lib/heddle_ui/live/integration_live/index.ex:380
+#, elixir-autogen, elixir-format
+msgid "E-commerce"
+msgstr "E-commerce"
+
+#: lib/heddle_ui/live/integration_live/index.ex:383
+#, elixir-autogen, elixir-format
+msgid "E-signature"
+msgstr "Assinatura eletrônica"
+
+#: lib/heddle_ui/live/integration_live/index.ex:382
+#, elixir-autogen, elixir-format
+msgid "ERP"
+msgstr "ERP"
+
+#: lib/heddle_ui/live/integration_live/index.ex:384
+#, elixir-autogen, elixir-format
+msgid "Events"
+msgstr "Eventos"
+
+#: lib/heddle_ui/live/integration_live/index.ex:385
+#, elixir-autogen, elixir-format
+msgid "Files"
+msgstr "Arquivos"
+
+#: lib/heddle_ui/live/integration_live/index.ex:450
+#, elixir-autogen, elixir-format
+msgid "Files on an FTP or SFTP server: list, download, upload, move and delete."
+msgstr "Arquivos em um servidor FTP ou SFTP: listar, baixar, enviar, mover e apagar."
+
+#: lib/heddle_ui/live/integration_live/index.ex:1127
+#, elixir-autogen, elixir-format
+msgid "Flows that use it"
+msgstr "Fluxos que usam"
+
+#: lib/heddle_ui/live/integration_live/index.ex:387
+#, elixir-autogen, elixir-format
+msgid "Forms"
+msgstr "Formulários"
+
+#: lib/heddle_ui/live/integration_live/index.ex:388
+#, elixir-autogen, elixir-format
+msgid "HR"
+msgstr "RH"
+
+#: lib/heddle_ui/live/integration_live/index.ex:386
+#, elixir-autogen, elixir-format
+msgid "Invoices and taxes"
+msgstr "Notas fiscais e impostos"
+
+#: lib/heddle_ui/live/integration_live/index.ex:441
+#, elixir-autogen, elixir-format
+msgid "Items of Amazon DynamoDB tables: get, put, update, delete, query and scan."
+msgstr "Itens de tabelas do Amazon DynamoDB: ler, gravar, atualizar, apagar, consultar e varrer."
+
+#: lib/heddle_ui/live/integration_live/index.ex:461
+#, elixir-autogen, elixir-format
+msgid "Keys, hashes, lists and channels of a Redis server."
+msgstr "Chaves, hashes, listas e canais de um servidor Redis."
+
+#: lib/heddle_ui/live/integration_live/index.ex:389
+#, elixir-autogen, elixir-format
+msgid "Logistics"
+msgstr "Logística"
+
+#: lib/heddle_ui/live/integration_live/index.ex:390
+#, elixir-autogen, elixir-format
+msgid "Marketing"
+msgstr "Marketing"
+
+#: lib/heddle_ui/live/integration_live/index.ex:467
+#, elixir-autogen, elixir-format
+msgid "Messages, channels and files in a Slack workspace."
+msgstr "Mensagens, canais e arquivos em um workspace do Slack."
+
+#: lib/heddle_ui/live/integration_live/index.ex:391
+#, elixir-autogen, elixir-format
+msgid "Messaging"
+msgstr "Mensagens"
+
+#: lib/heddle_ui/live/integration_live/index.ex:631
+#, elixir-autogen, elixir-format
+msgid "Most actions"
+msgstr "Mais ações"
+
+#: lib/heddle_ui/live/integration_live/index.ex:629
+#, elixir-autogen, elixir-format
+msgid "Name, A to Z"
+msgstr "Nome, de A a Z"
+
+#: lib/heddle_ui/live/integration_live/index.ex:464
+#, elixir-autogen, elixir-format
+msgid "Objects in an S3 bucket, of AWS or any S3-compatible storage."
+msgstr "Objetos em um bucket S3, da AWS ou de qualquer armazenamento compatível."
+
+#: lib/heddle_ui/live/integration_live/index.ex:398
+#, elixir-autogen, elixir-format
+msgid "Other"
+msgstr "Outras"
+
+#: lib/heddle_ui/live/integration_live/index.ex:392
+#, elixir-autogen, elixir-format
+msgid "Payments"
+msgstr "Pagamentos"
+
+#: lib/heddle_ui/live/integration_live/index.ex:393
+#, elixir-autogen, elixir-format
+msgid "Productivity"
+msgstr "Produtividade"
+
+#: lib/heddle_ui/live/integration_live/index.ex:394
+#, elixir-autogen, elixir-format
+msgid "Projects"
+msgstr "Projetos"
+
+#: lib/heddle_ui/live/integration_live/index.ex:470
+#, elixir-autogen, elixir-format
+msgid "Queries on PostgreSQL, MySQL, SQL Server and SQLite databases."
+msgstr "Consultas em bancos PostgreSQL, MySQL, SQL Server e SQLite."
+
+#: lib/heddle_ui/live/integration_live/index.ex:438
+#, elixir-autogen, elixir-format
+msgid "Queries on an Apache Cassandra cluster."
+msgstr "Consultas em um cluster Apache Cassandra."
+
+#: lib/heddle_ui/live/integration_live/index.ex:627
+#, elixir-autogen, elixir-format
+msgid "Relevance"
+msgstr "Relevância"
+
+#: lib/heddle_ui/live/integration_live/index.ex:453
+#, elixir-autogen, elixir-format
+msgid "Rows of a Google Sheets spreadsheet: read, add, update and clear."
+msgstr "Linhas de uma planilha do Google Sheets: ler, adicionar, atualizar e limpar."
+
+#: lib/heddle_ui/live/integration_live/index.ex:395
+#, elixir-autogen, elixir-format
+msgid "Scheduling"
+msgstr "Agendamento"
+
+#: lib/heddle_ui/live/integration_live/index.ex:447
+#, elixir-autogen, elixir-format
+msgid "Send email by SMTP and read a mailbox by IMAP."
+msgstr "Envia e-mails por SMTP e lê uma caixa por IMAP."
+
+#: lib/heddle_ui/live/integration_live/index.ex:731
+#, elixir-autogen, elixir-format
+msgid "Showing %{loaded} of %{total}. Show more"
+msgstr "Mostrando %{loaded} de %{total}. Mostrar mais"
+
+#: lib/heddle_ui/live/integration_live/index.ex:396
+#, elixir-autogen, elixir-format
+msgid "Social media"
+msgstr "Redes sociais"
+
+#: lib/heddle_ui/live/integration_live/index.ex:620
+#, elixir-autogen, elixir-format
+msgid "Sort by"
+msgstr "Ordenar por"
+
+#: lib/heddle_ui/live/integration_live/index.ex:1111
+#: lib/heddle_ui/live/integration_live/index.ex:1143
+#, elixir-autogen, elixir-format
+msgid "Triggers"
+msgstr "Gatilhos"
+
+#: lib/heddle_ui/live/integration_live/index.ex:1106
+#, elixir-autogen, elixir-format
+msgid "Version"
+msgstr "Versão"
+
+#: lib/heddle_ui/live/integration_live/index.ex:512
+#, elixir-autogen, elixir-format
+msgid "available"
+msgstr "disponíveis"
+
+#: lib/heddle_ui/live/integration_live/index.ex:665
+#, elixir-autogen, elixir-format
+msgid "in"
+msgstr "em"
+
+#: lib/heddle_ui/live/integration_live/index.ex:514
+#, elixir-autogen, elixir-format
+msgid "installed"
+msgstr "instaladas"
+
+#: lib/heddle_ui/live/integration_live/index.ex:513
+#, elixir-autogen, elixir-format
+msgid "official"
+msgstr "oficiais"
+
+#: lib/heddle_ui/live/integration_live/index.ex:582
+#, elixir-autogen, elixir-format
+msgctxt "integrations filter"
+msgid "Official"
+msgstr "Oficiais"
+
+#: lib/heddle_ui/live/integration_live/index.ex:588
+#, elixir-autogen, elixir-format
+msgctxt "integrations filter"
+msgid "Updates"
+msgstr "Atualizações"
+
+#: lib/heddle_ui/live/integration_live/index.ex:563
+#, elixir-autogen, elixir-format
+msgid "Search integrations"
+msgstr "Buscar integrações"
