@@ -13,8 +13,8 @@ msgstr ""
 
 #: lib/heddle_ui/components/core_components.ex:435
 #: lib/heddle_ui/live/api_key_live/index.ex:224
-#: lib/heddle_ui/live/integration_live/index.ex:1171
-#: lib/heddle_ui/live/integration_live/index.ex:1210
+#: lib/heddle_ui/live/integration_live/index.ex:1175
+#: lib/heddle_ui/live/integration_live/index.ex:1214
 #, elixir-autogen, elixir-format
 msgid "Actions"
 msgstr "Ações"
@@ -438,7 +438,7 @@ msgstr "Excluir conexão"
 
 #: lib/heddle_ui/components/flow/form_fields_editor.ex:189
 #: lib/heddle_ui/components/flow/validation_rules_editor.ex:297
-#: lib/heddle_ui/live/integration_live/index.ex:429
+#: lib/heddle_ui/live/integration_live/index.ex:430
 #: lib/heddle_ui/live/user_live/index.ex:136
 #: lib/heddle_ui/live/user_live/register.ex:83
 #: lib/heddle_ui/live/user_live/setup.ex:71
@@ -1614,8 +1614,8 @@ msgid "Previous chats"
 msgstr "Conversas anteriores"
 
 #: lib/heddle_ui/components/modals/webhook_test_modal.ex:93
-#: lib/heddle_ui/live/integration_live/index.ex:1085
-#: lib/heddle_ui/live/integration_live/index.ex:1094
+#: lib/heddle_ui/live/integration_live/index.ex:1089
+#: lib/heddle_ui/live/integration_live/index.ex:1098
 #: lib/heddle_ui/live/workspace_live/show.ex:292
 #, elixir-autogen, elixir-format
 msgid "Remove"
@@ -2681,7 +2681,7 @@ msgstr "Voltar ao rascunho"
 
 #: lib/heddle_ui/components/flow/version_history.ex:32
 #: lib/heddle_ui/components/modals/create_integration_modal.ex:101
-#: lib/heddle_ui/live/integration_live/index.ex:1141
+#: lib/heddle_ui/live/integration_live/index.ex:1145
 #, elixir-autogen, elixir-format
 msgid "Close"
 msgstr "Fechar"
@@ -4262,14 +4262,14 @@ msgstr "%{name} instalada."
 msgid "%{name} removed."
 msgstr "%{name} removida."
 
-#: lib/heddle_ui/live/integration_live/index.ex:940
+#: lib/heddle_ui/live/integration_live/index.ex:944
 #, elixir-autogen, elixir-format
 msgid "+%{count} more"
 msgstr "+%{count}"
 
 #: lib/heddle_ui/components/flow/node_sidebar.ex:115
 #: lib/heddle_ui/components/modals/create_integration_modal.ex:196
-#: lib/heddle_ui/live/integration_live/index.ex:966
+#: lib/heddle_ui/live/integration_live/index.ex:970
 #, elixir-autogen, elixir-format
 msgid "1 action"
 msgid_plural "%{count} actions"
@@ -4287,37 +4287,37 @@ msgid "Flows still use %{name}."
 msgstr "Ainda há fluxos usando %{name}."
 
 #: lib/heddle_ui/components/flow/node_sidebar.ex:125
-#: lib/heddle_ui/live/integration_live/index.ex:1064
-#: lib/heddle_ui/live/integration_live/index.ex:1073
+#: lib/heddle_ui/live/integration_live/index.ex:1068
+#: lib/heddle_ui/live/integration_live/index.ex:1077
 #, elixir-autogen, elixir-format
 msgid "Install"
 msgstr "Instalar"
 
-#: lib/heddle_ui/live/integration_live/index.ex:947
-#: lib/heddle_ui/live/integration_live/index.ex:953
-#: lib/heddle_ui/live/integration_live/index.ex:1133
+#: lib/heddle_ui/live/integration_live/index.ex:951
+#: lib/heddle_ui/live/integration_live/index.ex:957
+#: lib/heddle_ui/live/integration_live/index.ex:1137
 #, elixir-autogen, elixir-format
 msgid "Installed"
 msgstr "Instalada"
 
 #: lib/heddle_ui/components/layouts.ex:116
 #: lib/heddle_ui/live/integration_live/index.ex:41
-#: lib/heddle_ui/live/integration_live/index.ex:551
+#: lib/heddle_ui/live/integration_live/index.ex:555
 #, elixir-autogen, elixir-format
 msgid "Integrations"
 msgstr "Integrações"
 
-#: lib/heddle_ui/live/integration_live/index.ex:1090
+#: lib/heddle_ui/live/integration_live/index.ex:1094
 #, elixir-autogen, elixir-format
 msgid "Its nodes will leave the sidebar. Remove it?"
 msgstr "Os nós dela vão sair da barra lateral. Remover?"
 
-#: lib/heddle_ui/live/integration_live/index.ex:753
+#: lib/heddle_ui/live/integration_live/index.ex:757
 #, elixir-autogen, elixir-format
 msgid "No integrations found."
 msgstr "Nenhuma integração encontrada."
 
-#: lib/heddle_ui/live/integration_live/index.ex:752
+#: lib/heddle_ui/live/integration_live/index.ex:756
 #, elixir-autogen, elixir-format
 msgid "No integrations installed yet."
 msgstr "Nenhuma integração instalada ainda."
@@ -4327,22 +4327,22 @@ msgstr "Nenhuma integração instalada ainda."
 msgid "Not installed"
 msgstr "Não instaladas"
 
-#: lib/heddle_ui/live/integration_live/index.ex:1008
+#: lib/heddle_ui/live/integration_live/index.ex:1012
 #, elixir-autogen, elixir-format
 msgid "Official"
 msgstr "Oficial"
 
-#: lib/heddle_ui/live/integration_live/index.ex:1084
+#: lib/heddle_ui/live/integration_live/index.ex:1088
 #, elixir-autogen, elixir-format
 msgid "Remove it from the flows that use it first."
 msgstr "Tire-a dos fluxos que a usam primeiro."
 
-#: lib/heddle_ui/live/integration_live/index.ex:554
+#: lib/heddle_ui/live/integration_live/index.ex:558
 #, elixir-autogen, elixir-format
 msgid "Services the flows of this workspace can reach. The editor's node sidebar shows only the installed ones."
 msgstr "Serviços que os fluxos deste workspace podem acessar. A barra de nós do editor mostra só as instaladas."
 
-#: lib/heddle_ui/live/integration_live/index.ex:961
+#: lib/heddle_ui/live/integration_live/index.ex:965
 #, elixir-autogen, elixir-format
 msgid "Used by 1 flow"
 msgid_plural "Used by %{count} flows"
@@ -4359,14 +4359,14 @@ msgstr "Seu papel neste workspace não permite alterar integrações."
 msgid "Your role in this workspace can't install integrations."
 msgstr "Seu papel neste workspace não permite instalar integrações."
 
-#: lib/heddle_ui/live/integration_live/index.ex:589
-#: lib/heddle_ui/live/integration_live/index.ex:638
+#: lib/heddle_ui/live/integration_live/index.ex:593
+#: lib/heddle_ui/live/integration_live/index.ex:642
 #, elixir-autogen, elixir-format
 msgctxt "integrations filter"
 msgid "All"
 msgstr "Todas"
 
-#: lib/heddle_ui/live/integration_live/index.ex:639
+#: lib/heddle_ui/live/integration_live/index.ex:643
 #, elixir-autogen, elixir-format
 msgctxt "integrations filter"
 msgid "Installed"
@@ -4377,30 +4377,30 @@ msgstr "Instaladas"
 msgid "%{name} updated."
 msgstr "%{name} atualizada."
 
-#: lib/heddle_ui/live/integration_live/index.ex:999
+#: lib/heddle_ui/live/integration_live/index.ex:1003
 #, elixir-autogen, elixir-format
 msgid "Community"
 msgstr "Comunidade"
 
-#: lib/heddle_ui/live/integration_live/index.ex:1059
+#: lib/heddle_ui/live/integration_live/index.ex:1063
 #, elixir-autogen, elixir-format
 msgid "Community integrations aren't reviewed by Heddle, and their nodes send what they get to their service. Install it?"
 msgstr "Integrações da comunidade não são revisadas pelo Heddle, e os nós delas enviam o que recebem ao serviço delas. Instalar?"
 
-#: lib/heddle_ui/live/integration_live/index.ex:1045
+#: lib/heddle_ui/live/integration_live/index.ex:1049
 #, elixir-autogen, elixir-format
 msgid "Every workspace that has it will run version %{version}. Update?"
 msgstr "Todo workspace que a usa vai rodar a versão %{version}. Atualizar?"
 
-#: lib/heddle_ui/live/integration_live/index.ex:906
-#: lib/heddle_ui/live/integration_live/index.ex:1003
-#: lib/heddle_ui/live/integration_live/index.ex:1160
+#: lib/heddle_ui/live/integration_live/index.ex:910
+#: lib/heddle_ui/live/integration_live/index.ex:1007
+#: lib/heddle_ui/live/integration_live/index.ex:1164
 #, elixir-autogen, elixir-format
 msgid "Not reviewed by Heddle. It sends what its nodes get to its service."
 msgstr "Não revisada pelo Heddle. Ela envia ao serviço dela o que os nós recebem."
 
-#: lib/heddle_ui/live/integration_live/index.ex:909
-#: lib/heddle_ui/live/integration_live/index.ex:1005
+#: lib/heddle_ui/live/integration_live/index.ex:913
+#: lib/heddle_ui/live/integration_live/index.ex:1009
 #, elixir-autogen, elixir-format
 msgid "Not verified"
 msgstr "Não verificada"
@@ -4415,12 +4415,12 @@ msgstr "Não foi possível instalar esta integração. O manifesto é inválido 
 msgid "This integration couldn't be updated."
 msgstr "Não foi possível atualizar esta integração."
 
-#: lib/heddle_ui/live/integration_live/index.ex:1050
+#: lib/heddle_ui/live/integration_live/index.ex:1054
 #, elixir-autogen, elixir-format
 msgid "Update to v%{version}"
 msgstr "Atualizar para v%{version}"
 
-#: lib/heddle_ui/live/integration_live/index.ex:642
+#: lib/heddle_ui/live/integration_live/index.ex:646
 #, elixir-autogen, elixir-format
 msgctxt "integrations filter"
 msgid "Community"
@@ -4664,7 +4664,7 @@ msgstr "Você mandou muitas mensagens seguidas. Espere um minuto e tente de novo
 msgid "Your role in this workspace can't change this chat."
 msgstr "Seu papel neste workspace não permite alterar este chat."
 
-#: lib/heddle_ui/live/integration_live/index.ex:722
+#: lib/heddle_ui/live/integration_live/index.ex:726
 #, elixir-autogen, elixir-format
 msgid "1 integration"
 msgid_plural "%{count} integrations"
@@ -4672,14 +4672,14 @@ msgstr[0] "1 integração"
 msgstr[1] "%{count} integrações"
 
 #: lib/heddle_ui/components/modals/create_integration_modal.ex:199
-#: lib/heddle_ui/live/integration_live/index.ex:973
+#: lib/heddle_ui/live/integration_live/index.ex:977
 #, elixir-autogen, elixir-format
 msgid "1 trigger"
 msgid_plural "%{count} triggers"
 msgstr[0] "1 gatilho"
 msgstr[1] "%{count} gatilhos"
 
-#: lib/heddle_ui/live/integration_live/index.ex:1183
+#: lib/heddle_ui/live/integration_live/index.ex:1187
 #, elixir-autogen, elixir-format
 msgid "API documentation"
 msgstr "Documentação da API"
@@ -4689,7 +4689,7 @@ msgstr "Documentação da API"
 msgid "Accounting"
 msgstr "Contabilidade"
 
-#: lib/heddle_ui/live/integration_live/index.ex:701
+#: lib/heddle_ui/live/integration_live/index.ex:705
 #, elixir-autogen, elixir-format
 msgid "All categories"
 msgstr "Todas as categorias"
@@ -4699,7 +4699,7 @@ msgstr "Todas as categorias"
 msgid "Analytics"
 msgstr "Análise de dados"
 
-#: lib/heddle_ui/live/integration_live/index.ex:1170
+#: lib/heddle_ui/live/integration_live/index.ex:1174
 #, elixir-autogen, elixir-format
 msgid "Author"
 msgstr "Autor"
@@ -4719,18 +4719,18 @@ msgstr "CMS"
 msgid "CRM"
 msgstr "CRM"
 
-#: lib/heddle_ui/live/integration_live/index.ex:585
+#: lib/heddle_ui/live/integration_live/index.ex:589
 #, elixir-autogen, elixir-format
 msgid "Categories"
 msgstr "Categorias"
 
-#: lib/heddle_ui/live/integration_live/index.ex:1164
+#: lib/heddle_ui/live/integration_live/index.ex:1168
 #, elixir-autogen, elixir-format
 msgid "Category"
 msgstr "Categoria"
 
-#: lib/heddle_ui/live/integration_live/index.ex:737
-#: lib/heddle_ui/live/integration_live/index.ex:762
+#: lib/heddle_ui/live/integration_live/index.ex:741
+#: lib/heddle_ui/live/integration_live/index.ex:766
 #, elixir-autogen, elixir-format
 msgid "Clear filters"
 msgstr "Limpar filtros"
@@ -4740,12 +4740,12 @@ msgstr "Limpar filtros"
 msgid "Communication"
 msgstr "Comunicação"
 
-#: lib/heddle_ui/live/integration_live/index.ex:445
+#: lib/heddle_ui/live/integration_live/index.ex:447
 #, elixir-autogen, elixir-format
 msgid "Customer support"
 msgstr "Atendimento"
 
-#: lib/heddle_ui/live/integration_live/index.ex:506
+#: lib/heddle_ui/live/integration_live/index.ex:510
 #, elixir-autogen, elixir-format
 msgid "Cypher queries on a Neo4j graph."
 msgstr "Consultas Cypher em um grafo Neo4j."
@@ -4765,220 +4765,220 @@ msgstr "Bancos de dados"
 msgid "Development"
 msgstr "Desenvolvimento"
 
-#: lib/heddle_ui/live/integration_live/index.ex:492
+#: lib/heddle_ui/live/integration_live/index.ex:496
 #, elixir-autogen, elixir-format
 msgid "Documents and searches in Elasticsearch indices."
 msgstr "Documentos e buscas em índices do Elasticsearch."
 
-#: lib/heddle_ui/live/integration_live/index.ex:504
+#: lib/heddle_ui/live/integration_live/index.ex:508
 #, elixir-autogen, elixir-format
 msgid "Documents of MongoDB collections: find, insert, update, delete and aggregate."
 msgstr "Documentos de coleções do MongoDB: buscar, inserir, atualizar, apagar e agregar."
 
-#: lib/heddle_ui/live/integration_live/index.ex:428
+#: lib/heddle_ui/live/integration_live/index.ex:429
 #, elixir-autogen, elixir-format
 msgid "E-commerce"
 msgstr "E-commerce"
 
-#: lib/heddle_ui/live/integration_live/index.ex:431
+#: lib/heddle_ui/live/integration_live/index.ex:432
 #, elixir-autogen, elixir-format
 msgid "E-signature"
 msgstr "Assinatura eletrônica"
 
-#: lib/heddle_ui/live/integration_live/index.ex:430
+#: lib/heddle_ui/live/integration_live/index.ex:431
 #, elixir-autogen, elixir-format
 msgid "ERP"
 msgstr "ERP"
 
-#: lib/heddle_ui/live/integration_live/index.ex:432
+#: lib/heddle_ui/live/integration_live/index.ex:433
 #, elixir-autogen, elixir-format
 msgid "Events"
 msgstr "Eventos"
 
-#: lib/heddle_ui/live/integration_live/index.ex:433
+#: lib/heddle_ui/live/integration_live/index.ex:434
 #, elixir-autogen, elixir-format
 msgid "Files"
 msgstr "Arquivos"
 
-#: lib/heddle_ui/live/integration_live/index.ex:498
+#: lib/heddle_ui/live/integration_live/index.ex:502
 #, elixir-autogen, elixir-format
 msgid "Files on an FTP or SFTP server: list, download, upload, move and delete."
 msgstr "Arquivos em um servidor FTP ou SFTP: listar, baixar, enviar, mover e apagar."
 
-#: lib/heddle_ui/live/integration_live/index.ex:1188
+#: lib/heddle_ui/live/integration_live/index.ex:1192
 #, elixir-autogen, elixir-format
 msgid "Flows that use it"
 msgstr "Fluxos que usam"
 
-#: lib/heddle_ui/live/integration_live/index.ex:435
+#: lib/heddle_ui/live/integration_live/index.ex:436
 #, elixir-autogen, elixir-format
 msgid "Forms"
 msgstr "Formulários"
 
-#: lib/heddle_ui/live/integration_live/index.ex:436
+#: lib/heddle_ui/live/integration_live/index.ex:437
 #, elixir-autogen, elixir-format
 msgid "HR"
 msgstr "RH"
 
-#: lib/heddle_ui/live/integration_live/index.ex:434
+#: lib/heddle_ui/live/integration_live/index.ex:435
 #, elixir-autogen, elixir-format
 msgid "Invoices and taxes"
 msgstr "Notas fiscais e impostos"
 
-#: lib/heddle_ui/live/integration_live/index.ex:489
+#: lib/heddle_ui/live/integration_live/index.ex:493
 #, elixir-autogen, elixir-format
 msgid "Items of Amazon DynamoDB tables: get, put, update, delete, query and scan."
 msgstr "Itens de tabelas do Amazon DynamoDB: ler, gravar, atualizar, apagar, consultar e varrer."
 
-#: lib/heddle_ui/live/integration_live/index.ex:509
+#: lib/heddle_ui/live/integration_live/index.ex:513
 #, elixir-autogen, elixir-format
 msgid "Keys, hashes, lists and channels of a Redis server."
 msgstr "Chaves, hashes, listas e canais de um servidor Redis."
 
-#: lib/heddle_ui/live/integration_live/index.ex:437
+#: lib/heddle_ui/live/integration_live/index.ex:438
 #, elixir-autogen, elixir-format
 msgid "Logistics"
 msgstr "Logística"
 
-#: lib/heddle_ui/live/integration_live/index.ex:438
+#: lib/heddle_ui/live/integration_live/index.ex:439
 #, elixir-autogen, elixir-format
 msgid "Marketing"
 msgstr "Marketing"
 
-#: lib/heddle_ui/live/integration_live/index.ex:515
+#: lib/heddle_ui/live/integration_live/index.ex:519
 #, elixir-autogen, elixir-format
 msgid "Messages, channels and files in a Slack workspace."
 msgstr "Mensagens, canais e arquivos em um workspace do Slack."
 
-#: lib/heddle_ui/live/integration_live/index.ex:439
+#: lib/heddle_ui/live/integration_live/index.ex:440
 #, elixir-autogen, elixir-format
 msgid "Messaging"
 msgstr "Mensagens"
 
-#: lib/heddle_ui/live/integration_live/index.ex:690
+#: lib/heddle_ui/live/integration_live/index.ex:694
 #, elixir-autogen, elixir-format
 msgid "Most actions"
 msgstr "Mais ações"
 
-#: lib/heddle_ui/live/integration_live/index.ex:688
+#: lib/heddle_ui/live/integration_live/index.ex:692
 #, elixir-autogen, elixir-format
 msgid "Name, A to Z"
 msgstr "Nome, de A a Z"
 
-#: lib/heddle_ui/live/integration_live/index.ex:512
+#: lib/heddle_ui/live/integration_live/index.ex:516
 #, elixir-autogen, elixir-format
 msgid "Objects in an S3 bucket, of AWS or any S3-compatible storage."
 msgstr "Objetos em um bucket S3, da AWS ou de qualquer armazenamento compatível."
 
-#: lib/heddle_ui/live/integration_live/index.ex:446
+#: lib/heddle_ui/live/integration_live/index.ex:448
 #, elixir-autogen, elixir-format
 msgid "Other"
 msgstr "Outras"
 
-#: lib/heddle_ui/live/integration_live/index.ex:440
+#: lib/heddle_ui/live/integration_live/index.ex:442
 #, elixir-autogen, elixir-format
 msgid "Payments"
 msgstr "Pagamentos"
 
-#: lib/heddle_ui/live/integration_live/index.ex:441
+#: lib/heddle_ui/live/integration_live/index.ex:443
 #, elixir-autogen, elixir-format
 msgid "Productivity"
 msgstr "Produtividade"
 
-#: lib/heddle_ui/live/integration_live/index.ex:442
+#: lib/heddle_ui/live/integration_live/index.ex:444
 #, elixir-autogen, elixir-format
 msgid "Projects"
 msgstr "Projetos"
 
-#: lib/heddle_ui/live/integration_live/index.ex:518
+#: lib/heddle_ui/live/integration_live/index.ex:522
 #, elixir-autogen, elixir-format
 msgid "Queries on PostgreSQL, MySQL, SQL Server and SQLite databases."
 msgstr "Consultas em bancos PostgreSQL, MySQL, SQL Server e SQLite."
 
-#: lib/heddle_ui/live/integration_live/index.ex:486
+#: lib/heddle_ui/live/integration_live/index.ex:490
 #, elixir-autogen, elixir-format
 msgid "Queries on an Apache Cassandra cluster."
 msgstr "Consultas em um cluster Apache Cassandra."
 
-#: lib/heddle_ui/live/integration_live/index.ex:686
+#: lib/heddle_ui/live/integration_live/index.ex:690
 #, elixir-autogen, elixir-format
 msgid "Relevance"
 msgstr "Relevância"
 
-#: lib/heddle_ui/live/integration_live/index.ex:501
+#: lib/heddle_ui/live/integration_live/index.ex:505
 #, elixir-autogen, elixir-format
 msgid "Rows of a Google Sheets spreadsheet: read, add, update and clear."
 msgstr "Linhas de uma planilha do Google Sheets: ler, adicionar, atualizar e limpar."
 
-#: lib/heddle_ui/live/integration_live/index.ex:443
+#: lib/heddle_ui/live/integration_live/index.ex:445
 #, elixir-autogen, elixir-format
 msgid "Scheduling"
 msgstr "Agendamento"
 
-#: lib/heddle_ui/live/integration_live/index.ex:495
+#: lib/heddle_ui/live/integration_live/index.ex:499
 #, elixir-autogen, elixir-format
 msgid "Send email by SMTP and read a mailbox by IMAP."
 msgstr "Envia e-mails por SMTP e lê uma caixa por IMAP."
 
-#: lib/heddle_ui/live/integration_live/index.ex:790
+#: lib/heddle_ui/live/integration_live/index.ex:794
 #, elixir-autogen, elixir-format
 msgid "Showing %{loaded} of %{total}. Show more"
 msgstr "Mostrando %{loaded} de %{total}. Mostrar mais"
 
-#: lib/heddle_ui/live/integration_live/index.ex:444
+#: lib/heddle_ui/live/integration_live/index.ex:446
 #, elixir-autogen, elixir-format
 msgid "Social media"
 msgstr "Redes sociais"
 
-#: lib/heddle_ui/live/integration_live/index.ex:679
+#: lib/heddle_ui/live/integration_live/index.ex:683
 #, elixir-autogen, elixir-format
 msgid "Sort by"
 msgstr "Ordenar por"
 
-#: lib/heddle_ui/live/integration_live/index.ex:1172
-#: lib/heddle_ui/live/integration_live/index.ex:1204
+#: lib/heddle_ui/live/integration_live/index.ex:1176
+#: lib/heddle_ui/live/integration_live/index.ex:1208
 #, elixir-autogen, elixir-format
 msgid "Triggers"
 msgstr "Gatilhos"
 
-#: lib/heddle_ui/live/integration_live/index.ex:1167
+#: lib/heddle_ui/live/integration_live/index.ex:1171
 #, elixir-autogen, elixir-format
 msgid "Version"
 msgstr "Versão"
 
-#: lib/heddle_ui/live/integration_live/index.ex:561
+#: lib/heddle_ui/live/integration_live/index.ex:574
 #, elixir-autogen, elixir-format
 msgid "available"
 msgstr "disponíveis"
 
-#: lib/heddle_ui/live/integration_live/index.ex:724
+#: lib/heddle_ui/live/integration_live/index.ex:728
 #, elixir-autogen, elixir-format
 msgid "in"
 msgstr "em"
 
-#: lib/heddle_ui/live/integration_live/index.ex:563
+#: lib/heddle_ui/live/integration_live/index.ex:576
 #, elixir-autogen, elixir-format
 msgid "installed"
 msgstr "instaladas"
 
-#: lib/heddle_ui/live/integration_live/index.ex:562
+#: lib/heddle_ui/live/integration_live/index.ex:575
 #, elixir-autogen, elixir-format
 msgid "official"
 msgstr "oficiais"
 
-#: lib/heddle_ui/live/integration_live/index.ex:641
+#: lib/heddle_ui/live/integration_live/index.ex:645
 #, elixir-autogen, elixir-format
 msgctxt "integrations filter"
 msgid "Official"
 msgstr "Oficiais"
 
-#: lib/heddle_ui/live/integration_live/index.ex:647
+#: lib/heddle_ui/live/integration_live/index.ex:651
 #, elixir-autogen, elixir-format
 msgctxt "integrations filter"
 msgid "Updates"
 msgstr "Atualizações"
 
-#: lib/heddle_ui/live/integration_live/index.ex:622
+#: lib/heddle_ui/live/integration_live/index.ex:626
 #, elixir-autogen, elixir-format
 msgid "Search integrations"
 msgstr "Buscar integrações"
@@ -5011,7 +5011,7 @@ msgid "Create and install"
 msgstr "Criar e instalar"
 
 #: lib/heddle_ui/components/modals/create_integration_modal.ex:87
-#: lib/heddle_ui/live/integration_live/index.ex:572
+#: lib/heddle_ui/live/integration_live/index.ex:569
 #, elixir-autogen, elixir-format
 msgid "Create integration"
 msgstr "Criar integração"
@@ -5045,3 +5045,13 @@ msgstr "O id %{id} já está em uso: escolha outro."
 #, elixir-autogen, elixir-format
 msgid "This integration couldn't be created."
 msgstr "Não foi possível criar esta integração."
+
+#: lib/heddle_ui/live/integration_live/index.ex:428
+#, elixir-autogen, elixir-format
+msgid "DevOps"
+msgstr "DevOps"
+
+#: lib/heddle_ui/live/integration_live/index.ex:441
+#, elixir-autogen, elixir-format
+msgid "Monitoring"
+msgstr "Monitoramento"
