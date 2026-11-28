@@ -19,6 +19,8 @@ defmodule HeddleUI.MCP.AgentTools do
     {"create_flow", Tools.CreateFlow},
     {"update_flow", Tools.UpdateFlow},
     {"list_nodes", Tools.ListNodes},
+    {"search_integrations", Tools.SearchIntegrations},
+    {"install_integration", Tools.InstallIntegration},
     {"list_executions", Tools.ListExecutions},
     {"get_execution", Tools.GetExecution},
     {"list_versions", Tools.ListVersions},

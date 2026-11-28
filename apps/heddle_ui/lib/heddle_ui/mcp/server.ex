@@ -18,6 +18,8 @@ defmodule HeddleUI.MCP.Server do
   component(Tools.CreateFlow)
   component(Tools.UpdateFlow)
   component(Tools.ListNodes)
+  component(Tools.SearchIntegrations)
+  component(Tools.InstallIntegration)
   component(Tools.ListExecutions)
   component(Tools.GetExecution)
   component(Tools.RunFlow)
