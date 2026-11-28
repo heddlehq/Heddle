@@ -7,6 +7,16 @@ defmodule HeddleUI.Integrations do
 
   use Gettext, backend: HeddleUI.Gettext
 
+  alias HeddleCore.Accounts.Scope
+
+  @doc """
+  Follows the integrations of the workspace `workspace_id`: the process receives
+  `:integrations_changed` each time one is installed, updated or removed, from any
+  page or from the MCP, so an editor already open can show its nodes.
+  """
+  def subscribe(workspace_id),
+    do: Phoenix.PubSub.subscribe(HeddleCore.PubSub, topic(workspace_id))
+
   @doc "The ids of the integrations the caller's workspace has."
   def installed_ids(scope) do
     HeddleNodes.Integrations.installed_ids(
@@ -19,13 +29,15 @@ defmodule HeddleUI.Integrations do
   def install(scope, id) do
     case HeddleNodes.Integrations.get(id) do
       nil -> {:error, :not_found}
-      _integration -> HeddleCore.Integrations.install(scope, id)
+      _integration -> scope |> HeddleCore.Integrations.install(id) |> changed(scope)
     end
   end
 
   @doc "Removes the integration `id` from the caller's workspace, unless a flow uses it."
   def uninstall(scope, id) do
-    HeddleCore.Integrations.uninstall(scope, id, HeddleNodes.Integrations.node_names(id))
+    scope
+    |> HeddleCore.Integrations.uninstall(id, HeddleNodes.Integrations.node_names(id))
+    |> changed(scope)
   end
 
   @doc "The flows of the caller's workspace that use the integration `id`."
@@ -38,6 +50,10 @@ defmodule HeddleUI.Integrations do
   The instance keeps the version it already has, if any.
   """
   def install_community(scope, id) do
+    changed(do_install_community(scope, id), scope)
+  end
+
+  defp do_install_community(scope, id) do
     with %{} = entry <- HeddleUI.Integrations.Catalog.get(id) || {:error, :not_found},
          :ok <- check_manifest(id, entry["manifest"]),
          :ok <-
@@ -53,6 +69,10 @@ defmodule HeddleUI.Integrations do
 
   @doc "Moves the instance to the catalog's version of the community integration `id`."
   def update_community(scope, id) do
+    changed(do_update_community(scope, id), scope)
+  end
+
+  defp do_update_community(scope, id) do
     with %{} = entry <- HeddleUI.Integrations.Catalog.get(id) || {:error, :not_found},
          :ok <- check_manifest(id, entry["manifest"]),
          {:ok, _community} <-
@@ -97,6 +117,10 @@ defmodule HeddleUI.Integrations do
   every workspace.
   """
   def create(scope, yaml) do
+    changed(do_create(scope, yaml), scope)
+  end
+
+  defp do_create(scope, yaml) do
     with {:ok, manifest} <- check_new(yaml),
          :ok <-
            HeddleCore.Integrations.install_community(scope, %{
@@ -140,4 +164,17 @@ defmodule HeddleUI.Integrations do
       node -> is_nil(node[:community])
     end
   end
+
+  defp topic(workspace_id), do: "integrations:#{workspace_id}"
+
+  # Only what changed the workspace tells those who follow it.
+  defp changed(result, scope) do
+    if result == :ok or match?({:ok, _value}, result), do: broadcast(scope)
+    result
+  end
+
+  defp broadcast(%Scope{workspace: %{id: id}}),
+    do: Phoenix.PubSub.broadcast(HeddleCore.PubSub, topic(id), :integrations_changed)
+
+  defp broadcast(_scope), do: :ok
 end

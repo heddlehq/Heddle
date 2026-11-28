@@ -1403,6 +1403,37 @@ export async function createEditor(container, { readOnly = false } = {}) {
                 target.classList.add('remote-flash');
             }
         },
+        // Definitions that came after the canvas loaded, as when an integration is
+        // installed while the flow is open. A node drawn without its definition is drawn
+        // again with it, keeping what it holds and its connections.
+        setDefinitions: async (definitions = {}) => {
+            const before = editor.nodeDefinitions || {};
+            editor.nodeDefinitions = definitions;
+            const snapshot = getSnapshot();
+            const redraw = snapshot.nodes.filter(n => !before[n.type] && definitions[n.type]);
+            if (redraw.length === 0) return false;
+            const ids = new Set(redraw.map(n => n.id));
+            const touched = snapshot.connections.filter(c => ids.has(c.source) || ids.has(c.target));
+            isImportingData = true;
+            try {
+                for (const conn of editor.getConnections().filter(c => ids.has(c.source) || ids.has(c.target))) {
+                    await editor.removeConnection(conn.id);
+                }
+                for (const data of redraw) {
+                    await editor.removeNode(data.id);
+                    await processAddNode(data.type, definitions[data.type], data);
+                }
+                for (const c of touched) {
+                    const source = editor.getNode(c.source);
+                    const target = editor.getNode(c.target);
+                    if (!source || !target || !source.outputs[c.sourceOutput] || !target.inputs[c.targetInput]) continue;
+                    await editor.addConnection(new ClassicPreset.Connection(source, c.sourceOutput, target, c.targetInput));
+                }
+            } finally {
+                setTimeout(() => { isImportingData = false; }, 0);
+            }
+            return true;
+        },
         // Undo and redo go to `{ undo, redo }` instead of the canvas's own history.
         setHistory: (handlers) => {
             history = handlers;

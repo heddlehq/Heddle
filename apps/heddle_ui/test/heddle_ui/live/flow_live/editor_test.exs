@@ -219,9 +219,9 @@ defmodule HeddleUI.FlowLive.EditorTest do
       {:ok, lv, _html} = live(conn, ~p"/flows/#{flow.id}")
 
       assert has_element?(lv, "#node-category-database [data-node-name=\"SQL: Run Query\"]")
-      assert has_element?(lv, "#node-category-database [id=\"node-group-SQL\"]")
-      assert has_element?(lv, "#node-category-database [id=\"node-group-MongoDB\"]")
-      refute has_element?(lv, "#node-category-database [id=\"node-group-Redis\"]")
+      assert has_element?(lv, "#node-category-database [data-group=\"SQL\"]")
+      assert has_element?(lv, "#node-category-database [data-group=\"MongoDB\"]")
+      refute has_element?(lv, "#node-category-database [data-group=\"Redis\"]")
 
       render_click(lv, "toggle_node_category", %{"category" => "database"})
 
@@ -233,7 +233,7 @@ defmodule HeddleUI.FlowLive.EditorTest do
 
       {:ok, lv, _html} = live(conn, ~p"/flows/#{flow.id}")
 
-      refute has_element?(lv, "[id=\"node-group-Redis\"]")
+      refute has_element?(lv, "[data-group=\"Redis\"]")
 
       lv
       |> form("#node-sidebar-search-form", %{"node_search" => %{"query" => "redis"}})
@@ -242,7 +242,7 @@ defmodule HeddleUI.FlowLive.EditorTest do
       lv |> element("#install-integration-redis") |> render_click()
 
       refute has_element?(lv, "#uninstalled-integration-redis")
-      assert has_element?(lv, "#node-category-database [id=\"node-group-Redis\"]")
+      assert has_element?(lv, "#node-category-database [data-group=\"Redis\"]")
     end
 
     test "groups HTTP Request under HTTP", %{conn: conn} do
