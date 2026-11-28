@@ -654,7 +654,7 @@
               "default": "{{result}}",
               "label": "Body",
               "name": "response_body",
-              "type": "text"
+              "type": "textarea"
             }
           ],
           "group": null,
@@ -972,13 +972,13 @@
               "default": "{}",
               "label": "Headers (JSON)",
               "name": "headers",
-              "type": "text"
+              "type": "textarea"
             },
             {
               "default": "",
               "label": "Body",
               "name": "body",
-              "type": "text"
+              "type": "textarea"
             }
           ],
           "group": null,
