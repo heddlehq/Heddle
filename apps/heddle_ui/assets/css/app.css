@@ -253,3 +253,9 @@
   font-size: 0.9em;
   background: rgb(127 127 127 / 0.15);
 }
+
+/* The integrations store: a card off screen costs no layout or paint. */
+.integration-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 230px;
+}
