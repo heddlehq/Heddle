@@ -13,6 +13,8 @@ defmodule HeddleUI.IntegrationLive.Index do
 
   on_mount {HeddleUI.UserAuth, {:require_workspace, :view}}
 
+  import HeddleUI.Components.Modals.CreateIntegrationModal
+
   alias HeddleCore.Accounts.Scope
   alias HeddleCore.Workspaces
   alias HeddleUI.Integrations
@@ -42,6 +44,7 @@ defmodule HeddleUI.IntegrationLive.Index do
      |> assign(:system_admin, Scope.system_admin?(socket.assigns.current_scope))
      |> assign(query: "", filter: "all", category: "all", sort: "relevance", selected: nil)
      |> assign(:listing, nil)
+     |> assign(:create, nil)
      |> stream_configure(:cards, dom_id: &"integration-#{&1.id}")
      |> stream(:cards, [])
      |> load()}
@@ -93,6 +96,44 @@ defmodule HeddleUI.IntegrationLive.Index do
       {:noreply, socket |> stream(:cards, next) |> assign(:loaded, loaded + length(next))}
     else
       {:noreply, socket}
+    end
+  end
+
+  def handle_event("open_create", _params, socket) do
+    if socket.assigns.can_manage do
+      {:noreply, assign_create(socket, template())}
+    else
+      {:noreply, put_flash(socket, :error, forbidden_message())}
+    end
+  end
+
+  def handle_event("close_create", _params, socket) do
+    {:noreply, assign(socket, :create, nil)}
+  end
+
+  def handle_event("check_manifest", %{"integration" => %{"manifest" => yaml}}, socket) do
+    {:noreply, assign_create(socket, yaml)}
+  end
+
+  def handle_event("create_integration", %{"integration" => %{"manifest" => yaml}}, socket) do
+    case Integrations.create(socket.assigns.current_scope, yaml) do
+      {:ok, manifest} ->
+        {:noreply,
+         socket
+         |> assign(:create, nil)
+         |> load()
+         |> assign(:listing, nil)
+         |> relist()
+         |> put_flash(:info, gettext("%{name} created and installed.", name: manifest.name))}
+
+      {:error, :forbidden} ->
+        {:noreply, put_flash(socket, :error, forbidden_message())}
+
+      {:error, problems} when is_list(problems) ->
+        {:noreply, assign_create(socket, yaml, {:error, problems})}
+
+      _error ->
+        {:noreply, put_flash(socket, :error, gettext("This integration couldn't be created."))}
     end
   end
 
@@ -158,6 +199,13 @@ defmodule HeddleUI.IntegrationLive.Index do
       _error ->
         {:noreply, put_flash(socket, :error, forbidden_message())}
     end
+  end
+
+  defp assign_create(socket, yaml, check \\ nil) do
+    assign(socket, :create, %{
+      form: to_form(%{"manifest" => yaml}, as: :integration),
+      check: check || Integrations.check_new(yaml)
+    })
   end
 
   defp forbidden_message, do: gettext("Your role in this workspace can't change integrations.")
@@ -508,11 +556,22 @@ defmodule HeddleUI.IntegrationLive.Index do
               )}
             </p>
           </div>
-          <dl class="grid grid-cols-3 gap-3 text-center sm:flex sm:gap-3">
-            <.stat value={@total} label={gettext("available")} icon="hero-squares-2x2" />
-            <.stat value={@official_count} label={gettext("official")} icon="hero-check-badge" />
-            <.stat value={@installed_count} label={gettext("installed")} icon="hero-bolt" />
-          </dl>
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <dl class="grid grid-cols-3 gap-3 text-center sm:flex sm:gap-3">
+              <.stat value={@total} label={gettext("available")} icon="hero-squares-2x2" />
+              <.stat value={@official_count} label={gettext("official")} icon="hero-check-badge" />
+              <.stat value={@installed_count} label={gettext("installed")} icon="hero-bolt" />
+            </dl>
+            <.button
+              :if={@can_manage}
+              id="create-integration"
+              variant="primary"
+              phx-click="open_create"
+              class="shrink-0 self-stretch sm:self-auto"
+            >
+              <.icon name="hero-plus" class="size-4" /> {gettext("Create integration")}
+            </.button>
+          </div>
         </div>
       </header>
 
@@ -736,6 +795,8 @@ defmodule HeddleUI.IntegrationLive.Index do
           </div>
         </section>
       </div>
+
+      <.create_integration_modal :if={@create} form={@create.form} check={@create.check} />
 
       <.details
         :if={@detail}

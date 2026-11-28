@@ -5,6 +5,7 @@ import topbar from "../vendor/topbar"
 import { CodeEditorHook, loadMonaco } from "./code_editor"
 import { CodeFieldHook } from "./code_field"
 import { WebhookBodyHook } from "./webhook_body"
+import { ManifestEditorHook } from "./manifest_editor"
 import { TerminalHook } from "./terminal"
 import { FlowDragHook } from "./flow_drag"
 import { setupNodeDrag } from "./node_drag"
@@ -38,6 +39,7 @@ const hooks = {
   },
   CodeEditor: CodeEditorHook,
   WebhookBody: WebhookBodyHook,
+  ManifestEditor: ManifestEditorHook,
   Terminal: TerminalHook,
   FlowDrag: FlowDragHook,
   NodeSearch: {
