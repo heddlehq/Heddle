@@ -60,6 +60,8 @@ See [Handling errors](/docs/guides/error-handling/).
 
 Every run is kept with its status, its input, the context it ended with and each step: what it got, what it changed, how long it took and how many tries it needed. Open it from **Executions**, or in the editor's run inspector. A run started from the editor can also take [pinned data](/docs/guides/debugging/#pinned-data) instead of running a node.
 
+A run keeps who started it, when a person did: from the editor, the API, the agent or a form. **Run again**, on a run in **Executions**, runs its flow again with the same input on the version that run took, and **Run again from here**, on one of its steps, runs it from that step with the context the step got. The new run says which one it repeats. Both need the operator role or above.
+
 ## Where runs happen
 
 Runs go through a queue in Postgres and run on the **workers**, which can be on other machines than the editor. A run that was going on when its worker died starts again from the beginning after a while, so keep steps that charge money or send messages safe to repeat. See [Scaling](/docs/self-hosting/scaling/).

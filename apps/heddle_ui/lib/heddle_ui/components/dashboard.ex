@@ -8,6 +8,8 @@ defmodule HeddleUI.Components.Dashboard do
 
   import HeddleUI.Components.ExecutionStatus
 
+  alias HeddleUI.Components.RunTrigger
+
   @card "rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900"
 
   @doc "The classes of a card of the dashboard."
@@ -321,10 +323,10 @@ defmodule HeddleUI.Components.Dashboard do
                   {run.public_id}
                 </p>
               </div>
-              <span class="hidden shrink-0 items-center gap-1 rounded-md bg-gray-100 px-2 py-0.5 text-xs text-gray-600 sm:inline-flex dark:bg-slate-800 dark:text-gray-300">
-                <.icon name={trigger_icon(trigger(run))} class="size-3.5" />
-                {trigger_label(trigger(run))}
-              </span>
+              <RunTrigger.chip
+                trigger={HeddleCore.Executions.trigger(run)}
+                class="hidden shrink-0 sm:inline-flex"
+              />
               <div class="w-20 shrink-0 text-right">
                 <p
                   class="text-xs text-gray-700 dark:text-gray-200"
@@ -347,30 +349,6 @@ defmodule HeddleUI.Components.Dashboard do
     </section>
     """
   end
-
-  defp trigger(%{input: %{"section_id" => _id}}), do: "section"
-
-  defp trigger(%{input: input}) when is_map(input),
-    do: input["trigger"] || input["source"] || "manual"
-
-  defp trigger(_run), do: "manual"
-
-  defp trigger_label("manual"), do: gettext("Manual")
-  defp trigger_label("webhook"), do: gettext("Webhook")
-  defp trigger_label("schedule"), do: gettext("Schedule")
-  defp trigger_label("form"), do: gettext("Form")
-  defp trigger_label("error"), do: gettext("Error flow")
-  defp trigger_label("subflow"), do: gettext("Subflow")
-  defp trigger_label("section"), do: gettext("Section")
-  defp trigger_label(other), do: other
-
-  defp trigger_icon("webhook"), do: "hero-globe-alt-micro"
-  defp trigger_icon("schedule"), do: "hero-clock-micro"
-  defp trigger_icon("form"), do: "hero-document-text-micro"
-  defp trigger_icon("error"), do: "hero-exclamation-triangle-micro"
-  defp trigger_icon("subflow"), do: "hero-arrow-turn-down-right-micro"
-  defp trigger_icon("section"), do: "hero-rectangle-group-micro"
-  defp trigger_icon(_manual), do: "hero-cursor-arrow-rays-micro"
 
   defp run_duration(%{started_at: %DateTime{} = started, finished_at: %DateTime{} = finished}),
     do: format_duration(DateTime.diff(finished, started))

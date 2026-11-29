@@ -40,6 +40,9 @@ defmodule HeddleUI.Components.ResultFile do
   def shorten(list) when is_list(list), do: Enum.map(list, &shorten/1)
   def shorten(value), do: value
 
+  @doc "Whether `value` holds a file `result_file/1` shows."
+  def find(value), do: file(value) != nil
+
   defp file(%{"encoding" => "base64", "content" => content, "type" => type})
        when is_binary(content) and is_binary(type) do
     cond do

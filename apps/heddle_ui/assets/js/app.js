@@ -37,6 +37,22 @@ const hooks = {
       })
     },
   },
+  // A <time datetime="..."> written in UTC by the server, shown in the reader's own
+  // time zone and language, or its time alone with data-style="time". The UTC time
+  // stays in its title.
+  LocalTime: {
+    mounted() { this.show() },
+    updated() { this.show() },
+    show() {
+      const at = new Date(this.el.getAttribute("datetime"))
+      if (isNaN(at)) return
+      const lang = document.documentElement.lang || undefined
+      this.el.textContent =
+        this.el.dataset.style === "time"
+          ? at.toLocaleTimeString(lang, { hour: "2-digit", minute: "2-digit", second: "2-digit", fractionalSecondDigits: 3 })
+          : at.toLocaleString(lang, { dateStyle: "medium", timeStyle: "medium" })
+    },
+  },
   CodeEditor: CodeEditorHook,
   WebhookBody: WebhookBodyHook,
   ManifestEditor: ManifestEditorHook,

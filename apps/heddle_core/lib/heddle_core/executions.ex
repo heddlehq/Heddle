@@ -7,6 +7,7 @@ defmodule HeddleCore.Executions do
 
   alias Heddle.Graph
   alias HeddleCore.Accounts.Scope
+  alias HeddleCore.Accounts.User
   alias HeddleCore.Executions.Execution
   alias HeddleCore.Flows.Flow
   alias HeddleCore.Flows.Versions
@@ -49,6 +50,145 @@ defmodule HeddleCore.Executions do
 
   def list_executions(%Scope{}), do: []
 
+  @triggers ~w(manual api webhook schedule form poll hook error subflow section package)
+  @periods %{"1h" => 3600, "24h" => 86_400, "7d" => 7 * 86_400, "30d" => 30 * 86_400}
+
+  @doc "What starts runs, as `trigger/1` names it, for a filter to offer."
+  def triggers, do: @triggers
+
+  @doc "The periods `search/3` takes as `\"period\"`, shortest first."
+  def periods, do: ~w(1h 24h 7d 30d)
+
+  @doc """
+  What started `execution`: the `"trigger"` of its input, like `"webhook"`, `"section"`
+  for a run of one section, or `"manual"`.
+  """
+  def trigger(%Execution{input: %{"section_id" => _id}}), do: "section"
+
+  def trigger(%Execution{input: input}) when is_map(input),
+    do: input["trigger"] || input["source"] || "manual"
+
+  def trigger(_execution), do: "manual"
+
+  @summary_fields [
+    :id,
+    :public_id,
+    :status,
+    :flow_id,
+    :triggered_by_id,
+    :replay_of_id,
+    :started_at,
+    :finished_at,
+    :inserted_at,
+    :updated_at
+  ]
+
+  @doc """
+  The runs of the caller's workspace that match `filters`, newest first, up to `limit`.
+  Returns `{runs, more?}`, where `more?` says there are older ones past `limit`.
+
+  It is for a list: each run has its status, times, flow (its name), the person who
+  started it, and of its input only what `trigger/1` reads. Its logs and result are
+  left out. Get a run whole with `get_execution_by_public_id/2`.
+
+  `filters` is a map with string keys, all optional, and unknown values are ignored:
+
+    * `"status"`: one of `Execution.statuses/0`.
+    * `"flow"`: the id of a flow.
+    * `"trigger"`: one of `triggers/0`, as `trigger/1` names what started a run.
+    * `"by"`: the id of the person who started it.
+    * `"period"`: one of `periods/0`, how far back it began.
+    * `"q"`: part of its public id or of its flow's name.
+  """
+  def search(scope, filters \\ %{}, limit \\ 50)
+
+  def search(%Scope{workspace: %{id: workspace_id}} = scope, filters, limit) do
+    if Workspaces.can?(scope, :view, workspace_id) do
+      runs =
+        from(e in Execution,
+          join: f in assoc(e, :flow),
+          as: :flow,
+          where: f.workspace_id == ^workspace_id,
+          order_by: [desc: e.inserted_at, desc: e.id],
+          limit: ^(limit + 1),
+          select: struct(e, ^@summary_fields),
+          # Only what `trigger/1` reads: an input can hold a whole request.
+          select_merge: %{
+            input:
+              fragment(
+                "jsonb_strip_nulls(jsonb_build_object('section_id', ?->'section_id', 'trigger', ?->'trigger', 'source', ?->'source'))",
+                e.input,
+                e.input,
+                e.input
+              )
+          },
+          preload: [
+            flow: ^from(f in Flow, select: struct(f, [:id, :name, :workspace_id])),
+            triggered_by: ^from(u in User, select: struct(u, [:id, :username, :email]))
+          ]
+        )
+        |> filter(filters)
+        |> Repo.all()
+
+      {Enum.take(runs, limit), length(runs) > limit}
+    else
+      {[], false}
+    end
+  end
+
+  def search(%Scope{}, _filters, _limit), do: {[], false}
+
+  defp filter(query, filters) do
+    Enum.reduce(filters, query, fn {key, value}, query -> filter(query, key, value) end)
+  end
+
+  defp filter(query, "status", status) when is_binary(status) do
+    if status in Execution.statuses(), do: where(query, [e], e.status == ^status), else: query
+  end
+
+  defp filter(query, "flow", id), do: by_id(query, id, &where(&1, [e], e.flow_id == ^&2))
+
+  defp filter(query, "by", id), do: by_id(query, id, &where(&1, [e], e.triggered_by_id == ^&2))
+
+  defp filter(query, "trigger", trigger) when trigger in @triggers do
+    where(
+      query,
+      [e],
+      fragment(
+        "CASE WHEN ?->>'section_id' IS NOT NULL THEN 'section' ELSE coalesce(?->>'trigger', ?->>'source', 'manual') END = ?",
+        e.input,
+        e.input,
+        e.input,
+        ^trigger
+      )
+    )
+  end
+
+  defp filter(query, "period", period) when is_map_key(@periods, period) do
+    since = DateTime.add(DateTime.utc_now(), -Map.fetch!(@periods, period))
+    where(query, [e], e.inserted_at >= ^since)
+  end
+
+  defp filter(query, "q", text) when is_binary(text) do
+    case String.trim(text) do
+      "" ->
+        query
+
+      text ->
+        like = "%" <> String.replace(text, ~r/[\\%_]/, "\\\\\\0") <> "%"
+        where(query, [e, flow: f], ilike(e.public_id, ^like) or ilike(f.name, ^like))
+    end
+  end
+
+  defp filter(query, _key, _value), do: query
+
+  defp by_id(query, id, where) do
+    case Integer.parse(to_string(id)) do
+      {id, ""} -> where.(query, id)
+      _other -> query
+    end
+  end
+
   @doc "How the runs of the caller's workspace went, see `HeddleCore.Executions.Overview`."
   defdelegate overview(scope, opts \\ []), to: HeddleCore.Executions.Overview
 
@@ -72,7 +212,7 @@ defmodule HeddleCore.Executions do
   defp visible(nil, _scope), do: nil
 
   defp visible(%Execution{} = execution, scope) do
-    execution = Repo.preload(execution, :flow)
+    execution = Repo.preload(execution, [:flow, :triggered_by, :flow_version, :replay_of])
 
     if Workspaces.can?(scope, :view, execution.flow.workspace_id), do: execution
   end
@@ -162,8 +302,26 @@ defmodule HeddleCore.Executions do
       {:execution_updated, execution}
     )
 
+    if execution.flow do
+      Phoenix.PubSub.broadcast(
+        HeddleCore.PubSub,
+        workspace_topic(execution.flow.workspace_id),
+        {:workspace_execution_updated, execution}
+      )
+    end
+
     :ok
   end
+
+  @doc """
+  Follows the runs of a workspace as they start and end. Subscribers receive
+  `{:workspace_execution_updated, execution}`.
+  """
+  def subscribe_to_workspace(workspace_id) do
+    Phoenix.PubSub.subscribe(HeddleCore.PubSub, workspace_topic(workspace_id))
+  end
+
+  defp workspace_topic(workspace_id), do: "executions:workspace:#{workspace_id}"
 
   def create_execution(attrs \\ %{}) do
     attrs =
@@ -211,7 +369,11 @@ defmodule HeddleCore.Executions do
   its own: schedules and webhooks. A person runs a flow with `run/4`.
 
   It runs the published version, and returns `{:error, :not_published}` for a flow
-  that has none, unless `version: :draft`.
+  that has none, unless `version: :draft`, or `version: {:id, id}` for the version
+  with that id.
+
+  `author_id:` is the person who started it, and `replay_of:` the id of the run it
+  runs again.
 
   `lane:` makes it run after the other runs of the flow's workspace with that lane, one
   at a time, see `admit/1`. `at:` starts it at that `DateTime`, not before.
@@ -220,6 +382,8 @@ defmodule HeddleCore.Executions do
     attrs = %{
       flow_id: flow.id,
       flow_version_id: nil,
+      triggered_by_id: opts[:author_id],
+      replay_of_id: opts[:replay_of],
       input: input,
       lane: opts[:lane] && "#{flow.workspace_id}:#{opts[:lane]}"
     }
@@ -228,6 +392,7 @@ defmodule HeddleCore.Executions do
          {:ok, %Execution{} = execution} <-
            create_execution(%{attrs | flow_version_id: version_id}),
          {:ok, _job} <- enqueue_execution(execution, opts[:at]) do
+      broadcast_execution_updated(%{execution | flow: flow})
       {:ok, execution}
     end
   end
@@ -337,6 +502,9 @@ defmodule HeddleCore.Executions do
         with {:ok, version} <- Versions.freeze_draft(flow, opts[:author_id]),
              do: {:ok, version.id}
 
+      {:id, id} ->
+        {:ok, id}
+
       :published ->
         case flow.published_version_id do
           nil -> {:error, :not_published}
@@ -416,6 +584,39 @@ defmodule HeddleCore.Executions do
         {:error, :not_found}
     end
   end
+
+  @doc """
+  Runs `execution` again for the caller, who must be allowed to run its flow, on the
+  version of the flow it ran: with the input it got, or with `from:` the index of one of
+  its steps, from that step with the context it got, see `replay_input/2`. Pinned data
+  is taken only when the run it repeats took it.
+
+  Returns `{:ok, execution}` with the new run, which keeps the one it repeats as
+  `replay_of`, or `{:error, reason}`.
+  """
+  def replay(%Scope{} = scope, %Execution{} = execution, opts \\ []) do
+    execution = Repo.preload(execution, :flow)
+
+    with {:ok, input} <- replay_from(execution, opts[:from]) do
+      run(scope, execution.flow, input,
+        version: replay_version(execution),
+        replay_of: execution.id
+      )
+    end
+  end
+
+  defp replay_from(execution, nil), do: {:ok, execution.input || %{}}
+
+  defp replay_from(execution, index) do
+    with {:ok, input} <- replay_input(execution, index) do
+      if match?(%{"debug" => true}, execution.input),
+        do: {:ok, input},
+        else: {:ok, Map.delete(input, "debug")}
+    end
+  end
+
+  defp replay_version(%Execution{flow_version_id: nil}), do: :published
+  defp replay_version(%Execution{flow_version_id: id}), do: {:id, id}
 
   @doc """
   Builds the input of a run that behaves as if `request` had reached the Webhook node.
@@ -823,6 +1024,7 @@ defmodule HeddleCore.Executions do
          {:ok, saved_flow} <- save_flow(scope, flow, data),
          {:ok, execution} <- create_run(saved_flow, input, user_id(scope)),
          {:ok, _job} <- enqueue_run(saved_flow, execution) do
+      broadcast_execution_updated(%{execution | flow: saved_flow})
       {:ok, %{flow: saved_flow, execution: execution}}
     end
   end
@@ -845,7 +1047,12 @@ defmodule HeddleCore.Executions do
   defp create_run(saved_flow, input, author_id) do
     with {:ok, version_id} <- version_id(saved_flow, version: :draft, author_id: author_id),
          {:ok, execution} <-
-           create_execution(%{flow_id: saved_flow.id, flow_version_id: version_id, input: input}) do
+           create_execution(%{
+             flow_id: saved_flow.id,
+             flow_version_id: version_id,
+             triggered_by_id: author_id,
+             input: input
+           }) do
       {:ok, execution}
     else
       {:error, reason} -> {:error, :create, %{reason: reason, flow: saved_flow}}

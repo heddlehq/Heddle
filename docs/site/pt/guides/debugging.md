@@ -10,7 +10,8 @@ Toda execução guarda o que aconteceu nela. O inspetor de execuções, embaixo 
 ## Abrir uma execução
 
 - Uma execução que você inicia pelo editor abre sozinha no inspetor.
-- **Executions** lista as execuções de todos os fluxos, com o status. Abra uma para ver no editor do fluxo.
+- **Executions** lista as execuções de todos os fluxos: o que iniciou cada uma (um webhook, um agendamento, a API, uma pessoa), quem iniciou, quando e quanto durou. Filtre por status, fluxo, gatilho, pessoa e período, ou busque pelo id da execução ou nome do fluxo. Os filtros ficam no endereço, então dá para compartilhar uma lista filtrada.
+- Abra uma execução ali para ler a entrada, o resultado e cada passo, com o que o passo recebeu e o que mudou. **Inspect in the editor** abre a execução no editor do fluxo.
 - O link de uma execução que falhou, como o `{{execution.url}}` que um [fluxo de erro](/pt/docs/guides/error-handling/#fluxos-de-erro) recebe, abre direto no inspetor.
 
 O fluxo aparece como era quando a execução começou: uma execução guarda a sua [versão](/pt/docs/concepts/versions/).

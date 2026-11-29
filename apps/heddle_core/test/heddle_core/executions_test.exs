@@ -307,6 +307,156 @@ defmodule HeddleCore.ExecutionsTest do
     end
   end
 
+  describe "search/3" do
+    setup do
+      user = user_fixture()
+      ensure_workspace(user)
+      Process.put(:heddle_owner, user)
+      %{scope: user_scope_fixture(user), user: user}
+    end
+
+    test "finds the runs of the workspace that match every filter", %{scope: scope, user: user} do
+      billing = flow_fixture(%{name: "Billing"})
+      report = flow_fixture(%{name: "Report"})
+
+      hook =
+        execution_fixture(%{
+          flow: billing,
+          input: %{"trigger" => "webhook"},
+          triggered_by_id: user.id
+        })
+
+      {:ok, failed} = Executions.mark_failed(hook, %{"message" => "boom"})
+      manual = execution_fixture(%{flow: report, input: %{"trigger" => "manual"}})
+      section = execution_fixture(%{flow: report, input: %{"section_id" => "s1"}})
+      _elsewhere = execution_fixture(%{flow: flow_fixture(%{user: user_fixture()})})
+
+      ids = fn filters -> scope |> Executions.search(filters) |> elem(0) |> Enum.map(& &1.id) end
+
+      assert Enum.sort(ids.(%{})) == Enum.sort([failed.id, manual.id, section.id])
+      assert ids.(%{"status" => "failed"}) == [failed.id]
+      assert ids.(%{"flow" => to_string(report.id), "trigger" => "manual"}) == [manual.id]
+      assert ids.(%{"trigger" => "section"}) == [section.id]
+      assert ids.(%{"trigger" => "webhook"}) == [failed.id]
+      assert ids.(%{"by" => to_string(user.id)}) == [failed.id]
+      assert ids.(%{"q" => "bill"}) == [failed.id]
+      assert ids.(%{"q" => failed.public_id}) == [failed.id]
+      assert ids.(%{"q" => "100%_"}) == []
+      assert length(ids.(%{"period" => "1h"})) == 3
+    end
+
+    test "keeps a list light: no logs, and of the input only what names its trigger", %{
+      scope: scope
+    } do
+      execution =
+        execution_fixture(%{
+          input: %{"trigger" => "webhook", "request" => %{"body" => String.duplicate("x", 1000)}},
+          logs: [%{"node_id" => "a"}]
+        })
+
+      assert {[run], false} = Executions.search(scope)
+      assert run.id == execution.id
+      assert run.input == %{"trigger" => "webhook"}
+      assert run.logs == []
+      assert run.flow.name
+      assert Executions.trigger(run) == "webhook"
+    end
+
+    test "ignores what it doesn't know", %{scope: scope} do
+      execution = execution_fixture()
+
+      assert {[%{id: id}], false} =
+               Executions.search(scope, %{"status" => "nope", "flow" => "x", "period" => "1y"})
+
+      assert id == execution.id
+    end
+
+    test "says when there are more runs than it returned", %{scope: scope} do
+      flow = flow_fixture()
+      for _ <- 1..3, do: execution_fixture(%{flow: flow})
+
+      assert {runs, true} = Executions.search(scope, %{}, 2)
+      assert length(runs) == 2
+      assert {_runs, false} = Executions.search(scope, %{}, 3)
+    end
+  end
+
+  describe "replay/3" do
+    setup do
+      unless oban_running?(HeddleCore.Oban) do
+        start_supervised!({Oban, name: HeddleCore.Oban, repo: Repo, testing: :manual})
+      end
+
+      user = user_fixture()
+      ensure_workspace(user)
+      Process.put(:heddle_owner, user)
+      %{scope: user_scope_fixture(user), user: user}
+    end
+
+    test "runs a run again with its input, on its version, and says who did", %{
+      scope: scope,
+      user: user
+    } do
+      flow = flow_fixture()
+      input = %{"trigger" => "webhook", "request" => %{"body" => %{"a" => 1}}}
+
+      original =
+        execution_fixture(%{flow: flow, input: input, flow_version_id: flow.published_version_id})
+
+      assert {:ok, run} = Executions.replay(scope, original)
+
+      assert run.input == input
+      assert run.replay_of_id == original.id
+      assert run.triggered_by_id == user.id
+      assert run.flow_version_id == original.flow_version_id
+    end
+
+    test "runs again from a step, taking pinned data only when the run did", %{scope: scope} do
+      logs = [%{"node_id" => "api", "data" => %{"input" => %{"name" => "Ana"}}}]
+      original = execution_fixture(%{logs: logs})
+
+      assert {:ok, run} = Executions.replay(scope, original, from: 0)
+      assert run.input == %{"name" => "Ana", "replay_from" => "api"}
+
+      debug = execution_fixture(%{logs: logs, input: %{"debug" => true}})
+      assert {:ok, run} = Executions.replay(scope, debug, from: 0)
+      assert run.input["debug"] == true
+    end
+
+    test "refuses whoever can't run the flow" do
+      viewer = user_fixture()
+      flow = flow_fixture()
+      workspace = HeddleCore.Repo.get!(HeddleCore.Workspaces.Workspace, flow.workspace_id)
+      member_fixture(workspace, viewer, "viewer")
+
+      assert {:error, :forbidden} =
+               Executions.replay(user_scope_fixture(viewer), execution_fixture(%{flow: flow}))
+    end
+  end
+
+  describe "who started a run" do
+    setup do
+      unless oban_running?(HeddleCore.Oban) do
+        start_supervised!({Oban, name: HeddleCore.Oban, repo: Repo, testing: :manual})
+      end
+
+      :ok
+    end
+
+    test "is kept for a person, and not for what starts runs on its own" do
+      user = user_fixture()
+      ensure_workspace(user)
+      Process.put(:heddle_owner, user)
+      flow = flow_fixture()
+
+      assert {:ok, run} = Executions.run(user_scope_fixture(user), flow, %{"trigger" => "api"})
+      assert run.triggered_by_id == user.id
+
+      assert {:ok, scheduled} = Executions.start_execution(flow, %{"trigger" => "schedule"})
+      assert scheduled.triggered_by_id == nil
+    end
+  end
+
   defp oban_running?(name) do
     Oban.config(name)
     true

@@ -10,7 +10,8 @@ Every run keeps what happened in it. The run inspector, below the canvas, shows 
 ## Open a run
 
 - A run you start from the editor opens in the inspector by itself.
-- **Executions** lists the runs of every flow, with their status. Open one to see it in its flow's editor.
+- **Executions** lists the runs of every flow: what started each one (a webhook, a schedule, the API, a person), who did, when, and how long it took. Filter them by status, flow, trigger, person and period, or search by run id or flow name. The filters stay in the address, so a filtered list can be shared.
+- Open a run there to read its input, its result and each step, with what the step got and what it changed. **Inspect in the editor** opens it in its flow's editor.
 - The link of a failed run, like the `{{execution.url}}` an [error flow](/docs/guides/error-handling/#error-flows) gets, opens it straight in the inspector.
 
 The flow shows as it was when the run started: a run pins its [version](/docs/concepts/versions/).

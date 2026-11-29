@@ -44,7 +44,7 @@ defmodule HeddleUI.ExecutionLive.IndexTest do
       {:ok, lv, _html} = live(conn, ~p"/executions/#{execution.public_id}")
 
       assert has_element?(lv, "#execution-file img[src^='data:image/png;base64,']")
-      refute lv |> element("pre", "image/png") |> render() =~ content
+      refute lv |> element("#execution-result-panel json-tree") |> render() =~ content
     end
   end
 
@@ -93,7 +93,6 @@ defmodule HeddleUI.ExecutionLive.IndexTest do
 
       assert html =~ "Executions"
       assert html =~ "Billing Flow"
-      assert html =~ "queued"
       assert html =~ execution.public_id
       assert has_element?(lv, "#execution-row-#{execution.public_id}")
     end
@@ -121,8 +120,8 @@ defmodule HeddleUI.ExecutionLive.IndexTest do
       assert html =~ "Report Flow"
       assert html =~ execution.public_id
       assert html =~ "succeeded"
-      assert html =~ "manual"
-      assert html =~ "node_id"
+      assert has_element?(lv, "#execution-trigger", "Manual")
+      assert has_element?(lv, "#execution-step-0")
       assert has_element?(lv, "#execution-detail")
       assert has_element?(lv, "a[href=\"/flows/#{flow.id}\"]", "Report Flow")
 
@@ -153,6 +152,199 @@ defmodule HeddleUI.ExecutionLive.IndexTest do
       plain = execution_fixture()
       {:ok, lv, _html} = live(conn, ~p"/executions/#{plain.public_id}")
       refute has_element?(lv, "#execution-usage")
+    end
+  end
+
+  describe "filters" do
+    test "narrow the list and stay in the address", %{conn: conn} do
+      billing = flow_fixture(%{name: "Billing Flow"})
+      report = flow_fixture(%{name: "Report Flow"})
+      ok = execution_fixture(%{flow: billing})
+
+      {:ok, failed} =
+        Executions.mark_failed(execution_fixture(%{flow: report}), %{"message" => "x"})
+
+      {:ok, lv, _html} = live(conn, ~p"/executions")
+      assert has_element?(lv, "#execution-row-#{ok.public_id}")
+
+      lv |> form("#execution-filters", %{"status" => "failed"}) |> render_change()
+      assert_patch(lv, ~p"/executions?status=failed")
+
+      assert has_element?(lv, "#execution-row-#{failed.public_id}")
+      refute has_element?(lv, "#execution-row-#{ok.public_id}")
+
+      lv |> element("#execution-filters-clear") |> render_click()
+      assert_patch(lv, ~p"/executions")
+      assert has_element?(lv, "#execution-row-#{ok.public_id}")
+    end
+
+    test "search by flow name, and say when nothing matches", %{conn: conn} do
+      execution = execution_fixture(%{flow: flow_fixture(%{name: "Billing Flow"})})
+
+      {:ok, lv, _html} = live(conn, ~p"/executions?q=bill")
+      assert has_element?(lv, "#execution-row-#{execution.public_id}")
+
+      {:ok, lv, _html} = live(conn, ~p"/executions?q=nothing-like-it")
+      assert has_element?(lv, "#executions-no-match")
+    end
+
+    test "keep themselves when a run is picked", %{conn: conn} do
+      execution = execution_fixture()
+
+      {:ok, lv, _html} = live(conn, ~p"/executions?status=queued")
+
+      assert has_element?(
+               lv,
+               "#execution-row-#{execution.public_id}[href=\"/executions/#{execution.public_id}?status=queued\"]"
+             )
+    end
+  end
+
+  describe "who and when" do
+    test "shows who started a run", %{conn: conn, user: user} do
+      execution = execution_fixture(%{triggered_by_id: user.id, input: %{"trigger" => "api"}})
+
+      {:ok, lv, _html} = live(conn, ~p"/executions/#{execution.public_id}")
+
+      assert has_element?(lv, "#execution-run-by", user.username)
+      assert has_element?(lv, "#execution-trigger", "API")
+      assert has_element?(lv, "#execution-row-#{execution.public_id}", user.username)
+    end
+
+    test "shows when it started and finished, in the reader's time zone", %{conn: conn} do
+      {:ok, execution} = Executions.mark_running(execution_fixture())
+      {:ok, execution} = Executions.mark_succeeded(execution, %{})
+
+      {:ok, lv, _html} = live(conn, ~p"/executions/#{execution.public_id}")
+
+      assert has_element?(lv, "#execution-started-at[phx-hook=LocalTime][datetime]")
+      assert has_element?(lv, "#execution-finished-at[phx-hook=LocalTime][datetime]")
+    end
+
+    test "follows a run as it ends", %{conn: conn} do
+      execution = execution_fixture()
+      {:ok, lv, _html} = live(conn, ~p"/executions/#{execution.public_id}")
+      assert has_element?(lv, "#execution-detail", "Queued")
+
+      {:ok, execution} = Executions.mark_running(execution)
+      {:ok, execution} = Executions.mark_failed(execution, %{"message" => "It broke"})
+      Executions.broadcast_execution_updated(execution)
+
+      assert render(lv) =~ "It broke"
+    end
+  end
+
+  describe "steps" do
+    defp failed_run do
+      logs = [
+        %{
+          "node_id" => "a",
+          "node_type" => "Start",
+          "status" => "success",
+          "duration_ms" => 1.2,
+          "started_at" => "2026-11-28T10:00:00.000000Z",
+          "data" => %{"input" => %{}, "output" => %{"name" => "Ana"}}
+        },
+        %{
+          "node_id" => "b",
+          "node_type" => "HTTP Request",
+          "label" => "Call the API",
+          "status" => "error",
+          "error" => "timeout",
+          "duration_ms" => 300.0,
+          "started_at" => "2026-11-28T10:00:00.002000Z",
+          "data" => %{"input" => %{"name" => "Ana"}, "output" => %{}}
+        }
+      ]
+
+      {:ok, execution} = Executions.mark_running(execution_fixture())
+
+      {:ok, execution} =
+        Executions.mark_failed(execution, %{"message" => "timeout", "node_id" => "b"}, %{
+          logs: logs
+        })
+
+      execution
+    end
+
+    test "open at the step that failed, with what it got", %{conn: conn} do
+      execution = failed_run()
+
+      {:ok, lv, _html} = live(conn, ~p"/executions/#{execution.public_id}")
+
+      assert has_element?(lv, "#execution-step-1", "Call the API")
+      assert has_element?(lv, "#execution-step-1-detail", "timeout")
+      assert has_element?(lv, "#execution-step-1-input json-tree[data-value*=Ana]")
+      refute has_element?(lv, "#execution-step-0-detail")
+
+      lv |> element("#execution-step-0 button[phx-click=toggle_step]") |> render_click()
+      assert has_element?(lv, "#execution-step-0-detail")
+      refute has_element?(lv, "#execution-step-1-detail")
+    end
+
+    test "run again from one of them", %{conn: conn} do
+      execution = failed_run()
+
+      {:ok, lv, _html} = live(conn, ~p"/executions/#{execution.public_id}")
+      lv |> element("#replay-step-1") |> render_click()
+
+      [replay] =
+        Enum.filter(
+          Executions.list_executions_for_flow(execution.flow_id),
+          &(&1.replay_of_id == execution.id)
+        )
+
+      assert replay.input == %{"name" => "Ana", "replay_from" => "b"}
+      assert_patch(lv, ~p"/executions/#{replay.public_id}")
+      assert has_element?(lv, "#execution-replay-of", execution.public_id)
+    end
+  end
+
+  describe "run again" do
+    test "runs nothing for a step that isn't one", %{conn: conn} do
+      execution = execution_fixture()
+
+      {:ok, lv, _html} = live(conn, ~p"/executions/#{execution.public_id}")
+      render_click(lv, "replay", %{"index" => "nope"})
+      render_click(lv, "toggle_step", %{"index" => "nope"})
+
+      assert Enum.all?(
+               Executions.list_executions_for_flow(execution.flow_id),
+               &is_nil(&1.replay_of_id)
+             )
+    end
+
+    test "runs it with the same input, and opens the new run past a filter by status", %{
+      conn: conn,
+      user: user
+    } do
+      execution = execution_fixture(%{input: %{"trigger" => "webhook", "x" => 1}})
+
+      {:ok, lv, _html} = live(conn, ~p"/executions/#{execution.public_id}?status=queued")
+      lv |> element("#replay-execution") |> render_click()
+
+      [replay] =
+        Enum.filter(
+          Executions.list_executions_for_flow(execution.flow_id),
+          &(&1.replay_of_id == execution.id)
+        )
+
+      assert replay.input == execution.input
+      assert replay.triggered_by_id == user.id
+      assert_patch(lv, ~p"/executions/#{replay.public_id}")
+    end
+
+    test "is not offered to whoever can't run flows", %{conn: conn} do
+      viewer = HeddleCore.AccountsFixtures.user_fixture()
+      flow = flow_fixture()
+      execution = execution_fixture(%{flow: flow})
+      workspace = HeddleCore.Repo.get!(HeddleCore.Workspaces.Workspace, flow.workspace_id)
+      member_fixture(workspace, viewer, "viewer")
+
+      conn = conn |> recycle() |> log_in_user(viewer)
+      {:ok, lv, _html} = live(conn, ~p"/executions/#{execution.public_id}")
+
+      refute has_element?(lv, "#replay-execution")
     end
   end
 end
