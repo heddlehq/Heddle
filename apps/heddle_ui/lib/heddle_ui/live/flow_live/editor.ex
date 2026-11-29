@@ -24,6 +24,7 @@ defmodule HeddleUI.FlowLive.Editor do
     if connected?(socket) do
       Flows.subscribe_to_flow(flow.id)
       HeddleCore.Flows.Session.subscribe(flow.id)
+      HeddleUI.Integrations.subscribe(flow.workspace_id)
     end
 
     {:ok,
@@ -793,6 +794,14 @@ defmodule HeddleUI.FlowLive.Editor do
   # the settings and what is published.
   def handle_info({:flow_updated, flow}, socket) do
     {:noreply, socket |> assign(current_flow: flow) |> VersionsManager.refresh()}
+  end
+
+  # Installed elsewhere, as on the Integrations page or by an agent through the MCP:
+  # its nodes join the sidebar. The canvas learns them from its channel.
+  @impl true
+  def handle_info(:integrations_changed, socket) do
+    installed = HeddleUI.Integrations.installed_ids(socket.assigns.current_scope)
+    {:noreply, NodePaletteManager.integrations_changed(socket, installed)}
   end
 
   @impl true

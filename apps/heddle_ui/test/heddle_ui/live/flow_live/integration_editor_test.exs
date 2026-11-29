@@ -86,7 +86,7 @@ defmodule HeddleUI.FlowLive.IntegrationEditorTest do
 
   test "the sidebar lists a service's actions under the resource they work on", context do
     {:ok, lv, _html} = live(context.conn, ~p"/flows/#{flow(context, @issue).id}")
-    assert has_element?(lv, ~s(#node-category-developer [id="node-group-Issue"]))
+    assert has_element?(lv, ~s(#node-category-developer [data-group="Issue"]))
     assert has_element?(lv, ~s(#node-category-developer [data-node-name="Forge: Create Issue"]))
   end
 

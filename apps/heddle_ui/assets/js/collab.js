@@ -153,6 +153,16 @@ export function startCollab(editor, { flowId, token, container, avatars, onSaveS
     });
   });
 
+  // Nodes of an integration installed while the flow is open, by an agent through the
+  // MCP or on the Integrations page: the canvas draws them with their definitions.
+  channel.on("definitions", ({ definitions }) => {
+    queue(async () => {
+      if (!ready) return;
+      await send();
+      if (await editor.setDefinitions(definitions)) shadow = keepDragged(normalize(editor.snapshot()));
+    });
+  });
+
   // Each entry is what one change did, so undoing it, or redoing what an undo took
   // back, applies its inverse. What that sends goes on the other stack.
   const step = (from, to) =>

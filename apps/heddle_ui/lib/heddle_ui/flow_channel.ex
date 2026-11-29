@@ -32,6 +32,7 @@ defmodule HeddleUI.FlowChannel do
 
     with {:ok, flow, joined} <- Flows.join_session(scope, id) do
       :ok = Session.subscribe(flow.id)
+      :ok = HeddleUI.Integrations.subscribe(flow.workspace_id)
       client = 9 |> :crypto.strong_rand_bytes() |> Base.url_encode64(padding: false)
       can_edit = Flows.can?(scope, :edit, flow)
 
@@ -118,6 +119,13 @@ defmodule HeddleUI.FlowChannel do
 
   def handle_info({:flow_ops, change}, socket) do
     push(socket, "ops", Map.take(change, [:epoch, :seq, :ops, :user_id, :client, :ref]))
+    {:noreply, socket}
+  end
+
+  # An integration installed while the flow is open, by an agent through the MCP or on
+  # the Integrations page, brings nodes the canvas didn't know when it joined.
+  def handle_info(:integrations_changed, socket) do
+    push(socket, "definitions", %{definitions: AIChat.node_definitions()})
     {:noreply, socket}
   end
 

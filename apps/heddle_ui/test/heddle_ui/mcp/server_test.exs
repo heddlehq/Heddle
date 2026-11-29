@@ -186,6 +186,72 @@ defmodule HeddleUI.MCP.ServerTest do
     end
   end
 
+  describe "integrations" do
+    @acme """
+    id: acme
+    name: Acme
+    version: 1.0.0
+    base_url: https://api.acme.test/
+    credential:
+      fields: [{name: api_key, label: API key, secret: true}]
+      auth: {type: bearer, token: "{{credential.api_key}}"}
+    actions:
+      - name: Create Invoice
+        fields: [{name: title, label: Title}]
+        request: {method: POST, path: invoices, body: {title: "{{fields.title}}"}}
+    """
+
+    setup do
+      HeddleNodes.Community.reset()
+
+      HeddleUI.Integrations.Catalog.put(%{
+        "acme" => %{
+          "id" => "acme",
+          "name" => "Acme",
+          "version" => "1.0.0",
+          "description" => "Invoices in Acme ERP",
+          "actions" => ["Create Invoice"],
+          "manifest" => @acme
+        }
+      })
+
+      on_exit(fn ->
+        HeddleNodes.Community.reset()
+        HeddleUI.Integrations.Catalog.clear()
+      end)
+    end
+
+    test "list_nodes points to the catalog", %{conn: conn, user: user} do
+      assert text(call(conn, token(user), "list_nodes")) =~ "search_integrations"
+    end
+
+    test "finds a catalog integration and installs it", %{conn: conn, user: user} do
+      token = token(user, @all_scopes ++ ["flows:write"])
+
+      assert %{"integrations" => [%{"id" => "acme", "installed" => false}]} =
+               payload(call(conn, token, "search_integrations", %{query: "acme erp"}))
+
+      assert %{"integrations" => []} =
+               payload(call(conn, token, "search_integrations", %{query: "nothing like it"}))
+
+      assert %{"installed" => "acme", "nodes" => ["Acme: Create Invoice"]} =
+               payload(call(conn, token, "install_integration", %{id: "acme"}))
+
+      assert %{"integrations" => [%{"id" => "acme", "installed" => true}]} =
+               payload(call(conn, token, "search_integrations", %{query: "acme"}))
+    end
+
+    test "an unknown integration isn't installed", %{conn: conn, user: user} do
+      result =
+        call(conn, token(user, @all_scopes ++ ["flows:write"]), "install_integration", %{
+          id: "nope"
+        })
+
+      assert result["isError"]
+      assert text(result) =~ "search_integrations"
+    end
+  end
+
   describe "scopes" do
     test "are enforced per tool", %{conn: conn, user: user} do
       result = call(conn, token(user, ["workflows:read"]), "list_nodes")

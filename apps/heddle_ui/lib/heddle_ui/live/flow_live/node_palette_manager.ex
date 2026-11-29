@@ -63,6 +63,19 @@ defmodule HeddleUI.FlowLive.NodePaletteManager do
   end
 
   @doc """
+  Shows the nodes of the integrations the workspace has now, `installed`.
+  """
+  def integrations_changed(socket, installed) do
+    socket
+    |> assign(installed_integrations: installed)
+    |> filter_sidebar_nodes(socket.assigns.node_search_query)
+    |> assign(
+      filtered_nodes: filter_nodes(socket.assigns.node_modal_search_query, installed),
+      available_nodes: filter_nodes("", installed)
+    )
+  end
+
+  @doc """
   Filters nodes displayed in the quick creation modal.
   """
   def filter_modal_nodes(socket, query) do

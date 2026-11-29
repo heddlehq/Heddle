@@ -74,11 +74,13 @@ defmodule HeddleUI.Components.Flow.NodeSidebar do
             </button>
 
             <div :if={!collapsed?} class="space-y-0.5">
-              <%= for group <- Enum.chunk_by(nodes, &Map.get(&1, :group)) do %>
+              <%= for {group, index} <- nodes |> Enum.chunk_by(&Map.get(&1, :group)) |> Enum.with_index() do %>
                 <% title = Map.get(hd(group), :group) %>
+                <%!-- Two services of a category can share a resource's name, as Contact. --%>
                 <p
                   :if={title}
-                  id={"node-group-#{title}"}
+                  id={"node-group-#{category}-#{index}"}
+                  data-group={title}
                   class="px-4 pb-1 pt-3 text-xs font-medium text-gray-500 first:pt-0 dark:text-gray-400"
                 >
                   {title}
