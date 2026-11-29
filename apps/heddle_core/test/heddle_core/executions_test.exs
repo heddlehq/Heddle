@@ -345,6 +345,23 @@ defmodule HeddleCore.ExecutionsTest do
       assert length(ids.(%{"period" => "1h"})) == 3
     end
 
+    test "keeps a list light: no logs, and of the input only what names its trigger", %{
+      scope: scope
+    } do
+      execution =
+        execution_fixture(%{
+          input: %{"trigger" => "webhook", "request" => %{"body" => String.duplicate("x", 1000)}},
+          logs: [%{"node_id" => "a"}]
+        })
+
+      assert {[run], false} = Executions.search(scope)
+      assert run.id == execution.id
+      assert run.input == %{"trigger" => "webhook"}
+      assert run.logs == []
+      assert run.flow.name
+      assert Executions.trigger(run) == "webhook"
+    end
+
     test "ignores what it doesn't know", %{scope: scope} do
       execution = execution_fixture()
 

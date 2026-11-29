@@ -301,6 +301,19 @@ defmodule HeddleUI.ExecutionLive.IndexTest do
   end
 
   describe "run again" do
+    test "runs nothing for a step that isn't one", %{conn: conn} do
+      execution = execution_fixture()
+
+      {:ok, lv, _html} = live(conn, ~p"/executions/#{execution.public_id}")
+      render_click(lv, "replay", %{"index" => "nope"})
+      render_click(lv, "toggle_step", %{"index" => "nope"})
+
+      assert Enum.all?(
+               Executions.list_executions_for_flow(execution.flow_id),
+               &is_nil(&1.replay_of_id)
+             )
+    end
+
     test "runs it with the same input, and opens the new run past a filter by status", %{
       conn: conn,
       user: user

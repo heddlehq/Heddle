@@ -7,6 +7,7 @@ defmodule HeddleCore.Executions do
 
   alias Heddle.Graph
   alias HeddleCore.Accounts.Scope
+  alias HeddleCore.Accounts.User
   alias HeddleCore.Executions.Execution
   alias HeddleCore.Flows.Flow
   alias HeddleCore.Flows.Versions
@@ -69,9 +70,26 @@ defmodule HeddleCore.Executions do
 
   def trigger(_execution), do: "manual"
 
+  @summary_fields [
+    :id,
+    :public_id,
+    :status,
+    :flow_id,
+    :triggered_by_id,
+    :replay_of_id,
+    :started_at,
+    :finished_at,
+    :inserted_at,
+    :updated_at
+  ]
+
   @doc """
   The runs of the caller's workspace that match `filters`, newest first, up to `limit`.
   Returns `{runs, more?}`, where `more?` says there are older ones past `limit`.
+
+  It is for a list: each run has its status, times, flow (its name), the person who
+  started it, and of its input only what `trigger/1` reads. Its logs and result are
+  left out. Get a run whole with `get_execution_by_public_id/2`.
 
   `filters` is a map with string keys, all optional, and unknown values are ignored:
 
@@ -93,7 +111,21 @@ defmodule HeddleCore.Executions do
           where: f.workspace_id == ^workspace_id,
           order_by: [desc: e.inserted_at, desc: e.id],
           limit: ^(limit + 1),
-          preload: [:triggered_by, :flow_version, flow: f]
+          select: struct(e, ^@summary_fields),
+          # Only what `trigger/1` reads: an input can hold a whole request.
+          select_merge: %{
+            input:
+              fragment(
+                "jsonb_strip_nulls(jsonb_build_object('section_id', ?->'section_id', 'trigger', ?->'trigger', 'source', ?->'source'))",
+                e.input,
+                e.input,
+                e.input
+              )
+          },
+          preload: [
+            flow: ^from(f in Flow, select: struct(f, [:id, :name, :workspace_id])),
+            triggered_by: ^from(u in User, select: struct(u, [:id, :username, :email]))
+          ]
         )
         |> filter(filters)
         |> Repo.all()

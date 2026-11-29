@@ -126,14 +126,25 @@ defmodule HeddleUI.ExecutionLive.Index do
   end
 
   def handle_event("toggle_step", %{"index" => index}, socket) do
-    index = String.to_integer(index)
+    index = parse_index(index)
     open = if socket.assigns.open_step == index, do: nil, else: index
     {:noreply, assign(socket, open_step: open)}
   end
 
-  def handle_event("replay", params, socket) do
+  # A step that isn't one: nothing runs, rather than the whole run.
+  def handle_event("replay", %{"index" => index} = params, socket)
+      when not is_integer(index) and index != nil do
+    case parse_index(index) do
+      nil -> {:noreply, socket}
+      from -> replay(socket, Map.put(params, "index", from))
+    end
+  end
+
+  def handle_event("replay", params, socket), do: replay(socket, params)
+
+  defp replay(socket, params) do
     %{current_scope: scope, selected_execution: execution} = socket.assigns
-    from = params["index"] && String.to_integer(params["index"])
+    from = params["index"]
 
     case Executions.replay(scope, execution, from: from) do
       {:ok, run} ->
@@ -181,6 +192,15 @@ defmodule HeddleUI.ExecutionLive.Index do
     Process.send_after(self(), :tick, @tick)
     {:noreply, assign(socket, now: DateTime.utc_now())}
   end
+
+  defp parse_index(text) when is_binary(text) do
+    case Integer.parse(text) do
+      {index, ""} when index >= 0 -> index
+      _other -> nil
+    end
+  end
+
+  defp parse_index(_text), do: nil
 
   defp replay_error(:forbidden), do: gettext("Your role in this workspace can't run flows.")
 
