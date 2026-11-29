@@ -2,6 +2,7 @@ defmodule HeddleCore.Executions.Execution do
   use Ecto.Schema
   import Ecto.Changeset
 
+  alias HeddleCore.Accounts.User
   alias HeddleCore.Flows.Flow
   alias HeddleCore.Flows.Version
 
@@ -30,6 +31,9 @@ defmodule HeddleCore.Executions.Execution do
     belongs_to :flow, Flow
     # The graph this run runs, which the flow may have changed since.
     belongs_to :flow_version, Version
+    # Who started it, when a person did, and the run it runs again, when it does.
+    belongs_to :triggered_by, User
+    belongs_to :replay_of, __MODULE__, type: :binary_id
 
     timestamps(type: :utc_datetime)
   end
@@ -43,6 +47,8 @@ defmodule HeddleCore.Executions.Execution do
       :public_id,
       :flow_id,
       :flow_version_id,
+      :triggered_by_id,
+      :replay_of_id,
       :status,
       :input,
       :result,
@@ -58,6 +64,8 @@ defmodule HeddleCore.Executions.Execution do
     |> validate_inclusion(:status, @statuses)
     |> assoc_constraint(:flow)
     |> assoc_constraint(:flow_version)
+    |> assoc_constraint(:triggered_by)
+    |> assoc_constraint(:replay_of)
     |> check_constraint(:status, name: :executions_status_check)
     |> unique_constraint(:public_id)
     |> unique_constraint(:resume_token)

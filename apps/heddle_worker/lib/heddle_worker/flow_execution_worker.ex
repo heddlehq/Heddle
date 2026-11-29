@@ -44,6 +44,7 @@ defmodule HeddleWorker.FlowExecutionWorker do
   def perform(%Oban.Job{args: %{"execution_id" => execution_id}}) do
     with %{} = execution <- Executions.find_execution(execution_id),
          {:ok, running_execution} <- Executions.admit(execution) do
+      Executions.broadcast_execution_updated(running_execution)
       Subflow.enter(running_execution)
       # It runs the version it was started with, whatever the flow has become since.
       flow =

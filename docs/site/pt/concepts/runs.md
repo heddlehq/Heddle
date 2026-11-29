@@ -60,6 +60,8 @@ Veja [Tratando erros](/pt/docs/guides/error-handling/).
 
 Cada execução fica guardada com o status, a entrada, o contexto com que terminou e cada passo: o que recebeu, o que mudou, quanto tempo levou e quantas tentativas precisou. Abra pela página **Executions**, ou no inspetor do editor. Uma execução iniciada no editor também pode usar [dados fixados](/pt/docs/guides/debugging/#dados-fixados) em vez de rodar um nó.
 
+A execução guarda quem a iniciou, quando foi uma pessoa: pelo editor, pela API, pelo agente ou por um formulário. **Run again**, numa execução em **Executions**, roda o fluxo de novo com a mesma entrada na versão que aquela execução usou, e **Run again from here**, num dos passos, roda a partir daquele passo com o contexto que ele recebeu. A nova execução diz qual ela repete. As duas pedem o papel de operador ou acima.
+
 ## Onde as execuções rodam
 
 As execuções passam por uma fila no Postgres e rodam nos **workers**, que podem estar em outras máquinas que não a do editor. Uma execução que estava rodando quando o worker morreu começa de novo do início depois de um tempo, então deixe seguros para repetir os passos que cobram dinheiro ou mandam mensagens. Veja [Escala](/pt/docs/self-hosting/scaling/).
