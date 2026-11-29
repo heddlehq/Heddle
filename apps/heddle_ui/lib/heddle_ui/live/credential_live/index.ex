@@ -1,6 +1,9 @@
 defmodule HeddleUI.CredentialLive.Index do
   use HeddleUI, :live_view
 
+  # The form starts on the most common credential.
+  @default_kind "ai"
+
   on_mount {HeddleUI.UserAuth, {:require_workspace, :view}}
 
   alias HeddleCore.Accounts.Scope
@@ -19,7 +22,7 @@ defmodule HeddleUI.CredentialLive.Index do
      |> assign(:can_edit, Workspaces.can?(scope, :edit))
      |> assign(:system_admin, Scope.system_admin?(scope))
      |> assign(:kinds, Credentials.kinds())
-     |> assign_form(%Credential{kind: "slack"}, %{})
+     |> assign_form(%Credential{kind: @default_kind}, %{})
      |> stream_credentials()}
   end
 
@@ -46,7 +49,7 @@ defmodule HeddleUI.CredentialLive.Index do
       {:ok, _credential} ->
         {:noreply,
          socket
-         |> assign_form(%Credential{kind: "slack"}, %{})
+         |> assign_form(%Credential{kind: @default_kind}, %{})
          |> stream_credentials()
          |> put_flash(:info, gettext("Credential saved."))}
 
@@ -95,7 +98,7 @@ defmodule HeddleUI.CredentialLive.Index do
   end
 
   def handle_event("cancel", _params, socket) do
-    {:noreply, assign_form(socket, %Credential{kind: "slack"}, %{})}
+    {:noreply, assign_form(socket, %Credential{kind: @default_kind}, %{})}
   end
 
   def handle_event("delete", %{"id" => id}, socket) do

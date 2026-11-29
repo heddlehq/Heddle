@@ -36,7 +36,7 @@ defmodule HeddleNodes.ManifestTest do
 
       names = Enum.map(actions, & &1.name)
 
-      assert length(actions) == 76
+      assert length(actions) == 50
       assert names == Enum.uniq(names)
 
       for action <- actions do
@@ -55,8 +55,6 @@ defmodule HeddleNodes.ManifestTest do
       assert groups == [
                "Spool",
                "Cassandra",
-               "DynamoDB",
-               "Elasticsearch",
                "MongoDB",
                "Neo4j",
                "Redis",
@@ -67,8 +65,6 @@ defmodule HeddleNodes.ManifestTest do
     test "shows the logo of the services that have one" do
       icon = fn name -> HeddleNodes.Nodes.get_node(name).icon end
 
-      assert icon.("Slack: Send Message") == "logo-slack"
-      assert icon.("Google Sheets: Read Rows") == "logo-google-sheets"
       assert icon.("S3: Upload File") == "logo-s3"
       assert icon.("MongoDB: Find Documents") == "logo-mongodb"
       assert icon.("FTP: Upload File") =~ "hero-"

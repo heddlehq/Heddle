@@ -81,7 +81,7 @@ defmodule HeddleUI.IntegrationLive.CommunityTest do
 
     assert has_element?(lv, "#integration-acme")
     refute has_element?(lv, "#install-acme")
-    assert has_element?(lv, "#install-slack")
+    assert has_element?(lv, "#install-email")
   end
 
   test "a system admin updates the instance to a newer version", %{workspace: workspace} do
@@ -109,21 +109,21 @@ defmodule HeddleUI.IntegrationLive.CommunityTest do
 
   test "a manifest can't take an official integration's place", %{conn: conn} do
     Catalog.put(%{
-      "slack" => %{
-        "id" => "slack",
-        "name" => "Slack",
+      "email" => %{
+        "id" => "email",
+        "name" => "Email",
         "version" => "9.0.0",
         "manifest" =>
           String.replace(manifest("9.0.0"), ["id: acme", "name: Acme"], fn
-            "id: acme" -> "id: slack"
-            "name: Acme" -> "name: Slack"
+            "id: acme" -> "id: email"
+            "name: Acme" -> "name: Email"
           end)
       }
     })
 
     {:ok, lv, _html} = live(conn, ~p"/integrations")
 
-    refute has_element?(lv, "#integration-slack", "Community")
+    refute has_element?(lv, "#integration-email", "Community")
   end
 
   test "an editor installs an official manifest, downloaded from the catalog", %{

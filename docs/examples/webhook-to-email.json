@@ -1,5 +1,5 @@
 {
-  "name": "New leads to Slack",
+  "name": "New leads by email",
   "nodes": [
     {
       "id": "hook",
@@ -15,14 +15,19 @@
       }
     },
     {
-      "id": "slack",
-      "type": "Slack: Send Message",
-      "label": "Tell #sales",
+      "id": "email",
+      "type": "Email: Send Email",
+      "label": "Tell sales",
       "controls": {
-        "credential": "Slack",
-        "channel": "C0123456789",
-        "text": "New lead: *{{body.name}}* <{{body.email}}> from {{body.company}}",
-        "thread_ts": ""
+        "credential": "Company mail",
+        "to": "sales@example.com",
+        "cc": "",
+        "bcc": "",
+        "subject": "New lead: {{body.name}}",
+        "message": "New lead: {{body.name}} <{{body.email}}> from {{body.company}}",
+        "format": "plain",
+        "attachment_name": "",
+        "attachment": ""
       },
       "position": {
         "x": 280,
@@ -60,17 +65,17 @@
     {
       "source": "hook",
       "sourceOutput": "exec",
-      "target": "slack",
+      "target": "email",
       "targetInput": "exec"
     },
     {
-      "source": "slack",
+      "source": "email",
       "sourceOutput": "success",
       "target": "ok",
       "targetInput": "exec"
     },
     {
-      "source": "slack",
+      "source": "email",
       "sourceOutput": "error",
       "target": "failed",
       "targetInput": "exec"

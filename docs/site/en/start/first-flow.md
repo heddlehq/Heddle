@@ -72,5 +72,5 @@ The finished flow, ready to import:
 
 ## Next
 
-- Start it from the outside: [Webhook to Slack](/docs/tutorials/webhook-to-slack/).
+- Start it from the outside: [Webhook to email](/docs/tutorials/webhook-to-email/).
 - Learn the rest of the editor: [The editor](/docs/start/editor/).

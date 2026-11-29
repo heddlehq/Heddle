@@ -30,10 +30,10 @@ hero:
 ## Build something real
 
 <div class="docs-cards docs-cards-2">
-<a class="docs-card docs-card-wide" href="/docs/tutorials/webhook-to-slack/"><span class="docs-card-icon"><!-- icon:hero-bolt --></span><strong>Webhook to Slack</strong><span>Receive leads from a form and tell the sales team.</span></a>
+<a class="docs-card docs-card-wide" href="/docs/tutorials/webhook-to-email/"><span class="docs-card-icon"><!-- icon:hero-bolt --></span><strong>Webhook to email</strong><span>Receive leads from a form and tell the sales team.</span></a>
 <a class="docs-card docs-card-wide" href="/docs/tutorials/daily-report/"><span class="docs-card-icon"><!-- icon:hero-envelope --></span><strong>A daily report by email</strong><span>Read yesterday's orders, make a CSV, email it every morning.</span></a>
 <a class="docs-card docs-card-wide" href="/docs/tutorials/support-triage/"><span class="docs-card-icon"><!-- icon:hero-sparkles --></span><strong>Support triage with AI</strong><span>Let AI read each ticket and send it to the right team.</span></a>
-<a class="docs-card docs-card-wide" href="/docs/tutorials/refund-approval/"><span class="docs-card-icon"><!-- icon:hero-hand-raised --></span><strong>Refunds with approval</strong><span>Pause a run until someone approves on Slack.</span></a>
+<a class="docs-card docs-card-wide" href="/docs/tutorials/refund-approval/"><span class="docs-card-icon"><!-- icon:hero-hand-raised --></span><strong>Refunds with approval</strong><span>Pause a run until someone approves by email.</span></a>
 </div>
 
 ## Go deeper

@@ -28,9 +28,7 @@ defmodule HeddleUI.IntegrationLive.Index do
   # The store's category of the official integrations whose node category is the
   # service itself.
   @official_categories %{
-    google_sheets: "productivity",
     s3: "files",
-    slack: "messaging",
     ftp: "files"
   }
 
@@ -489,20 +487,11 @@ defmodule HeddleUI.IntegrationLive.Index do
 
   defp official_description("cassandra"), do: gettext("Queries on an Apache Cassandra cluster.")
 
-  defp official_description("dynamodb"),
-    do: gettext("Items of Amazon DynamoDB tables: get, put, update, delete, query and scan.")
-
-  defp official_description("elasticsearch"),
-    do: gettext("Documents and searches in Elasticsearch indices.")
-
   defp official_description("email"),
     do: gettext("Send email by SMTP and read a mailbox by IMAP.")
 
   defp official_description("ftp"),
     do: gettext("Files on an FTP or SFTP server: list, download, upload, move and delete.")
-
-  defp official_description("google_sheets"),
-    do: gettext("Rows of a Google Sheets spreadsheet: read, add, update and clear.")
 
   defp official_description("mongodb"),
     do: gettext("Documents of MongoDB collections: find, insert, update, delete and aggregate.")
@@ -514,9 +503,6 @@ defmodule HeddleUI.IntegrationLive.Index do
 
   defp official_description("s3"),
     do: gettext("Objects in an S3 bucket, of AWS or any S3-compatible storage.")
-
-  defp official_description("slack"),
-    do: gettext("Messages, channels and files in a Slack workspace.")
 
   defp official_description("sql"),
     do: gettext("Queries on PostgreSQL, MySQL, SQL Server and SQLite databases.")

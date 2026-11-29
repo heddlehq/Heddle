@@ -21,8 +21,8 @@ defmodule HeddleUI.FlowLive.NodePaletteManagerTest do
     end
 
     test "finds the actions of a service by its name" do
-      assert [{:slack, actions}] = NodePaletteManager.nodes_by_category("slack")
-      assert length(actions) == 8
+      assert [{:ftp, actions}] = NodePaletteManager.nodes_by_category("ftp")
+      assert length(actions) == 7
     end
   end
 
@@ -38,31 +38,30 @@ defmodule HeddleUI.FlowLive.NodePaletteManagerTest do
   describe "with the integrations a workspace installed" do
     test "shows the core and only the installed integrations" do
       categories =
-        "" |> NodePaletteManager.nodes_by_category(MapSet.new(["slack"])) |> Map.new()
+        "" |> NodePaletteManager.nodes_by_category(MapSet.new(["email"])) |> Map.new()
 
       assert Map.has_key?(categories, :http)
-      assert length(categories[:slack]) == 8
-      refute Map.has_key?(categories, :google_sheets)
+      assert length(categories[:email]) == 7
+      refute Map.has_key?(categories, :ftp)
       assert Enum.map(categories[:database], & &1.group) |> Enum.uniq() == ["Spool"]
     end
 
     test "a search offers the integrations that aren't installed" do
-      installed = MapSet.new(["slack"])
+      installed = MapSet.new(["email"])
 
-      assert [] = NodePaletteManager.nodes_by_category("sheets", installed)
+      assert [] = NodePaletteManager.nodes_by_category("ftp", installed)
 
-      assert [%{id: "google_sheets"}] =
-               NodePaletteManager.uninstalled_integrations("sheets", installed)
+      assert [%{id: "ftp"}] = NodePaletteManager.uninstalled_integrations("ftp", installed)
 
-      assert [] = NodePaletteManager.uninstalled_integrations("slack", installed)
+      assert [] = NodePaletteManager.uninstalled_integrations("email", installed)
       assert [] = NodePaletteManager.uninstalled_integrations("", installed)
     end
 
     test "starts with the installed services open" do
-      assigns = NodePaletteManager.initial_assigns(MapSet.new(["slack"]))
+      assigns = NodePaletteManager.initial_assigns(MapSet.new(["email"]))
 
       assert MapSet.size(assigns[:collapsed_node_categories]) == 0
-      refute Enum.any?(assigns[:filtered_nodes], &(&1.category == :google_sheets))
+      refute Enum.any?(assigns[:filtered_nodes], &(&1.category == :ftp))
     end
   end
 end

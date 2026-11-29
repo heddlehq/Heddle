@@ -38,7 +38,8 @@ defmodule HeddleNodes.MixProject do
       bobbin(),
       {:nimble_csv, "~> 1.3"},
       {:req, "~> 0.5"},
-      {:jason, "~> 1.2"}
+      {:jason, "~> 1.2"},
+      {:plug, "~> 1.0", only: :test}
     ] ++ integrations()
   end
 
@@ -54,7 +55,7 @@ defmodule HeddleNodes.MixProject do
   # from heddlehq/integrations: HEDDLE_INTEGRATIONS=all, or a list like "sql,email".
   # None by default in prod, every one in dev and test. HEDDLE_INTEGRATIONS_PATH points
   # at a checkout of that repo, to change both at once.
-  @official ~w(cassandra dynamodb elasticsearch email ftp google_sheets jido mongodb neo4j redis s3 slack sql)
+  @official ~w(cassandra email ftp jido mongodb neo4j redis s3 sql)
 
   defp integrations do
     ids =

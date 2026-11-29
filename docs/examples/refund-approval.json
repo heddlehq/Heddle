@@ -16,13 +16,18 @@
     },
     {
       "id": "ask",
-      "type": "Slack: Send Message",
-      "label": "Ask #finance",
+      "type": "Email: Send Email",
+      "label": "Ask finance",
       "controls": {
-        "credential": "Slack",
-        "channel": "C0FINANCE01",
-        "text": "Refund of {{body.amount}} for order {{body.order_id}} ({{body.reason}}).\nApprove: {{resume_url}}?decision=approve\nReject: {{resume_url}}?decision=reject",
-        "thread_ts": ""
+        "credential": "Company mail",
+        "to": "finance@example.com",
+        "cc": "",
+        "bcc": "",
+        "subject": "Approve a refund of {{body.amount}}?",
+        "message": "Refund of {{body.amount}} for order {{body.order_id}} ({{body.reason}}).\nApprove: {{resume_url}}?decision=approve\nReject: {{resume_url}}?decision=reject",
+        "format": "plain",
+        "attachment_name": "",
+        "attachment": ""
       },
       "position": {
         "x": 280,
@@ -77,13 +82,18 @@
     },
     {
       "id": "done",
-      "type": "Slack: Send Message",
+      "type": "Email: Send Email",
       "label": "Say it was refunded",
       "controls": {
-        "credential": "Slack",
-        "channel": "C0FINANCE01",
-        "text": "Order {{body.order_id}} was refunded.",
-        "thread_ts": ""
+        "credential": "Company mail",
+        "to": "finance@example.com",
+        "cc": "",
+        "bcc": "",
+        "subject": "Order {{body.order_id}} refunded",
+        "message": "Order {{body.order_id}} was refunded.",
+        "format": "plain",
+        "attachment_name": "",
+        "attachment": ""
       },
       "position": {
         "x": 1400,
@@ -92,13 +102,18 @@
     },
     {
       "id": "rejected",
-      "type": "Slack: Send Message",
+      "type": "Email: Send Email",
       "label": "Say it was rejected",
       "controls": {
-        "credential": "Slack",
-        "channel": "C0FINANCE01",
-        "text": "The refund of order {{body.order_id}} was rejected.",
-        "thread_ts": ""
+        "credential": "Company mail",
+        "to": "finance@example.com",
+        "cc": "",
+        "bcc": "",
+        "subject": "Refund of order {{body.order_id}} rejected",
+        "message": "The refund of order {{body.order_id}} was rejected.",
+        "format": "plain",
+        "attachment_name": "",
+        "attachment": ""
       },
       "position": {
         "x": 1120,
@@ -107,13 +122,18 @@
     },
     {
       "id": "expired",
-      "type": "Slack: Send Message",
+      "type": "Email: Send Email",
       "label": "Say nobody decided",
       "controls": {
-        "credential": "Slack",
-        "channel": "C0FINANCE01",
-        "text": "Nobody decided on the refund of order {{body.order_id}} in 24 hours.",
-        "thread_ts": ""
+        "credential": "Company mail",
+        "to": "finance@example.com",
+        "cc": "",
+        "bcc": "",
+        "subject": "Nobody decided on order {{body.order_id}}",
+        "message": "Nobody decided on the refund of order {{body.order_id}} in 24 hours.",
+        "format": "plain",
+        "attachment_name": "",
+        "attachment": ""
       },
       "position": {
         "x": 840,

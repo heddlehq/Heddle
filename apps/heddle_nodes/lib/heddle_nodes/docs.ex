@@ -26,11 +26,8 @@ defmodule HeddleNodes.Docs do
     :ai,
     :database,
     :email,
-    :slack,
-    :google_sheets,
     :s3,
     :ftp,
-    :notion,
     :utility
   ]
 

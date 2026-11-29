@@ -8,9 +8,7 @@ const COLORS = {
   'database': 'var(--node-integration)',
   'email': 'var(--node-integration)',
   'ftp': 'var(--node-integration)',
-  'google_sheets': 'var(--node-integration)',
   's3': 'var(--node-integration)',
-  'slack': 'var(--node-integration)',
   'utility': 'var(--node-utility)',
   'default': 'var(--node-utility)'
 };

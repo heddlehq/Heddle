@@ -1,6 +1,9 @@
 defmodule HeddleWorker.PollWorkerTest do
-  # Swaps the credential store, which is global.
+  # Swaps the credential store and installs a community integration, both global.
   use HeddleCore.DataCase, async: false
+
+  import HeddleCore.AccountsFixtures
+  import HeddleCore.IntegrationsFixtures
 
   alias HeddleCore.Executions
   alias HeddleCore.Integrations.Polls
@@ -11,20 +14,27 @@ defmodule HeddleWorker.PollWorkerTest do
   @now ~U[2026-11-22 10:00:00Z]
 
   defmodule Vault do
-    def fetch(_workspace_id, "bot", "slack"), do: {:ok, %{"token" => "xoxb"}}
+    def fetch(_workspace_id, "bot", "chat"), do: {:ok, %{"token" => "xoxb"}}
   end
 
   setup do
     previous = Application.get_env(:heddle_nodes, :credentials_client)
     Application.put_env(:heddle_nodes, :credentials_client, Vault)
     on_exit(fn -> Application.put_env(:heddle_nodes, :credentials_client, previous) end)
+    on_exit(&HeddleNodes.Community.reset/0)
+
+    user = user_fixture()
+    workspace = workspace_fixture(user)
+    install_chat(user_scope_fixture(user))
 
     flow =
       flow_fixture(%{
+        user: user,
+        workspace: workspace,
         nodes: [
           %{
             "id" => "new",
-            "type" => "Slack: New Message",
+            "type" => "Chat: New Message",
             "label" => "New Message",
             "controls" => %{"credential" => "bot", "channel" => "C1"},
             "position" => %{"x" => 0, "y" => 0}
@@ -36,7 +46,7 @@ defmodule HeddleWorker.PollWorkerTest do
     %{flow: flow}
   end
 
-  defp slack(messages) do
+  defp chat(messages) do
     Req.Test.stub(HeddleNodes.Nodes.HttpRequest, fn conn ->
       Req.Test.json(conn, %{"ok" => true, "messages" => messages})
     end)
@@ -53,11 +63,11 @@ defmodule HeddleWorker.PollWorkerTest do
 
   test "starts the flow once for each new item, after a first call that only looks",
        %{flow: flow} do
-    slack([%{"ts" => "1", "text" => "old"}])
+    chat([%{"ts" => "1", "text" => "old"}])
     assert :ok = tick(@now)
     assert started(flow) == []
 
-    slack([
+    chat([
       %{"ts" => "3", "text" => "c"},
       %{"ts" => "2", "text" => "b"},
       %{"ts" => "1", "text" => "old"}
@@ -75,10 +85,10 @@ defmodule HeddleWorker.PollWorkerTest do
   end
 
   test "waits the trigger's interval between calls", %{flow: flow} do
-    slack([])
+    chat([])
     assert :ok = tick(@now)
 
-    slack([%{"ts" => "9", "text" => "early"}])
+    chat([%{"ts" => "9", "text" => "early"}])
     assert :ok = tick(DateTime.add(@now, 30))
     assert started(flow) == []
   end
@@ -89,6 +99,6 @@ defmodule HeddleWorker.PollWorkerTest do
     end)
 
     assert :ok = tick(@now)
-    assert %{error: "Slack refused it: channel_not_found"} = Polls.get(flow.id, "new")
+    assert %{error: "Chat refused it: channel_not_found"} = Polls.get(flow.id, "new")
   end
 end

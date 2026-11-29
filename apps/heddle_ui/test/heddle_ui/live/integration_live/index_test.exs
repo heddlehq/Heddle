@@ -16,17 +16,17 @@ defmodule HeddleUI.IntegrationLive.IndexTest do
   test "installs and removes an integration", %{conn: conn, user: user} do
     {:ok, lv, html} = live(conn, ~p"/integrations")
 
-    assert html =~ "Google Sheets"
-    refute has_element?(lv, "#integration-slack", "Installed")
+    assert html =~ "FTP"
+    refute has_element?(lv, "#integration-email", "Installed")
 
-    lv |> element("#install-slack") |> render_click()
+    lv |> element("#install-email") |> render_click()
 
-    assert has_element?(lv, "#integration-slack", "Installed")
-    assert Integrations.installed(user_scope_fixture(user)) == ["slack"]
+    assert has_element?(lv, "#integration-email", "Installed")
+    assert Integrations.installed(user_scope_fixture(user)) == ["email"]
 
-    lv |> element("#uninstall-slack") |> render_click()
+    lv |> element("#uninstall-email") |> render_click()
 
-    refute has_element?(lv, "#uninstall-slack")
+    refute has_element?(lv, "#uninstall-email")
     assert Integrations.installed(user_scope_fixture(user)) == []
   end
 
@@ -42,7 +42,7 @@ defmodule HeddleUI.IntegrationLive.IndexTest do
       nodes: [
         %{
           "id" => "1",
-          "type" => "Slack: Send Message",
+          "type" => "Email: Send Email",
           "position" => %{"x" => 0, "y" => 0},
           "controls" => %{}
         }
@@ -51,8 +51,8 @@ defmodule HeddleUI.IntegrationLive.IndexTest do
 
     {:ok, lv, _html} = live(conn, ~p"/integrations")
 
-    assert has_element?(lv, "#integration-slack", "Used by 1 flow")
-    assert has_element?(lv, "#uninstall-slack[disabled]")
+    assert has_element?(lv, "#integration-email", "Used by 1 flow")
+    assert has_element?(lv, "#uninstall-email[disabled]")
   end
 
   test "filters to the installed ones and searches", %{conn: conn} do
@@ -61,11 +61,11 @@ defmodule HeddleUI.IntegrationLive.IndexTest do
 
     lv |> element("#integration-filter-installed") |> render_click()
     assert has_element?(lv, "#integration-redis")
-    refute has_element?(lv, "#integration-slack")
+    refute has_element?(lv, "#integration-email")
 
     lv |> element("#integration-filter-all") |> render_click()
-    lv |> form("#integration-search", %{"query" => "sheets"}) |> render_change()
-    assert has_element?(lv, "#integration-google_sheets")
+    lv |> form("#integration-search", %{"query" => "ftp"}) |> render_change()
+    assert has_element?(lv, "#integration-ftp")
     refute has_element?(lv, "#integration-redis")
   end
 
@@ -76,7 +76,7 @@ defmodule HeddleUI.IntegrationLive.IndexTest do
 
     {:ok, lv, _html} = live(conn, ~p"/integrations")
 
-    assert has_element?(lv, "#integration-slack")
-    refute has_element?(lv, "#install-slack")
+    assert has_element?(lv, "#integration-email")
+    refute has_element?(lv, "#install-email")
   end
 end

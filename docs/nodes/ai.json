@@ -13,8 +13,8 @@
       "type": "image/png"
     },
     "notes": {
-      "en": "Draws what **Prompt** describes. **Aspect ratio** is the shape of the image, when the model takes it.\n\n`result` is a file, which **S3: Upload File**, **Slack: Upload File**, **FTP: Upload File** and an email attachment take as `{{result}}`, unchanged.\n\nLeave **Credential** and **Model** blank to use the defaults of the **AI** page, or pick them for this node. See [AI providers](/docs/guides/ai-providers/).",
-      "pt": "Desenha o que **Prompt** descreve. **Aspect ratio** é o formato da imagem, quando o modelo aceita.\n\n`result` é um arquivo, que **S3: Upload File**, **Slack: Upload File**, **FTP: Upload File** e um anexo de email aceitam como `{{result}}`, sem alteração.\n\nDeixe **Credential** e **Model** em branco para usar os padrões da página **AI**, ou escolha para este nó. Veja [Provedores de IA](/pt/docs/guides/ai-providers/)."
+      "en": "Draws what **Prompt** describes. **Aspect ratio** is the shape of the image, when the model takes it.\n\n`result` is a file, which **S3: Upload File**, **FTP: Upload File** and an email attachment take as `{{result}}`, unchanged.\n\nLeave **Credential** and **Model** blank to use the defaults of the **AI** page, or pick them for this node. See [AI providers](/docs/guides/ai-providers/).",
+      "pt": "Desenha o que **Prompt** descreve. **Aspect ratio** é o formato da imagem, quando o modelo aceita.\n\n`result` é um arquivo, que **S3: Upload File**, **FTP: Upload File** e um anexo de email aceitam como `{{result}}`, sem alteração.\n\nDeixe **Credential** e **Model** em branco para usar os padrões da página **AI**, ou escolha para este nó. Veja [Provedores de IA](/pt/docs/guides/ai-providers/)."
     }
   },
   "AI: Edit Image": {
@@ -24,8 +24,8 @@
       "type": "image/png"
     },
     "notes": {
-      "en": "Changes **Image** as **Prompt** says, like `remove the background` or `make it a watercolor`. **Image** is `{{result}}` after a node that returned a file, like a download, or a URL that starts with `http`.\n\n`result` is a file, which **S3: Upload File**, **Slack: Upload File**, **FTP: Upload File** and an email attachment take as `{{result}}`, unchanged.\n\nLeave **Credential** and **Model** blank to use the defaults of the **AI** page, or pick them for this node. See [AI providers](/docs/guides/ai-providers/).",
-      "pt": "Altera **Image** como **Prompt** pede, como `remova o fundo` ou `deixe em aquarela`. **Image** é `{{result}}` depois de um nó que devolveu um arquivo, como um download, ou uma URL que começa com `http`.\n\n`result` é um arquivo, que **S3: Upload File**, **Slack: Upload File**, **FTP: Upload File** e um anexo de email aceitam como `{{result}}`, sem alteração.\n\nDeixe **Credential** e **Model** em branco para usar os padrões da página **AI**, ou escolha para este nó. Veja [Provedores de IA](/pt/docs/guides/ai-providers/)."
+      "en": "Changes **Image** as **Prompt** says, like `remove the background` or `make it a watercolor`. **Image** is `{{result}}` after a node that returned a file, like a download, or a URL that starts with `http`.\n\n`result` is a file, which **S3: Upload File**, **FTP: Upload File** and an email attachment take as `{{result}}`, unchanged.\n\nLeave **Credential** and **Model** blank to use the defaults of the **AI** page, or pick them for this node. See [AI providers](/docs/guides/ai-providers/).",
+      "pt": "Altera **Image** como **Prompt** pede, como `remova o fundo` ou `deixe em aquarela`. **Image** é `{{result}}` depois de um nó que devolveu um arquivo, como um download, ou uma URL que começa com `http`.\n\n`result` é um arquivo, que **S3: Upload File**, **FTP: Upload File** e um anexo de email aceitam como `{{result}}`, sem alteração.\n\nDeixe **Credential** e **Model** em branco para usar os padrões da página **AI**, ou escolha para este nó. Veja [Provedores de IA](/pt/docs/guides/ai-providers/)."
     }
   },
   "AI: Describe Image": {
@@ -52,8 +52,8 @@
       "type": "audio/mpeg"
     },
     "notes": {
-      "en": "Reads **Text** aloud with **Voice**.\n\n`result` is a file, which **S3: Upload File**, **Slack: Upload File**, **FTP: Upload File** and an email attachment take as `{{result}}`, unchanged.\n\nLeave **Credential** and **Model** blank to use the defaults of the **AI** page, or pick them for this node. See [AI providers](/docs/guides/ai-providers/).",
-      "pt": "Lê **Text** em voz alta com **Voice**.\n\n`result` é um arquivo, que **S3: Upload File**, **Slack: Upload File**, **FTP: Upload File** e um anexo de email aceitam como `{{result}}`, sem alteração.\n\nDeixe **Credential** e **Model** em branco para usar os padrões da página **AI**, ou escolha para este nó. Veja [Provedores de IA](/pt/docs/guides/ai-providers/)."
+      "en": "Reads **Text** aloud with **Voice**.\n\n`result` is a file, which **S3: Upload File**, **FTP: Upload File** and an email attachment take as `{{result}}`, unchanged.\n\nLeave **Credential** and **Model** blank to use the defaults of the **AI** page, or pick them for this node. See [AI providers](/docs/guides/ai-providers/).",
+      "pt": "Lê **Text** em voz alta com **Voice**.\n\n`result` é um arquivo, que **S3: Upload File**, **FTP: Upload File** e um anexo de email aceitam como `{{result}}`, sem alteração.\n\nDeixe **Credential** e **Model** em branco para usar os padrões da página **AI**, ou escolha para este nó. Veja [Provedores de IA](/pt/docs/guides/ai-providers/)."
     }
   },
   "AI: Summarize": {

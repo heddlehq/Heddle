@@ -5,15 +5,15 @@ sidebar:
   order: 2
 ---
 
-Every weekday at 08:00 in São Paulo, Heddle reads yesterday's orders, writes them into a CSV and emails it to the sales team. If the database is down, it says so on Slack.
+Every weekday at 08:00 in São Paulo, Heddle reads yesterday's orders, writes them into a CSV and emails it to the sales team. If the database is down, it emails that instead.
 
-**You will use** [Schedule](/docs/nodes/schedule/), [SQL: Select Rows](/docs/nodes/sql-select-rows/), [Write CSV](/docs/nodes/write-csv/), [Email: Send Email](/docs/nodes/email-send-email/), [Slack: Send Message](/docs/nodes/slack-send-message/).
+**You will use** [Schedule](/docs/nodes/schedule/), [SQL: Select Rows](/docs/nodes/sql-select-rows/), [Write CSV](/docs/nodes/write-csv/), [Email: Send Email](/docs/nodes/email-send-email/).
 
 <!-- flow:daily-report -->
 
 ## Before you start
 
-Create three credentials: a **SQL database** one for the database with the orders, an **Email (SMTP)** one, and a **Slack** one. See [Credentials](/docs/guides/credentials/).
+Create two credentials: a **SQL database** one for the database with the orders, and an **Email (SMTP)** one. See [Credentials](/docs/guides/credentials/).
 
 The tutorial assumes an `orders` table with `id`, `customer`, `total` and `created_at`. Change the names to yours.
 
@@ -53,7 +53,7 @@ Add an **Email: Send Email** after it:
 
 ## 5. Say when it fails
 
-Add a **Slack: Send Message** on the `error` output of the SQL node, with **Message** `The daily orders report failed: {{result.error}}`.
+Add a second **Email: Send Email** on the `error` output of the SQL node, with **Subject** `The daily report failed` and **Message** `The daily orders report failed: {{result.error}}`.
 
 ## 6. Try it and publish
 
@@ -62,5 +62,5 @@ Press **Run Flow**: a Schedule doesn't wait for its time when you run from the e
 ## Go further
 
 - Many rows? Use **Offset** and a [For Each](/docs/nodes/for-each/), or a SQL query that sums them up with [SQL: Run Query](/docs/nodes/sql-run-query/).
-- Write the numbers into a sheet with [Google Sheets: Add Rows](/docs/nodes/google-sheets-add-rows/), or keep the file with [S3: Upload File](/docs/nodes/s3-upload-file/).
+- Keep the file with [S3: Upload File](/docs/nodes/s3-upload-file/), or write the numbers into a spreadsheet with the Google Sheets integration.
 - Add a summary written by AI: an [AI: Summarize](/docs/nodes/ai-summarize/) on `{{result}}` before the email.

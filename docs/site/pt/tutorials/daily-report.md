@@ -5,15 +5,15 @@ sidebar:
   order: 2
 ---
 
-Todo dia útil às 08:00 de São Paulo, o Heddle lê os pedidos de ontem, escreve num CSV e manda por email para o time de vendas. Se o banco estiver fora, ele avisa no Slack.
+Todo dia útil às 08:00 de São Paulo, o Heddle lê os pedidos de ontem, escreve num CSV e manda por email para o time de vendas. Se o banco estiver fora, ele avisa por e-mail.
 
-**Você vai usar** [Schedule](/pt/docs/nodes/schedule/), [SQL: Select Rows](/pt/docs/nodes/sql-select-rows/), [Write CSV](/pt/docs/nodes/write-csv/), [Email: Send Email](/pt/docs/nodes/email-send-email/), [Slack: Send Message](/pt/docs/nodes/slack-send-message/).
+**Você vai usar** [Schedule](/pt/docs/nodes/schedule/), [SQL: Select Rows](/pt/docs/nodes/sql-select-rows/), [Write CSV](/pt/docs/nodes/write-csv/), [Email: Send Email](/pt/docs/nodes/email-send-email/).
 
 <!-- flow:daily-report -->
 
 ## Antes de começar
 
-Crie três credenciais: uma de **SQL database** para o banco dos pedidos, uma de **Email (SMTP)** e uma do **Slack**. Veja [Credenciais](/pt/docs/guides/credentials/).
+Crie duas credenciais: uma de **SQL database** para o banco dos pedidos e uma de **Email (SMTP)**. Veja [Credenciais](/pt/docs/guides/credentials/).
 
 O tutorial supõe uma tabela `orders` com `id`, `customer`, `total` e `created_at`. Troque pelos seus nomes.
 
@@ -53,7 +53,7 @@ Adicione um **Email: Send Email** depois dele:
 
 ## 5. Avise quando falhar
 
-Adicione um **Slack: Send Message** na saída `error` do nó de SQL, com **Message** `O relatório diário de pedidos falhou: {{result.error}}`.
+Adicione um segundo **Email: Send Email** na saída `error` do nó de SQL, com **Subject** `O relatório diário falhou` e **Message** `O relatório diário de pedidos falhou: {{result.error}}`.
 
 ## 6. Teste e publique
 
@@ -62,5 +62,5 @@ Aperte **Run Flow**: rodando pelo editor, o Schedule não espera o horário. Con
 ## Indo além
 
 - Muitas linhas? Use **Offset** e um [For Each](/pt/docs/nodes/for-each/), ou uma consulta que resume tudo com [SQL: Run Query](/pt/docs/nodes/sql-run-query/).
-- Escreva os números numa planilha com [Google Sheets: Add Rows](/pt/docs/nodes/google-sheets-add-rows/), ou guarde o arquivo com [S3: Upload File](/pt/docs/nodes/s3-upload-file/).
+- Guarde o arquivo com [S3: Upload File](/pt/docs/nodes/s3-upload-file/), ou escreva os números numa planilha com a integração do Google Sheets.
 - Inclua um resumo escrito por IA: um [AI: Summarize](/pt/docs/nodes/ai-summarize/) sobre `{{result}}` antes do email.

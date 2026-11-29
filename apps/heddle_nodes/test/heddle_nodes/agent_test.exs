@@ -155,17 +155,22 @@ defmodule HeddleNodes.AgentTest do
 
     test "never offers a credential or code" do
       node =
-        graph_node("s", "Slack: Send Message", %{
+        graph_node("s", "Email: Send Email", %{
           "credential" => "",
-          "channel" => "#ops",
-          "text" => "",
-          "thread_ts" => "1.1"
+          "to" => "ops@example.com",
+          "cc" => "boss@example.com",
+          "bcc" => "log@example.com",
+          "subject" => "Alert",
+          "message" => "",
+          "format" => "text",
+          "attachment_name" => "report.csv",
+          "attachment" => "{{report}}"
         })
 
       assert {:ok, _context} = Runner.run(with_tool(node), %{})
       assert_received {:llm, _messages, opts}
       assert [%{schema: schema}] = opts[:tools]
-      assert Map.keys(schema.properties) == ["text"]
+      assert Map.keys(schema.properties) == ["message"]
 
       code = graph_node("c", "Evaluate Code", %{"language" => "elixir", "code_elixir" => ""})
 
