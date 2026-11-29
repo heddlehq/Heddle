@@ -1,13 +1,13 @@
 ---
 title: Refunds with approval
-description: Pause a run until a person approves on Slack, then refund through an API, or give up after a day.
+description: Pause a run until a person approves by email, then refund through an API, or give up after a day.
 sidebar:
   order: 4
 ---
 
-A refund request comes in. Heddle asks #finance on Slack, with a link to approve and one to reject, and waits. When someone clicks, the run goes on: it calls the payments API or says it was rejected. If nobody decides in 24 hours, it says so.
+A refund request comes in. Heddle emails finance@, with a link to approve and one to reject, and waits. When someone clicks, the run goes on: it calls the payments API or says it was rejected. If nobody decides in 24 hours, it says so.
 
-**You will use** [Webhook](/docs/nodes/webhook/), [Slack: Send Message](/docs/nodes/slack-send-message/), [Wait](/docs/nodes/wait/), [Switch](/docs/nodes/switch/), [HTTP Request](/docs/nodes/http-request/).
+**You will use** [Webhook](/docs/nodes/webhook/), [Email: Send Email](/docs/nodes/email-send-email/), [Wait](/docs/nodes/wait/), [Switch](/docs/nodes/switch/), [HTTP Request](/docs/nodes/http-request/).
 
 <!-- flow:refund-approval -->
 
@@ -17,7 +17,7 @@ Add a **Webhook** with **Method** `POST` and **Path** `/refunds`. It gets `order
 
 ## 2. Ask for a decision
 
-Add a **Slack: Send Message** to #finance:
+Add an **Email: Send Email** to `finance@example.com`, with **Subject** `Approve a refund of {{body.amount}}?` and this **Message**:
 
 ```text
 Refund of {{body.amount}} for order {{body.order_id}} ({{body.reason}}).
@@ -29,7 +29,7 @@ Reject: {{resume_url}}?decision=reject
 
 ## 3. Wait
 
-Add a **Wait** on Slack's `success` output:
+Add a **Wait** on the email's `success` output:
 
 | Field | Value |
 | --- | --- |
@@ -52,7 +52,7 @@ On `case 1`, an **HTTP Request** to your payments API:
 | Headers (JSON) | `{"Content-Type": "application/json"}` |
 | Body | `{"order_id": "{{body.order_id}}", "amount": {{body.amount}}}` |
 
-Then a Slack message saying it was refunded. On `case 2`, a message saying it was rejected, and on the Wait's `timeout`, one saying nobody decided.
+Then an email saying it was refunded. On `case 2`, a message saying it was rejected, and on the Wait's `timeout`, one saying nobody decided.
 
 ## 5. Try it
 
@@ -62,7 +62,7 @@ Press **Run Flow** with:
 {"order_id": "4411", "amount": 129.9, "reason": "Arrived broken"}
 ```
 
-The inspector shows the run **Waiting** at the Wait. Click **Approve** in Slack: the browser shows `{"status": "resumed"}`, and the run finishes through the refund. A second click answers that it was already resumed.
+The inspector shows the run **Waiting** at the Wait. Click **Approve** in the email: the browser shows `{"status": "resumed"}`, and the run finishes through the refund. A second click answers that it was already resumed.
 
 ## Go further
 

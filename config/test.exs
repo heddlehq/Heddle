@@ -55,6 +55,15 @@ config :phoenix,
 config :heddle_ai, :text_default, nil
 config :heddle_ai, :claude_binary, nil
 config :heddle_nodes, :req_plug, {Req.Test, HeddleNodes.Nodes.HttpRequest}
+
+# The official manifest the tests install: apps/heddle_ui/test/support/fixtures/notion.yaml.
+config :heddle_nodes, :official_manifests, %{
+  "notion" => %{
+    version: "1.0.0",
+    sha256: "1b9f2b07125437b543d1ede37ff7fbbc23e50751f9800865505c60cc3de85116"
+  }
+}
+
 config :bobbin, :req_plug, {Req.Test, HeddleNodes.Nodes.HttpRequest}
 
 # A flow session goes soon after its last editor leaves, so it doesn't keep a connection.

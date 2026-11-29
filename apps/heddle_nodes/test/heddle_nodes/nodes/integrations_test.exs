@@ -12,8 +12,6 @@ defmodule HeddleNodes.Nodes.IntegrationsTest do
       fetch(name, kind)
     end
 
-    def fetch("main", "slack"), do: {:ok, %{"token" => "xoxb-1"}}
-
     def fetch("aws", "s3") do
       {:ok, %{"access_key_id" => "AK", "secret_access_key" => "SK", "region" => "sa-east-1"}}
     end
@@ -55,22 +53,22 @@ defmodule HeddleNodes.Nodes.IntegrationsTest do
         id: 1,
         nodes: [
           node.("start", "Start", %{}),
-          node.("slack", "Slack: Send Message", %{"credential" => "gone"}),
+          node.("s3", "S3: List Files", %{"credential" => "gone"}),
           node.("ko", "Logger", %{})
         ],
         connections: [
-          link.("start", "exec", "slack") | Enum.map(connections, &link.("slack", &1, "ko"))
+          link.("start", "exec", "s3") | Enum.map(connections, &link.("s3", &1, "ko"))
         ]
       }
     end
 
     test "fails the run on that node when nobody handles it" do
-      assert {:error, message, "slack", _context} = Runner.run(flow([]), %{})
+      assert {:error, message, "s3", _context} = Runner.run(flow([]), %{})
       assert message =~ "gone"
     end
 
     test "still fails it when only the success output is connected" do
-      assert {:error, _message, "slack", _context} = Runner.run(flow(["success"]), %{})
+      assert {:error, _message, "s3", _context} = Runner.run(flow(["success"]), %{})
     end
 
     test "goes on through the error output when it's connected" do
@@ -88,13 +86,12 @@ defmodule HeddleNodes.Nodes.IntegrationsTest do
         nodes: [
           %{"id" => "start", "type" => "Start", "label" => "Start", "controls" => %{}},
           %{
-            "id" => "slack",
-            "type" => "Slack: Send Message",
-            "label" => "Slack",
+            "id" => "s3",
+            "type" => "S3: List Files",
+            "label" => "S3",
             "controls" => %{
-              "credential" => "main",
-              "channel" => "#general",
-              "text" => "hi",
+              "credential" => "gone",
+              "bucket" => "reports",
               "workspace_id" => 999,
               "flow_id" => 7
             }
@@ -104,7 +101,7 @@ defmodule HeddleNodes.Nodes.IntegrationsTest do
           %{
             "source" => "start",
             "sourceOutput" => "exec",
-            "target" => "slack",
+            "target" => "s3",
             "targetInput" => "exec"
           }
         ]

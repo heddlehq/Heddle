@@ -1,13 +1,13 @@
 ---
 title: Reembolsos com aprovação
-description: Pause uma execução até alguém aprovar no Slack, aí reembolse por uma API, ou desista depois de um dia.
+description: Pause uma execução até alguém aprovar por e-mail, aí reembolse por uma API, ou desista depois de um dia.
 sidebar:
   order: 4
 ---
 
-Chega um pedido de reembolso. O Heddle pergunta ao #financeiro no Slack, com um link para aprovar e um para recusar, e espera. Quando alguém clica, a execução continua: chama a API de pagamentos ou avisa que foi recusado. Se ninguém decidir em 24 horas, ele avisa.
+Chega um pedido de reembolso. O Heddle manda um e-mail para financeiro@, com um link para aprovar e um para recusar, e espera. Quando alguém clica, a execução continua: chama a API de pagamentos ou avisa que foi recusado. Se ninguém decidir em 24 horas, ele avisa.
 
-**Você vai usar** [Webhook](/pt/docs/nodes/webhook/), [Slack: Send Message](/pt/docs/nodes/slack-send-message/), [Wait](/pt/docs/nodes/wait/), [Switch](/pt/docs/nodes/switch/), [HTTP Request](/pt/docs/nodes/http-request/).
+**Você vai usar** [Webhook](/pt/docs/nodes/webhook/), [Email: Send Email](/pt/docs/nodes/email-send-email/), [Wait](/pt/docs/nodes/wait/), [Switch](/pt/docs/nodes/switch/), [HTTP Request](/pt/docs/nodes/http-request/).
 
 <!-- flow:refund-approval -->
 
@@ -17,7 +17,7 @@ Adicione um **Webhook** com **Method** `POST` e **Path** `/refunds`. Ele recebe 
 
 ## 2. Peça uma decisão
 
-Adicione um **Slack: Send Message** para o #financeiro:
+Adicione um **Email: Send Email** para `financeiro@example.com`, com **Subject** `Aprovar reembolso de {{body.amount}}?` e esta **Message**:
 
 ```text
 Reembolso de {{body.amount}} do pedido {{body.order_id}} ({{body.reason}}).
@@ -29,7 +29,7 @@ Recusar: {{resume_url}}?decision=reject
 
 ## 3. Espere
 
-Adicione um **Wait** na saída `success` do Slack:
+Adicione um **Wait** na saída `success` do e-mail:
 
 | Campo | Valor |
 | --- | --- |
@@ -52,7 +52,7 @@ Em `case 1`, um **HTTP Request** para a sua API de pagamentos:
 | Headers (JSON) | `{"Content-Type": "application/json"}` |
 | Body | `{"order_id": "{{body.order_id}}", "amount": {{body.amount}}}` |
 
-Depois, uma mensagem no Slack dizendo que foi reembolsado. Em `case 2`, uma dizendo que foi recusado, e no `timeout` do Wait, uma dizendo que ninguém decidiu.
+Depois, um e-mail dizendo que foi reembolsado. Em `case 2`, uma dizendo que foi recusado, e no `timeout` do Wait, uma dizendo que ninguém decidiu.
 
 ## 5. Teste
 
@@ -62,7 +62,7 @@ Aperte **Run Flow** com:
 {"order_id": "4411", "amount": 129.9, "reason": "Chegou quebrado"}
 ```
 
-O inspetor mostra a execução **Waiting** no Wait. Clique em **Aprovar** no Slack: o navegador mostra `{"status": "resumed"}`, e a execução termina pelo reembolso. Um segundo clique responde que ela já foi retomada.
+O inspetor mostra a execução **Waiting** no Wait. Clique em **Aprovar** no e-mail: o navegador mostra `{"status": "resumed"}`, e a execução termina pelo reembolso. Um segundo clique responde que ela já foi retomada.
 
 ## Indo além
 

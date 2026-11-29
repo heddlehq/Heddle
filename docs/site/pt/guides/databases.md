@@ -1,6 +1,6 @@
 ---
 title: Bancos de dados
-description: Acesse PostgreSQL, MySQL, SQL Server, Oracle, SQLite, MongoDB, Redis, Elasticsearch, DynamoDB, Cassandra e Neo4j com segurança.
+description: Acesse PostgreSQL, MySQL, SQL Server, Oracle, SQLite, MongoDB, Redis, Cassandra e Neo4j com segurança.
 sidebar:
   order: 3
 ---
@@ -12,14 +12,12 @@ A categoria **Database** acessa os bancos que seus fluxos usam. Cada nó usa uma
 | `SQL:` | PostgreSQL, MySQL, MariaDB, SQL Server, Azure SQL, Oracle, SQLite | SQL database |
 | `MongoDB:` | MongoDB, Atlas, DocumentDB, Cosmos DB for MongoDB | MongoDB |
 | `Redis:` | Redis, Valkey, KeyDB, Dragonfly, Upstash | Redis |
-| `Elasticsearch:` | Elasticsearch, OpenSearch | Elasticsearch or OpenSearch |
-| `DynamoDB:` | DynamoDB | DynamoDB |
 | `Cassandra:` | Cassandra, ScyllaDB | Cassandra or ScyllaDB |
 | `Neo4j:` | Neo4j, Aura | Neo4j |
 
 Bancos que falam o protocolo de outro funcionam pelo motor dele. Escolha PostgreSQL para CockroachDB, TimescaleDB, Redshift, Neon, Supabase e YugabyteDB, e MySQL para TiDB, PlanetScale e SingleStore. Testamos nos motores da primeira coluna da tabela, então teste um compatível antes de depender dele.
 
-Para qualquer coisa com uma API HTTP que não está aqui, como CouchDB, InfluxDB ou Firestore, use o nó **HTTP Request**.
+Elasticsearch, OpenSearch e DynamoDB são integrações que você instala em **Integrações**. Para qualquer outra coisa com uma API HTTP, como CouchDB, InfluxDB ou Firestore, procure lá primeiro, ou use o nó **HTTP Request**.
 
 ## Valores numa consulta
 

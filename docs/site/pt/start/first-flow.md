@@ -72,5 +72,5 @@ O fluxo pronto, para importar:
 
 ## Próximos passos
 
-- Dispare de fora: [Webhook para o Slack](/pt/docs/tutorials/webhook-to-slack/).
+- Dispare de fora: [Webhook para e-mail](/pt/docs/tutorials/webhook-to-email/).
 - Conheça o resto do editor: [O editor](/pt/docs/start/editor/).

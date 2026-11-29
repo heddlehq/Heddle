@@ -1,6 +1,6 @@
 ---
 title: Credentials
-description: Store what nodes need to reach Slack, email, Google Sheets, S3, FTP, databases and AI providers, encrypted.
+description: Store what nodes need to reach email, S3, FTP, databases, AI providers and the integrations you install, encrypted.
 sidebar:
   order: 1
 ---
@@ -12,15 +12,6 @@ A credential holds what a node needs to reach a service: a token, a password, a 
 - Editors and admins create and change credentials. See [Workspaces and roles](/docs/concepts/workspaces/#credentials).
 - Deleting a credential stops every flow that uses it, so the page asks first.
 
-## Slack
-
-**Bot token**, which starts with `xoxb-`.
-
-1. Create an app at [api.slack.com/apps](https://api.slack.com/apps), **From scratch**.
-2. In **OAuth & Permissions**, add the bot scopes the nodes you use need: `chat:write` to send, update and delete messages, `channels:history` and `groups:history` to read them, `reactions:write`, `files:write`, and `channels:read` and `groups:read` to list channels.
-3. **Install to Workspace**, and copy the **Bot User OAuth Token**.
-4. Invite the app to each channel it works in: `/invite @your-app`.
-
 ## Email
 
 Sending and reading are two credentials.
@@ -28,14 +19,6 @@ Sending and reading are two credentials.
 **Email (SMTP)**, to send: **Host**, **Port** (587 by default), **Username**, **Password** and **From address**. With Gmail, use `smtp.gmail.com` and an [app password](https://myaccount.google.com/apppasswords), not your own.
 
 **Email (IMAP)**, to read: **Host**, **Port** (993) and the account's **Username** and **Password**. It only connects over TLS. With Gmail, `imap.gmail.com` and an app password.
-
-## Google Sheets
-
-**Service account JSON**, the key of a Google Cloud service account.
-
-1. In the [Google Cloud console](https://console.cloud.google.com/), create a project and turn on the **Google Sheets API**.
-2. In **IAM & Admin → Service accounts**, create one, open **Keys**, and add a JSON key. Paste the whole file.
-3. Share each spreadsheet with the service account's email, like `heddle@my-project.iam.gserviceaccount.com`, as an editor.
 
 ## S3
 
@@ -57,7 +40,11 @@ Give the key only the buckets and actions the flows need.
 
 ## Databases
 
-Each database has its own credential: **SQL database** (PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, SQLite), **MongoDB**, **Redis**, **Elasticsearch or OpenSearch**, **DynamoDB**, **Cassandra or ScyllaDB** and **Neo4j**. The form says what each needs, and [Databases](/docs/guides/databases/) explains them.
+Each database has its own credential: **SQL database** (PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, SQLite), **MongoDB**, **Redis**, **Cassandra or ScyllaDB** and **Neo4j**. The form says what each needs, and [Databases](/docs/guides/databases/) explains them.
+
+## Installed integrations
+
+An integration you install from **Integrations**, like Slack, Google Sheets or Notion, brings its own credential, named after the service. Its form says what to fill in, and links to where the service gives it. Some connect with **Connect**, which opens the service's sign-in instead.
 
 ## AI provider
 

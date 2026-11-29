@@ -58,7 +58,7 @@ Um placeholder em SQL, CQL ou Cypher vai para o banco como parâmetro, nunca com
 
 ### Campos que recebem um caminho
 
-Alguns campos dizem onde ler, sem chaves: a **List** de um [For Each](/pt/docs/nodes/for-each/), o **Source** dos nós de CSV, as **Rows** do Google Sheets e a **Variable** de uma [Condition](/pt/docs/nodes/condition/). Escreva `body.items`, não `{{body.items}}`. A página do nó diz quando um campo é desses.
+Alguns campos dizem onde ler, sem chaves: a **List** de um [For Each](/pt/docs/nodes/for-each/), o **Source** dos nós de CSV e a **Variable** de uma [Condition](/pt/docs/nodes/condition/). Escreva `body.items`, não `{{body.items}}`. A página do nó diz quando um campo é desses.
 
 ## Variáveis
 

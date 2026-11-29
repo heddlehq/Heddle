@@ -231,7 +231,7 @@ const SHOTS = {
   // Trying a flow that starts at a webhook.
   async webhook(page) {
     await newFlow(page);
-    await importExample(page, 'webhook-to-slack');
+    await importExample(page, 'webhook-to-email');
     await page.getByRole('button', { name: 'Run Flow' }).click();
     await page.locator('#webhook-test-modal').waitFor();
     await wait(page, 400);

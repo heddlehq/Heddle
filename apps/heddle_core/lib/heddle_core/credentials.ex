@@ -24,11 +24,6 @@ defmodule HeddleCore.Credentials do
   ]
   @kinds [
     %{
-      id: "slack",
-      label: "Slack",
-      fields: [%{name: "token", label: "Bot token", secret: true, required: true}]
-    },
-    %{
       id: "ai",
       label: "AI provider",
       fields: [
@@ -73,11 +68,6 @@ defmodule HeddleCore.Credentials do
           label: "Model, for an OpenAI-compatible server, if it doesn't list its own"
         }
       ]
-    },
-    %{
-      id: "google",
-      label: "Google service account",
-      fields: [%{name: "json", label: "Service account JSON", secret: true, required: true}]
     },
     %{
       id: "smtp",
@@ -168,26 +158,6 @@ defmodule HeddleCore.Credentials do
           secret: true,
           required: true
         }
-      ]
-    },
-    %{
-      id: "elasticsearch",
-      label: "Elasticsearch or OpenSearch",
-      fields: [
-        %{name: "url", label: "URL", required: true},
-        %{name: "api_key", label: "API key", secret: true},
-        %{name: "username", label: "Username, without an API key"},
-        %{name: "password", label: "Password, without an API key", secret: true}
-      ]
-    },
-    %{
-      id: "dynamodb",
-      label: "DynamoDB",
-      fields: [
-        %{name: "access_key_id", label: "Access key ID", required: true},
-        %{name: "secret_access_key", label: "Secret access key", secret: true, required: true},
-        %{name: "region", label: "Region", default: "us-east-1"},
-        %{name: "endpoint", label: "Endpoint, for services other than AWS"}
       ]
     },
     %{

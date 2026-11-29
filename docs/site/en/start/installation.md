@@ -215,7 +215,7 @@ Increase worker replicas carefully and tune these values together with your Post
 
 ### 7. Credentials
 
-The **Credentials** page stores what nodes like Slack, S3 and FTP need to reach other services. Values are encrypted with a key derived from `SECRET_KEY_BASE`, and flows only keep the credential's name.
+The **Credentials** page stores what nodes like Email, S3 and FTP need to reach other services. Values are encrypted with a key derived from `SECRET_KEY_BASE`, and flows only keep the credential's name.
 
 The nodes of the **Database** category take a credential of their database, and [Database nodes](/docs/guides/databases/) explains them.
 

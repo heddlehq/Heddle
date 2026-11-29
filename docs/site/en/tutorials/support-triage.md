@@ -1,20 +1,20 @@
 ---
 title: Support triage with AI
-description: Read each new support ticket with AI, decide what it is about, and send it to the right team's channel.
+description: Read each new support ticket with AI, decide what it is about, and email it to the right team.
 sidebar:
   order: 3
 ---
 
-Tickets arrive from your help desk on a webhook. AI reads each one and decides whether it is about billing, a bug or sales, and Heddle sends it to that team's Slack channel. Anything else goes to #support.
+Tickets arrive from your help desk on a webhook. AI reads each one and decides whether it is about billing, a bug or sales, and Heddle emails it to that team. Anything else goes to support@.
 
-**You will use** [Webhook](/docs/nodes/webhook/), [Respond to Webhook](/docs/nodes/respond-to-webhook/), [AI: Classify](/docs/nodes/ai-classify/), [Switch](/docs/nodes/switch/), [Slack: Send Message](/docs/nodes/slack-send-message/).
+**You will use** [Webhook](/docs/nodes/webhook/), [Respond to Webhook](/docs/nodes/respond-to-webhook/), [AI: Classify](/docs/nodes/ai-classify/), [Switch](/docs/nodes/switch/), [Email: Send Email](/docs/nodes/email-send-email/).
 
 <!-- flow:support-triage -->
 
 ## Before you start
 
 - An [AI provider](/docs/guides/ai-providers/) set up in the **AI** page, for text.
-- A **Slack** credential, with the bot in four channels.
+- An **Email (SMTP)** credential. See [Credentials](/docs/guides/credentials/#email).
 
 ## 1. Receive and acknowledge
 
@@ -46,7 +46,7 @@ Add a **Switch** on the `success` output of Classify:
 
 ## 4. Tell each team
 
-Add a **Slack: Send Message** on each case, to that team's channel, and one on `otherwise` for #support:
+Add an **Email: Send Email** on each case, to that team's address, and one on `otherwise` to `support@example.com`. The billing one, with **Subject** `Billing ticket: {{body.subject}}` and this **Message**:
 
 ```text
 New billing ticket from {{body.email}}: {{body.subject}}
@@ -54,7 +54,7 @@ New billing ticket from {{body.email}}: {{body.subject}}
 
 `body` is still the ticket: Classify and Switch changed `result`, not the rest of the run.
 
-Connect the `error` output of Classify to the #support message too, so a ticket still reaches someone when the AI is down.
+Connect the `error` output of Classify to the support email too, so a ticket still reaches someone when the AI is down.
 
 ## 5. Try it
 
@@ -64,7 +64,7 @@ Press **Run Flow** and send:
 {"subject": "Charged twice", "message": "My card was charged twice for May.", "email": "ana@example.com"}
 ```
 
-The inspector shows `{"category": "billing"}` on Classify, the Switch going down `case 1`, and the message in #billing. Publish it, and point your help desk's webhook at the flow's address.
+The inspector shows `{"category": "billing"}` on Classify, the Switch going down `case 1`, and the email to billing@. Publish it, and point your help desk's webhook at the flow's address.
 
 ## Go further
 

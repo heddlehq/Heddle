@@ -66,13 +66,18 @@
     },
     {
       "id": "alert",
-      "type": "Slack: Send Message",
+      "type": "Email: Send Email",
       "label": "Say the report failed",
       "controls": {
-        "credential": "Slack",
-        "channel": "C0123456789",
-        "text": "The daily orders report failed: {{result.error}}",
-        "thread_ts": ""
+        "credential": "Company mail",
+        "to": "sales@example.com",
+        "cc": "",
+        "bcc": "",
+        "subject": "The daily report failed",
+        "message": "The daily orders report failed: {{result.error}}",
+        "format": "plain",
+        "attachment_name": "",
+        "attachment": ""
       },
       "position": {
         "x": 600,

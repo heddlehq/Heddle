@@ -184,16 +184,8 @@
   background-size: contain;
 }
 
-.logo-slack {
-  background-image: url("/images/services/slack.svg");
-}
-
 .logo-agents {
   background-image: url("/images/services/agents.svg");
-}
-
-.logo-google-sheets {
-  background-image: url("/images/services/google-sheets.svg");
 }
 
 .logo-s3 {
@@ -206,14 +198,6 @@
 
 .logo-redis {
   background-image: url("/images/services/redis.svg");
-}
-
-.logo-elasticsearch {
-  background-image: url("/images/services/elasticsearch.svg");
-}
-
-.logo-dynamodb {
-  background-image: url("/images/services/dynamodb.svg");
 }
 
 .logo-cassandra {

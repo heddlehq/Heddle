@@ -5,16 +5,16 @@ sidebar:
   order: 3
 ---
 
-Os chamados chegam do seu help desk por webhook. A IA lê cada um e decide se é sobre cobrança, bug ou vendas, e o Heddle manda para o canal do Slack desse time. O resto vai para o #suporte.
+Os chamados chegam do seu help desk por webhook. A IA lê cada um e decide se é sobre cobrança, bug ou vendas, e o Heddle manda por e-mail para esse time. O resto vai para suporte@.
 
-**Você vai usar** [Webhook](/pt/docs/nodes/webhook/), [Respond to Webhook](/pt/docs/nodes/respond-to-webhook/), [AI: Classify](/pt/docs/nodes/ai-classify/), [Switch](/pt/docs/nodes/switch/), [Slack: Send Message](/pt/docs/nodes/slack-send-message/).
+**Você vai usar** [Webhook](/pt/docs/nodes/webhook/), [Respond to Webhook](/pt/docs/nodes/respond-to-webhook/), [AI: Classify](/pt/docs/nodes/ai-classify/), [Switch](/pt/docs/nodes/switch/), [Email: Send Email](/pt/docs/nodes/email-send-email/).
 
 <!-- flow:support-triage -->
 
 ## Antes de começar
 
 - Um [provedor de IA](/pt/docs/guides/ai-providers/) configurado na página **AI**, para texto.
-- Uma credencial do **Slack**, com o bot em quatro canais.
+- Uma credencial **Email (SMTP)**. Veja [Credenciais](/pt/docs/guides/credentials/#email).
 
 ## 1. Receba e confirme
 
@@ -46,7 +46,7 @@ Adicione um **Switch** na saída `success` do Classify:
 
 ## 4. Avise cada time
 
-Adicione um **Slack: Send Message** em cada caso, para o canal daquele time, e um em `otherwise` para o #suporte:
+Adicione um **Email: Send Email** em cada caso, para o endereço daquele time, e um em `otherwise` para `suporte@example.com`. O de cobrança, com **Subject** `Chamado de cobrança: {{body.subject}}` e esta **Message**:
 
 ```text
 Novo chamado de cobrança de {{body.email}}: {{body.subject}}
@@ -54,7 +54,7 @@ Novo chamado de cobrança de {{body.email}}: {{body.subject}}
 
 `body` continua sendo o chamado: Classify e Switch mudaram `result`, não o resto da execução.
 
-Ligue a saída `error` do Classify na mensagem do #suporte também, para o chamado chegar em alguém quando a IA estiver fora.
+Ligue a saída `error` do Classify no e-mail do suporte também, para o chamado chegar em alguém quando a IA estiver fora.
 
 ## 5. Teste
 

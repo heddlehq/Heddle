@@ -435,9 +435,14 @@ defmodule HeddleUI.FlowLive.EditorTest do
         },
         %{
           "id" => "tell",
-          "type" => "Slack: Send Message",
+          "type" => "Email: Send Email",
           "label" => "Tell sales",
-          "controls" => %{"credential" => "99", "channel" => "#sales", "text" => "New lead"},
+          "controls" => %{
+            "credential" => "99",
+            "to" => "sales@example.com",
+            "subject" => "New lead",
+            "message" => "New lead"
+          },
           "position" => %{"x" => 200, "y" => 0}
         }
       ],

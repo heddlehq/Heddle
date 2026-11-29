@@ -148,7 +148,7 @@ Aumente as réplicas de worker com cuidado e ajuste esses valores junto com os l
 
 ### 7. Credenciais
 
-A página **Credentials** guarda o que nós como Slack, S3 e FTP precisam para acessar outros serviços. Os valores são criptografados com uma chave derivada de `SECRET_KEY_BASE`, e os fluxos guardam só o nome da credencial. Veja [Credenciais](/pt/docs/guides/credentials/).
+A página **Credentials** guarda o que nós como Email, S3 e FTP precisam para acessar outros serviços. Os valores são criptografados com uma chave derivada de `SECRET_KEY_BASE`, e os fluxos guardam só o nome da credencial. Veja [Credenciais](/pt/docs/guides/credentials/).
 
 A interface e os workers precisam do mesmo segredo. Se ele mudar, todas as credenciais param de funcionar e precisam ser cadastradas de novo, então faça backup dele junto com os dados.
 

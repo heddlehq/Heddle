@@ -1,6 +1,6 @@
 ---
 title: Databases
-description: Reach PostgreSQL, MySQL, SQL Server, Oracle, SQLite, MongoDB, Redis, Elasticsearch, DynamoDB, Cassandra and Neo4j safely.
+description: Reach PostgreSQL, MySQL, SQL Server, Oracle, SQLite, MongoDB, Redis, Cassandra and Neo4j safely.
 sidebar:
   order: 3
 ---
@@ -12,14 +12,12 @@ The **Database** category reaches the databases your flows use. Each node takes 
 | `SQL:` | PostgreSQL, MySQL, MariaDB, SQL Server, Azure SQL, Oracle, SQLite | SQL database |
 | `MongoDB:` | MongoDB, Atlas, DocumentDB, Cosmos DB for MongoDB | MongoDB |
 | `Redis:` | Redis, Valkey, KeyDB, Dragonfly, Upstash | Redis |
-| `Elasticsearch:` | Elasticsearch, OpenSearch | Elasticsearch or OpenSearch |
-| `DynamoDB:` | DynamoDB | DynamoDB |
 | `Cassandra:` | Cassandra, ScyllaDB | Cassandra or ScyllaDB |
 | `Neo4j:` | Neo4j, Aura | Neo4j |
 
 Databases that speak the protocol of another work through its engine. Pick PostgreSQL for CockroachDB, TimescaleDB, Redshift, Neon, Supabase and YugabyteDB, and MySQL for TiDB, PlanetScale and SingleStore. We test on the engines in the first column of the table, so try a compatible one before relying on it.
 
-For anything with an HTTP API that isn't here, like CouchDB, InfluxDB or Firestore, use the **HTTP Request** node.
+Elasticsearch, OpenSearch and DynamoDB are integrations you install from **Integrations**. For anything else with an HTTP API, like CouchDB, InfluxDB or Firestore, look there first, or use the **HTTP Request** node.
 
 ## Values in a query
 

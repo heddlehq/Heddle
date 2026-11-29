@@ -107,13 +107,13 @@ defmodule HeddleUI.IntegrationLive.CreateTest do
     lv |> open() |> write(@manifest)
     assert has_element?(lv, "#create-integration-problems", "widgets")
 
-    slack =
+    email =
       String.replace(@manifest, ["id: widgets", "name: Widgets"], fn
-        "id: widgets" -> "id: slack"
-        "name: Widgets" -> "name: Slack"
+        "id: widgets" -> "id: email"
+        "name: Widgets" -> "name: Email"
       end)
 
-    lv |> write(slack)
+    lv |> write(email)
     assert has_element?(lv, "#create-integration-problems", "official")
   end
 

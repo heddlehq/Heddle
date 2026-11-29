@@ -30,10 +30,10 @@ hero:
 ## Monte algo de verdade
 
 <div class="docs-cards docs-cards-2">
-<a class="docs-card docs-card-wide" href="/pt/docs/tutorials/webhook-to-slack/"><span class="docs-card-icon"><!-- icon:hero-bolt --></span><strong>Webhook para o Slack</strong><span>Receba leads de um formulário e avise o time de vendas.</span></a>
+<a class="docs-card docs-card-wide" href="/pt/docs/tutorials/webhook-to-email/"><span class="docs-card-icon"><!-- icon:hero-bolt --></span><strong>Webhook para e-mail</strong><span>Receba leads de um formulário e avise o time de vendas.</span></a>
 <a class="docs-card docs-card-wide" href="/pt/docs/tutorials/daily-report/"><span class="docs-card-icon"><!-- icon:hero-envelope --></span><strong>Um relatório diário por email</strong><span>Leia os pedidos de ontem, gere um CSV e mande toda manhã.</span></a>
 <a class="docs-card docs-card-wide" href="/pt/docs/tutorials/support-triage/"><span class="docs-card-icon"><!-- icon:hero-sparkles --></span><strong>Triagem de suporte com IA</strong><span>A IA lê cada chamado e manda para o time certo.</span></a>
-<a class="docs-card docs-card-wide" href="/pt/docs/tutorials/refund-approval/"><span class="docs-card-icon"><!-- icon:hero-hand-raised --></span><strong>Reembolsos com aprovação</strong><span>Pause uma execução até alguém aprovar no Slack.</span></a>
+<a class="docs-card docs-card-wide" href="/pt/docs/tutorials/refund-approval/"><span class="docs-card-icon"><!-- icon:hero-hand-raised --></span><strong>Reembolsos com aprovação</strong><span>Pause uma execução até alguém aprovar por e-mail.</span></a>
 </div>
 
 ## Vá mais fundo

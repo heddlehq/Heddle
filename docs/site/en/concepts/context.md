@@ -58,7 +58,7 @@ A placeholder in SQL, CQL or Cypher is sent to the database as a parameter, neve
 
 ### Fields that take a path
 
-A few fields name where to read, without braces: the **List** of a [For Each](/docs/nodes/for-each/), the **Source** of the CSV nodes, the **Rows** of Google Sheets and the **Variable** of a [Condition](/docs/nodes/condition/). Write `body.items`, not `{{body.items}}`. The node's page says when a field is one of these.
+A few fields name where to read, without braces: the **List** of a [For Each](/docs/nodes/for-each/), the **Source** of the CSV nodes and the **Variable** of a [Condition](/docs/nodes/condition/). Write `body.items`, not `{{body.items}}`. The node's page says when a field is one of these.
 
 ## Variables
 

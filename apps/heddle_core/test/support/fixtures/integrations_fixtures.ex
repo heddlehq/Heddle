@@ -70,6 +70,46 @@ defmodule HeddleCore.IntegrationsFixtures do
 
   def forge_manifest, do: @forge
 
+  # A chat service with a trigger that polls, and errors told by an `ok` flag.
+  @chat """
+  id: chat
+  name: Chat
+  version: 1.0.0
+  category: communication
+  base_url: https://api.chat.test/
+  credential:
+    label: Chat
+    fields:
+      - {name: token, label: Token, secret: true, required: true}
+    auth: {type: bearer, token: "{{credential.token}}"}
+  errors:
+    ok_path: ok
+    message_path: error
+  actions:
+    - {name: Ping, request: {method: GET, path: ping}}
+  triggers:
+    - name: New Message
+      fields:
+        - {name: channel, label: Channel, required: true}
+      request: {method: GET, path: history, query: {channel: "{{fields.channel}}"}}
+      output: {path: messages}
+      poll: {every: 1, id: ts}
+  """
+
+  @doc "Installs Chat in the workspace of `scope`, for every node code to see."
+  def install_chat(scope) do
+    :ok =
+      HeddleCore.Integrations.install_community(scope, %{
+        "integration" => "chat",
+        "version" => "1.0.0",
+        "manifest" => @chat
+      })
+
+    refresh = Module.concat([HeddleNodes, Community])
+    if Code.ensure_loaded?(refresh), do: refresh.refresh()
+    :ok
+  end
+
   @doc "Installs Forge in the workspace of `scope`, for every node code to see."
   def install_forge(scope) do
     :ok =
