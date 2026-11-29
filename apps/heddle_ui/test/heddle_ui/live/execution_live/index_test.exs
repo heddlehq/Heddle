@@ -301,10 +301,13 @@ defmodule HeddleUI.ExecutionLive.IndexTest do
   end
 
   describe "run again" do
-    test "runs it with the same input, and opens the new run", %{conn: conn, user: user} do
+    test "runs it with the same input, and opens the new run past a filter by status", %{
+      conn: conn,
+      user: user
+    } do
       execution = execution_fixture(%{input: %{"trigger" => "webhook", "x" => 1}})
 
-      {:ok, lv, _html} = live(conn, ~p"/executions/#{execution.public_id}")
+      {:ok, lv, _html} = live(conn, ~p"/executions/#{execution.public_id}?status=queued")
       lv |> element("#replay-execution") |> render_click()
 
       [replay] =

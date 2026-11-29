@@ -140,7 +140,8 @@ defmodule HeddleUI.ExecutionLive.Index do
         {:noreply,
          socket
          |> put_flash(:info, gettext("Running again as %{id}.", id: run.public_id))
-         |> push_patch(to: run_path(run, socket.assigns.filters))}
+         # The new run is queued: a filter by status would hide it.
+         |> push_patch(to: run_path(run, Map.delete(socket.assigns.filters, "status")))}
 
       {:error, reason} ->
         {:noreply, put_flash(socket, :error, replay_error(reason))}
@@ -622,7 +623,7 @@ defmodule HeddleUI.ExecutionLive.Index do
 
       <dl
         id="execution-facts"
-        class="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-gray-200 bg-gray-200 sm:grid-cols-3 xl:grid-cols-6 dark:border-slate-800 dark:bg-slate-800"
+        class="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-gray-200 bg-gray-200 sm:grid-cols-3 dark:border-slate-800 dark:bg-slate-800"
       >
         <.fact label={gettext("Trigger")} id="execution-trigger">
           <RunTrigger.chip trigger={@trigger} />
@@ -744,6 +745,10 @@ defmodule HeddleUI.ExecutionLive.Index do
   attr :id, :string, required: true
   attr :at, :any, required: true
 
+  attr :style, :string,
+    default: "datetime",
+    doc: ~s("datetime", or "time" for the time alone, to the millisecond)
+
   defp local_time(%{at: nil} = assigns), do: ~H"<span>—</span>"
 
   defp local_time(assigns) do
@@ -751,10 +756,11 @@ defmodule HeddleUI.ExecutionLive.Index do
     <time
       id={@id}
       phx-hook="LocalTime"
+      data-style={@style}
       datetime={DateTime.to_iso8601(@at)}
       title={format_datetime(@at)}
     >
-      {format_datetime(@at)}
+      {if @style == "time", do: format_time(@at), else: format_datetime(@at)}
     </time>
     """
   end
@@ -962,8 +968,13 @@ defmodule HeddleUI.ExecutionLive.Index do
               <div class="mb-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-gray-500 dark:text-gray-400">
                 <span>
                   <span class="font-mono">{step.node_id}</span>
-                  <span :if={step.started_at}>
-                     ·  {gettext("began %{time}", time: format_time(step.started_at))}
+                  <span :if={step.started}>
+                    · {gettext("began")}
+                    <.local_time
+                      id={"execution-step-#{step.index}-began"}
+                      at={step.started}
+                      style="time"
+                    />
                   </span>
                 </span>
                 <button
@@ -1209,15 +1220,9 @@ defmodule HeddleUI.ExecutionLive.Index do
 
   defp parse_datetime(_text), do: nil
 
-  defp format_time(text) do
-    case parse_datetime(text) do
-      nil ->
-        text
-
-      at ->
-        Calendar.strftime(at, "%H:%M:%S") <>
-          ".#{div(elem(at.microsecond, 0), 1000) |> Integer.to_string() |> String.pad_leading(3, "0")}"
-    end
+  defp format_time(%DateTime{} = at) do
+    millis = at.microsecond |> elem(0) |> div(1000) |> Integer.to_string()
+    Calendar.strftime(at, "%H:%M:%S") <> "." <> String.pad_leading(millis, 3, "0")
   end
 
   defp format_datetime(nil), do: "—"

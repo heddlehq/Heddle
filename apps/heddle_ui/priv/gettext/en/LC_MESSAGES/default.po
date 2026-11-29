@@ -654,8 +654,8 @@ msgid "Created"
 msgstr ""
 
 #: lib/heddle_ui/components/dashboard.ex:320
-#: lib/heddle_ui/live/execution_live/index.ex:574
-#: lib/heddle_ui/live/execution_live/index.ex:1144
+#: lib/heddle_ui/live/execution_live/index.ex:587
+#: lib/heddle_ui/live/execution_live/index.ex:1190
 #, elixir-autogen, elixir-format
 msgid "Deleted flow"
 msgstr ""
@@ -680,7 +680,7 @@ msgstr ""
 #: lib/heddle_ui/live/dashboard_live/index.ex:76
 #: lib/heddle_ui/live/execution_live/index.ex:45
 #: lib/heddle_ui/live/execution_live/index.ex:88
-#: lib/heddle_ui/live/execution_live/index.ex:212
+#: lib/heddle_ui/live/execution_live/index.ex:217
 #, elixir-autogen, elixir-format
 msgid "Executions"
 msgstr ""
@@ -719,7 +719,7 @@ msgstr ""
 #: lib/heddle_ui/components/dashboard.ex:426
 #: lib/heddle_ui/components/flow/flow_header.ex:33
 #: lib/heddle_ui/components/layouts.ex:80
-#: lib/heddle_ui/live/execution_live/index.ex:223
+#: lib/heddle_ui/live/execution_live/index.ex:230
 #: lib/heddle_ui/live/flow_live/index.ex:17
 #: lib/heddle_ui/live/flow_live/index.ex:162
 #: lib/heddle_ui/live/workspace_live/index.ex:105
@@ -779,7 +779,7 @@ msgstr ""
 msgid "No active API keys found."
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:266
+#: lib/heddle_ui/live/execution_live/index.ex:273
 #, elixir-autogen, elixir-format
 msgid "No executions recorded yet."
 msgstr ""
@@ -845,7 +845,7 @@ msgstr ""
 msgid "Search nodes"
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:625
+#: lib/heddle_ui/live/execution_live/index.ex:640
 #, elixir-autogen, elixir-format
 msgid "Started"
 msgstr ""
@@ -1688,17 +1688,17 @@ msgstr ""
 msgid "Execution waiting"
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:1114
+#: lib/heddle_ui/live/execution_live/index.ex:1160
 #, elixir-autogen, elixir-format
 msgid "It goes on at %{time}."
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:1107
+#: lib/heddle_ui/live/execution_live/index.ex:1153
 #, elixir-autogen, elixir-format
 msgid "It goes on when its address is called, or through timeout at %{time}."
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:1112
+#: lib/heddle_ui/live/execution_live/index.ex:1158
 #, elixir-autogen, elixir-format
 msgid "It goes on when its address is called."
 msgstr ""
@@ -1708,12 +1708,12 @@ msgstr ""
 msgid "The flow is paused at a Wait, and goes on by itself when the wait ends."
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:1101
+#: lib/heddle_ui/live/execution_live/index.ex:1147
 #, elixir-autogen, elixir-format
 msgid "Waiting at %{node}"
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:1087
+#: lib/heddle_ui/live/execution_live/index.ex:1133
 #, elixir-autogen, elixir-format
 msgid "a Wait"
 msgstr ""
@@ -1744,7 +1744,7 @@ msgid "The imported flow takes the place of the one on the canvas. Import it?"
 msgstr ""
 
 #: lib/heddle_ui/components/flow/run_inspector.ex:361
-#: lib/heddle_ui/live/execution_live/index.ex:910
+#: lib/heddle_ui/live/execution_live/index.ex:936
 #, elixir-autogen, elixir-format
 msgid "%{count} tries"
 msgstr ""
@@ -1757,7 +1757,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: lib/heddle_ui/components/flow/run_inspector.ex:97
-#: lib/heddle_ui/live/execution_live/index.ex:637
+#: lib/heddle_ui/live/execution_live/index.ex:652
 #, elixir-autogen, elixir-format
 msgid "1 step"
 msgid_plural "%{count} steps"
@@ -1770,7 +1770,7 @@ msgid "Close the inspector"
 msgstr ""
 
 #: lib/heddle_ui/components/flow/run_inspector.ex:568
-#: lib/heddle_ui/live/execution_live/index.ex:793
+#: lib/heddle_ui/live/execution_live/index.ex:816
 #, elixir-autogen, elixir-format
 msgid "Collapse all"
 msgstr ""
@@ -1784,19 +1784,19 @@ msgstr ""
 #: lib/heddle_ui/components/modals/node_config_modal.ex:469
 #: lib/heddle_ui/components/modals/node_config_modal.ex:544
 #: lib/heddle_ui/components/modals/node_config_modal.ex:642
-#: lib/heddle_ui/live/execution_live/index.ex:790
+#: lib/heddle_ui/live/execution_live/index.ex:813
 #, elixir-autogen, elixir-format
 msgid "Copied"
 msgstr ""
 
 #: lib/heddle_ui/components/flow/run_inspector.ex:564
-#: lib/heddle_ui/live/execution_live/index.ex:789
+#: lib/heddle_ui/live/execution_live/index.ex:812
 #, elixir-autogen, elixir-format
 msgid "Copy JSON"
 msgstr ""
 
 #: lib/heddle_ui/components/flow/run_inspector.ex:566
-#: lib/heddle_ui/live/execution_live/index.ex:791
+#: lib/heddle_ui/live/execution_live/index.ex:814
 #, elixir-autogen, elixir-format
 msgid "Copy as {{placeholder}}"
 msgstr ""
@@ -1818,7 +1818,7 @@ msgid "Error flow"
 msgstr ""
 
 #: lib/heddle_ui/components/flow/run_inspector.ex:567
-#: lib/heddle_ui/live/execution_live/index.ex:792
+#: lib/heddle_ui/live/execution_live/index.ex:815
 #, elixir-autogen, elixir-format
 msgid "Expand all"
 msgstr ""
@@ -1838,7 +1838,7 @@ msgid "Failed, and went on"
 msgstr ""
 
 #: lib/heddle_ui/components/flow/run_inspector.ex:563
-#: lib/heddle_ui/live/execution_live/index.ex:788
+#: lib/heddle_ui/live/execution_live/index.ex:811
 #, elixir-autogen, elixir-format
 msgid "Filter keys and values"
 msgstr ""
@@ -1859,12 +1859,12 @@ msgid "How the run ended"
 msgstr ""
 
 #: lib/heddle_ui/components/flow/run_inspector.ex:452
-#: lib/heddle_ui/live/execution_live/index.ex:681
+#: lib/heddle_ui/live/execution_live/index.ex:696
 #, elixir-autogen, elixir-format
 msgid "Input"
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:603
+#: lib/heddle_ui/live/execution_live/index.ex:618
 #, elixir-autogen, elixir-format
 msgid "Inspect in the editor"
 msgstr ""
@@ -1875,7 +1875,7 @@ msgid "Inspect this step"
 msgstr ""
 
 #: lib/heddle_ui/components/flow/run_inspector.ex:525
-#: lib/heddle_ui/live/execution_live/index.ex:966
+#: lib/heddle_ui/live/execution_live/index.ex:1004
 #, elixir-autogen, elixir-format
 msgid "Long values were cut to keep the run small."
 msgstr ""
@@ -1891,7 +1891,7 @@ msgid "None"
 msgstr ""
 
 #: lib/heddle_ui/components/flow/run_inspector.ex:569
-#: lib/heddle_ui/live/execution_live/index.ex:794
+#: lib/heddle_ui/live/execution_live/index.ex:817
 #, elixir-autogen, elixir-format
 msgid "Nothing matches."
 msgstr ""
@@ -1906,7 +1906,7 @@ msgstr ""
 msgid "Only part of what this step got was kept, so it can't run again from here"
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:185
+#: lib/heddle_ui/live/execution_live/index.ex:190
 #: lib/heddle_ui/live/flow_live/editor.ex:465
 #, elixir-autogen, elixir-format
 msgid "Only part of what this step got was kept, so it can't run again from here."
@@ -1946,7 +1946,7 @@ msgid "Queued"
 msgstr ""
 
 #: lib/heddle_ui/components/flow/run_inspector.ex:531
-#: lib/heddle_ui/live/execution_live/index.ex:981
+#: lib/heddle_ui/live/execution_live/index.ex:1027
 #, elixir-autogen, elixir-format
 msgid "Removed: %{keys}"
 msgstr ""
@@ -1957,8 +1957,8 @@ msgid "Result of the run"
 msgstr ""
 
 #: lib/heddle_ui/components/flow/run_inspector.ex:110
-#: lib/heddle_ui/live/execution_live/index.ex:520
-#: lib/heddle_ui/live/execution_live/index.ex:594
+#: lib/heddle_ui/live/execution_live/index.ex:532
+#: lib/heddle_ui/live/execution_live/index.ex:609
 #, elixir-autogen, elixir-format
 msgid "Run again"
 msgstr ""
@@ -2069,25 +2069,25 @@ msgid "This flow has an error flow"
 msgstr ""
 
 #: lib/heddle_ui/components/flow/run_inspector.ex:159
-#: lib/heddle_ui/live/execution_live/index.ex:875
+#: lib/heddle_ui/live/execution_live/index.ex:901
 #, elixir-autogen, elixir-format
 msgid "This run kept no steps."
 msgstr ""
 
 #: lib/heddle_ui/components/flow/run_inspector.ex:517
-#: lib/heddle_ui/live/execution_live/index.ex:958
+#: lib/heddle_ui/live/execution_live/index.ex:996
 #, elixir-autogen, elixir-format
 msgid "This run took too many steps to keep the data of this one."
 msgstr ""
 
 #: lib/heddle_ui/components/flow/run_inspector.ex:538
-#: lib/heddle_ui/live/execution_live/index.ex:986
+#: lib/heddle_ui/live/execution_live/index.ex:1032
 #, elixir-autogen, elixir-format
 msgid "This step changed nothing in the context."
 msgstr ""
 
 #: lib/heddle_ui/components/flow/run_inspector.ex:539
-#: lib/heddle_ui/live/execution_live/index.ex:973
+#: lib/heddle_ui/live/execution_live/index.ex:1015
 #, elixir-autogen, elixir-format
 msgid "This step got an empty context."
 msgstr ""
@@ -2165,13 +2165,13 @@ msgid "Where the run waits"
 msgstr ""
 
 #: lib/heddle_ui/components/flow/run_inspector.ex:570
-#: lib/heddle_ui/live/execution_live/index.ex:795
+#: lib/heddle_ui/live/execution_live/index.ex:818
 #, elixir-autogen, elixir-format
 msgid "items"
 msgstr ""
 
 #: lib/heddle_ui/components/flow/run_inspector.ex:571
-#: lib/heddle_ui/live/execution_live/index.ex:796
+#: lib/heddle_ui/live/execution_live/index.ex:819
 #, elixir-autogen, elixir-format
 msgid "keys"
 msgstr ""
@@ -2581,7 +2581,7 @@ msgid "Your role in this workspace can't open that page."
 msgstr ""
 
 #: lib/heddle_ui/controllers/form_html.ex:290
-#: lib/heddle_ui/live/execution_live/index.ex:179
+#: lib/heddle_ui/live/execution_live/index.ex:184
 #: lib/heddle_ui/live/flow_live/editor.ex:1032
 #, elixir-autogen, elixir-format
 msgid "Your role in this workspace can't run flows."
@@ -3964,7 +3964,7 @@ msgid "Activity"
 msgstr ""
 
 #: lib/heddle_ui/components/dashboard.ex:426
-#: lib/heddle_ui/live/execution_live/index.ex:388
+#: lib/heddle_ui/live/execution_live/index.ex:397
 #, elixir-autogen, elixir-format
 msgid "All flows"
 msgstr ""
@@ -4695,8 +4695,8 @@ msgstr ""
 msgid "Category"
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:258
-#: lib/heddle_ui/live/execution_live/index.ex:424
+#: lib/heddle_ui/live/execution_live/index.ex:265
+#: lib/heddle_ui/live/execution_live/index.ex:433
 #: lib/heddle_ui/live/integration_live/index.ex:741
 #: lib/heddle_ui/live/integration_live/index.ex:766
 #, elixir-autogen, elixir-format
@@ -4909,7 +4909,7 @@ msgstr ""
 msgid "Triggers"
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:640
+#: lib/heddle_ui/live/execution_live/index.ex:655
 #: lib/heddle_ui/live/integration_live/index.ex:1171
 #, elixir-autogen, elixir-format
 msgid "Version"
@@ -5030,47 +5030,47 @@ msgstr ""
 msgid "API"
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:324
+#: lib/heddle_ui/live/execution_live/index.ex:332
 #, elixir-autogen, elixir-format
 msgid "All"
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:412
+#: lib/heddle_ui/live/execution_live/index.ex:421
 #, elixir-autogen, elixir-format
 msgid "Any time"
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:396
+#: lib/heddle_ui/live/execution_live/index.ex:405
 #, elixir-autogen, elixir-format
 msgid "Any trigger"
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:404
+#: lib/heddle_ui/live/execution_live/index.ex:413
 #, elixir-autogen, elixir-format
 msgid "Anyone"
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:866
+#: lib/heddle_ui/live/execution_live/index.ex:892
 #, elixir-autogen, elixir-format
 msgid "Click a step to see what it got and what it changed."
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:634
+#: lib/heddle_ui/live/execution_live/index.ex:649
 #, elixir-autogen, elixir-format
 msgid "Duration"
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:215
+#: lib/heddle_ui/live/execution_live/index.ex:220
 #, elixir-autogen, elixir-format
 msgid "Every run of the flows in this workspace: who or what started it, when, and how it went."
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:829
+#: lib/heddle_ui/live/execution_live/index.ex:855
 #, elixir-autogen, elixir-format
 msgid "Failed at %{node}"
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:631
+#: lib/heddle_ui/live/execution_live/index.ex:646
 #, elixir-autogen, elixir-format
 msgid "Finished"
 msgstr ""
@@ -5085,42 +5085,42 @@ msgstr ""
 msgid "Integration event"
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:472
+#: lib/heddle_ui/live/execution_live/index.ex:481
 #, elixir-autogen, elixir-format
 msgid "Last 24 hours"
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:474
+#: lib/heddle_ui/live/execution_live/index.ex:483
 #, elixir-autogen, elixir-format
 msgid "Last 30 days"
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:473
+#: lib/heddle_ui/live/execution_live/index.ex:482
 #, elixir-autogen, elixir-format
 msgid "Last 7 days"
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:471
+#: lib/heddle_ui/live/execution_live/index.ex:480
 #, elixir-autogen, elixir-format
 msgid "Last hour"
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:238
+#: lib/heddle_ui/live/execution_live/index.ex:245
 #, elixir-autogen, elixir-format
 msgid "Latest runs"
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:238
+#: lib/heddle_ui/live/execution_live/index.ex:245
 #, elixir-autogen, elixir-format
 msgid "Matching runs"
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:251
+#: lib/heddle_ui/live/execution_live/index.ex:258
 #, elixir-autogen, elixir-format
 msgid "No run matches these filters."
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:305
+#: lib/heddle_ui/live/execution_live/index.ex:312
 #, elixir-autogen, elixir-format
 msgid "Pick a run to see what it got, each of its steps and how it ended."
 msgstr ""
@@ -5130,32 +5130,32 @@ msgstr ""
 msgid "Polling"
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:522
+#: lib/heddle_ui/live/execution_live/index.ex:535
 #, elixir-autogen, elixir-format
 msgid "Replay"
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:689
+#: lib/heddle_ui/live/execution_live/index.ex:704
 #, elixir-autogen, elixir-format
 msgid "Result"
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:953
+#: lib/heddle_ui/live/execution_live/index.ex:991
 #, elixir-autogen, elixir-format
 msgid "Run again from here"
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:615
+#: lib/heddle_ui/live/execution_live/index.ex:630
 #, elixir-autogen, elixir-format
 msgid "Run by"
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:949
+#: lib/heddle_ui/live/execution_live/index.ex:986
 #, elixir-autogen, elixir-format
 msgid "Run the flow again from this step, with the context it got?"
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:590
+#: lib/heddle_ui/live/execution_live/index.ex:604
 #, elixir-autogen, elixir-format
 msgid "Run this flow again with the same input, on the version this run took?"
 msgstr ""
@@ -5165,107 +5165,107 @@ msgstr ""
 msgid "Running again as %{id}."
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:655
+#: lib/heddle_ui/live/execution_live/index.ex:670
 #, elixir-autogen, elixir-format
 msgid "Runs again"
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:338
+#: lib/heddle_ui/live/execution_live/index.ex:347
 #, elixir-autogen, elixir-format
 msgid "Search"
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:348
+#: lib/heddle_ui/live/execution_live/index.ex:357
 #, elixir-autogen, elixir-format
 msgid "Search by run id or flow"
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:286
+#: lib/heddle_ui/live/execution_live/index.ex:293
 #, elixir-autogen, elixir-format
 msgid "Show older runs"
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:359
+#: lib/heddle_ui/live/execution_live/index.ex:368
 #, elixir-autogen, elixir-format
 msgid "Status"
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:863
+#: lib/heddle_ui/live/execution_live/index.ex:889
 #, elixir-autogen, elixir-format
 msgid "Steps"
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:187
+#: lib/heddle_ui/live/execution_live/index.ex:192
 #, elixir-autogen, elixir-format
 msgid "The run couldn't start again."
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:831
+#: lib/heddle_ui/live/execution_live/index.ex:857
 #, elixir-autogen, elixir-format
 msgid "The run failed"
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:698
+#: lib/heddle_ui/live/execution_live/index.ex:716
 #, elixir-autogen, elixir-format
 msgid "The run hasn't ended yet."
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:873
+#: lib/heddle_ui/live/execution_live/index.ex:899
 #, elixir-autogen, elixir-format
 msgid "The steps show here as the run goes."
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:182
+#: lib/heddle_ui/live/execution_live/index.ex:187
 #, elixir-autogen, elixir-format
 msgid "This flow has no published version to run."
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:699
+#: lib/heddle_ui/live/execution_live/index.ex:717
 #, elixir-autogen, elixir-format
 msgid "This run ended with nothing in its context."
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:685
+#: lib/heddle_ui/live/execution_live/index.ex:700
 #, elixir-autogen, elixir-format
 msgid "This run got no input."
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:612
+#: lib/heddle_ui/live/execution_live/index.ex:627
 #, elixir-autogen, elixir-format
 msgid "Trigger"
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:976
+#: lib/heddle_ui/live/execution_live/index.ex:1020
 #, elixir-autogen, elixir-format
 msgid "What it changed"
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:969
+#: lib/heddle_ui/live/execution_live/index.ex:1009
 #, elixir-autogen, elixir-format
 msgid "What it got"
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:941
-#, elixir-autogen, elixir-format
-msgid "began %{time}"
-msgstr ""
-
-#: lib/heddle_ui/live/execution_live/index.ex:912
+#: lib/heddle_ui/live/execution_live/index.ex:938
 #, elixir-autogen, elixir-format
 msgid "pinned"
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:628
+#: lib/heddle_ui/live/execution_live/index.ex:643
 #, elixir-autogen, elixir-format
 msgid "queued %{ago}"
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:1153
+#: lib/heddle_ui/live/execution_live/index.ex:1199
 #, elixir-autogen, elixir-format
 msgid "v%{number} · draft"
 msgstr ""
 
-#: lib/heddle_ui/live/execution_live/index.ex:1151
+#: lib/heddle_ui/live/execution_live/index.ex:1197
 #, elixir-autogen, elixir-format
 msgid "v%{number} · published"
+msgstr ""
+
+#: lib/heddle_ui/live/execution_live/index.ex:971
+#, elixir-autogen, elixir-format
+msgid "began"
 msgstr ""
