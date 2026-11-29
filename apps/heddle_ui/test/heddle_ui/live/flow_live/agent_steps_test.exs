@@ -28,6 +28,11 @@ defmodule HeddleUI.FlowLive.AgentStepsTest do
   end
 
   setup do
+    # Running a node may read the community integrations from the database, when a test
+    # before this one forgot them.
+    owner = Ecto.Adapters.SQL.Sandbox.start_owner!(HeddleCore.Repo, shared: true)
+    on_exit(fn -> Ecto.Adapters.SQL.Sandbox.stop_owner(owner) end)
+
     previous =
       Map.new(
         [:llm_client, :agent_memory, :ai_settings],
